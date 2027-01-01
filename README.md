@@ -9,454 +9,432 @@
 <p align="center"><i>A domain-specific language for model mutation</i></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Wodel-3.0.0-blue" alt="Wodel 3.0.0">
+  <img src="https://img.shields.io/badge/Wodel-3.2.0-blue" alt="Wodel 3.2.0">
   <img src="https://img.shields.io/badge/Wodel_AI_Assistant-1.0.0-blueviolet" alt="Wodel AI Assistant 1.0.0">
   <a href="https://github.com/gomezabajo/Wodel/graphs/contributors"><img src="https://img.shields.io/github/contributors/gomezabajo/Wodel" alt="Contributors"></a>
   <a href="https://github.com/gomezabajo/Wodel/network/members"><img src="https://img.shields.io/github/forks/gomezabajo/Wodel" alt="Forks"></a>
   <a href="https://github.com/gomezabajo/Wodel/stargazers"><img src="https://img.shields.io/github/stars/gomezabajo/Wodel" alt="Stars"></a>
-  <a href="https://raw.githubusercontent.com/gomezabajo/Wodel/master/LICENSE"><img src="https://img.shields.io/github/license/gomezabajo/Wodel" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/gomezabajo/Wodel" alt="License"></a>
 </p>
 
 <p align="center">
   <a href="https://gomezabajo.github.io/Wodel/">Website</a> &middot;
   <a href="https://github.com/gomezabajo/Wodel/wiki/1.-Get-Started">Tutorial</a> &middot;
+  <a href="#whats-new-in-320">Release notes</a> &middot;
   <a href="https://github.com/gomezabajo/Wodel/issues">Report a bug</a>
 </p>
 
 ---
 
-## Table of contents
-
-- [Overview](#overview)
-- [What's new in 3.0.0](#whats-new-in-300)
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Getting started](#getting-started)
-- [A quick example](#a-quick-example)
-- [Wodel](#wodel)
-- [Wodel AI Assistant](#wodel-ai-assistant)
-- [Wodel-Edu](#wodel-edu)
-- [Wodel-Test](#wodel-test)
-- [Roadmap](#roadmap)
-- [Acknowledgements and third-party components](#acknowledgements-and-third-party-components)
-- [Citing Wodel](#citing-wodel)
-- [Funding](#funding)
-- [License](#license)
-- [Credits](#credits)
-
----
-
 ## Overview
 
-Wodel is a **domain-specific language (DSL) for the specification and generation of model
-mutants**. It is *domain-independent*: it can mutate models conforming to arbitrary meta-models,
-so the same tool serves automata, class diagrams, electronic circuits, business processes,
-or any other language defined by an [EMF](https://eclipse.dev/modeling/emf/) meta-model.
+Wodel is a domain-specific language for **model mutation**. A Wodel program describes how to
+change a *seed model* to produce variants called *mutants*. For example, a single command can
+redirect a transition in a finite automaton. The same language can change a gate in a logic
+circuit or replace an operator in a Python abstract syntax tree (AST).
 
-Wodel provides nine mutation primitives — covering object creation and deletion, reference
-redirection, attribute modification, cloning, and retyping (changing an object's type to one of
-its sibling types), among others. The engine verifies that each generated mutant is a valid
-model: it conforms to the domain meta-model and satisfies its integrity constraints. Its
-development environment is extensible, allowing post-processors to be plugged in for different
-applications.
+Wodel works with [Eclipse Modeling Framework (EMF)](https://eclipse.dev/modeling/emf/)
+metamodels. Its Eclipse plug-ins let you write mutation programs, generate mutants, check
+constraints and inspect the changes made to each model.
 
-The repository hosts four closely related tools built around this core:
+| Tool | What you can do |
+| --- | --- |
+| [Wodel](#mutation-and-validation) | Define mutation operators, run them on seed models and inspect the mutation registry. |
+| [Wodel AI Assistant](#wodel-ai-assistant) | Run project commands in Eclipse, analyze results and use an optional language model to draft programs or generate seeds. |
+| [Wodel-Edu](#wodel-edu) | Turn seeds and mutants into exercises, including Moodle quizzes. |
+| [Wodel-Test](#wodel-test) | Build a mutation testing tool for a language and measure how well a test suite detects changes. |
 
-| Tool | Purpose |
-|------|---------|
-| **[Wodel](#wodel)** | The model-mutation DSL and engine. |
-| **[Wodel AI Assistant](#wodel-ai-assistant)** | Conversational and AI-assisted support for authoring, running, analysing, diagnosing, and improving Wodel mutation workflows. |
-| **[Wodel-Edu](#wodel-edu)** | Automated generation of educational exercises from mutated models. |
-| **[Wodel-Test](#wodel-test)** | Synthesis of full mutation-testing environments for arbitrary languages. |
+[Wodel4diac](https://github.com/gomezabajo/Wodel4diac) supports [Eclipse 4diac](https://eclipse.dev/4diac/)
+and IEC 61499 in a separate repository.
 
-See also **[Wodel4diac](https://github.com/gomezabajo/Wodel4diac)**, a Wodel variant compatible
-with [Eclipse 4diac](https://eclipse.dev/4diac/) / IEC 61499, maintained in its own repository.
+## What's new in 3.2.0
 
-## What's new in 3.0.0
+**January 1, 2027**
 
-**Wodel 3.0.0** marks the first AI-assisted release of the Wodel toolset and introduces the first
-public baseline of the **Wodel AI Assistant 1.0.0**. The assistant is integrated with Wodel's Eclipse
-environment and combines deterministic project commands with generative-AI support for model
-mutation engineering.
+- **Semantic validation.** New validators check deterministic finite automata (DFAs) for
+  unreachable states and missing transitions, and logic circuits for invalid wiring and cycles.
+- **Python mutations.** A new [Python AST example](#python-operators) demonstrates exhaustive
+  operator replacement. [Wodel extended features](wodel.additions/feature.xml) now includes
+  a Python validator that checks compilation with CPython and a comparator that detects
+  trivial compiler equivalence (TCE).
+- **Moodle export.** [Wodel-Edu](#wodel-edu) groups DFA alternatives by the language they accept,
+  pairs circuit diagrams with Boolean expressions and preserves indentation in Python questions.
+- **Mutation engine.** Object creation now resolves types and references against the model
+  being mutated. The exhaustive generator handles attribute assignments after operations and
+  checks both ends of a named reference swap.
+- **Mutation testing.** [Wodel-Test](#wodel-test) adds a Python update-site wizard and includes
+  validators when packaging tools for automata and circuits. ATL validation finds metamodels
+  in nested project folders. Java comparison reads the complete class file.
+  Five [ATL example programs](wodeltest.extension.examples/mutator/atl) now use exhaustive generation.
+- **Eclipse packaging.** The build settings now include `plugin.xml` for the DFA, logic
+  circuit and Python validators, the Python TCE comparator and Wodel-Edu's Python
+  code generator. Eclipse uses these files to register the extensions.
+- **Tooling.** Wodel and Wodel-Edu now use Xtext 2.45.0 for code generation.
+  Circuit diagram rendering now uses Apache Batik 1.20.
 
-Major additions in this release include:
-
-- **Wodel AI Assistant 1.0.0** — a conversational assistant for interacting with Wodel projects
-  directly from the IDE, while reusing Wodel's existing commands and execution infrastructure.
-- **Intent-aware command routing** — common requests are resolved deterministically before invoking
-  an LLM. Supported workflows include running mutation jobs, inspecting projects, listing mutants
-  and mutation operators, and cleaning generated output or registry information.
-- **Parameterized mutation execution** — mutation runs can be configured from the assistant with
-  parameters such as the source program, mutant count, number of attempts, mutation blocks, random
-  seed, and registry usage.
-- **AI-assisted Wodel authoring and maintenance** — the assistant can explain Wodel programs,
-  diagnose problems, propose repairs, optionally apply explicit repairs, suggest mutation strategies,
-  and help author mutation programs using Wodel-aware context.
-- **Native seed-model synthesis** — seed generation can invoke Wodel's existing synthesizer/model-
-  finder infrastructure when available.
-- **AI-assisted seed-model generation** — new commands generate EMF/XMI seed models from the
-  domain meta-model and Wodel program. Generation is meta-model-aware and uses Ecore information,
-  Wodel context, previously accepted models, and, when available, an existing valid XMI model as a
-  serialization example.
-- **Iterative validation and repair loop for generated seeds** — candidate XMI is extracted, parsed,
-  loaded as EMF, structurally validated, checked with Wodel's validation facilities, and retried with
-  concrete diagnostics when invalid. Duplicate candidates are rejected and diversity is encouraged
-  across successive seeds.
-- **Mutation-analysis workflows** — the assistant includes facilities for mutant explanation,
-  adequacy analysis, diagnosis of missing mutants, metrics, comparisons, equivalent-mutant support,
-  Wodel-Test result analysis, reproducibility checks, project diagnostics, seed comparison, and
-  seed-improvement guidance.
-- **Validated across heterogeneous meta-models** — the AI seed-generation workflow has been exercised
-  with finite automata, ATL/OCL, and the Eclipse MoDisco Java meta-model, including non-trivial
-  containment structures and cross-references.
-- The release continues to build on the **Eclipse 4.40 / Xtext 2.43** platform introduced in the
-  previous generation of the toolset and retains the **Ubuntu/Linux compatibility fix** contributed
-  with the help of [@jameseb7](https://github.com/jameseb7).
+[Install Wodel](#installation) · [Run the first example](#getting-started) ·
+[Browse the source](#repository-guide) · [Cite Wodel](#citing-wodel)
 
 ## Requirements
 
-- **Java 21** (required to run Eclipse 4.40 / 2026-06)
-- **Eclipse Modeling Tools 4.40** (2026-06) — or the *Eclipse IDE for Java and DSL Developers*
-- **Xtext 2.43** and **EMF** — installed automatically as plugin dependencies via the update site
-- Optional, depending on the features used: **Sirius**, **Epsilon**, and a model-finder /
-  constraint backend for semantic validation
-- For generative-AI features in **Wodel AI Assistant 1.0.0**, an LLM API key must be configured in
-  the assistant preferences or through the supported environment-based fallback. Non-AI assistant
-  commands remain available without invoking the LLM.
+- Use **Java 21** with Eclipse Modeling Tools or an Eclipse IDE configured for Java and DSL
+  development. Wodel uses EMF, EMF Compare, OCL and Xtext.
+- For a source build, use **Xtext 2.45.0** to match the generated code.
+  The [assistant manifest](wodel.ai.assistant/META-INF/MANIFEST.MF) requires Xtext 2.44 or
+  later in the 2.x series. The [DFA](wodel.semantic.validation.dfa/META-INF/MANIFEST.MF)
+  and [circuit](wodel.semantic.validation.lc/META-INF/MANIFEST.MF) validators require EMF
+  Ecore 2.44 and Ecore XMI 2.41 or later in their respective 2.x series.
+- For Python compiler checks, use [CPython](#python-operators). Only the assistant's
+  [generative features](#wodel-ai-assistant) require an API key.
 
 ## Installation
 
-Wodel is provided as a set of Eclipse plug-ins.
+### Eclipse update site
 
-### Option 1: Install from the update site (recommended)
+1. Open **Help → Install New Software…** and choose **Add…**.
+2. Enter `Wodel` as the name and use the following location.
 
-1. In Eclipse, open **Help → Install New Software…**
-2. Click **Add…** and enter the Wodel update site:
-
-   ```
+   ```text
    https://gomezabajo.github.io/Wodel/update-site/
    ```
 
-3. Select **Wodel** from the list, click **Next**, and follow the wizard to complete the installation.
-4. Restart Eclipse when prompted.
+3. Select **Wodel core**, **EMF model validation**, **EMF model comparison** and
+   **Wodel examples** for the quick start. Add the features you need from the table below.
+4. Review the dependencies, complete the wizard and restart Eclipse when prompted.
 
-> **Requirements:** Eclipse Modeling Tools 4.40 2026-06 with EMF, running on Java 21.
+| To use | Select |
+| --- | --- |
+| Semantic validation and comparison for DFAs, logic circuits and Python | **Wodel extended features** |
+| Mutation metrics | **Mutation footprints views** |
+| Native seed generation with USE/Kodkod | **Seed automated synthesis** |
+| Exercise generation, sample projects and Python code rendering | **Wodel-Edu core** and **Wodel-Edu extended features** |
+| Mutation testing, examples and update-site wizards | **Wodel-Test core** and **Wodel-Test extended features** |
 
-### Option 2: Pre-packaged distributions
+- **Check Python mutants.** The [Wodel extended features](wodel.additions/feature.xml)
+  package includes the Python validator and TCE comparator. Both require `wodeltest.extension`.
+  If Eclipse reports that bundle as missing, select [Wodel-Test core](wodel.wodeltest/feature.xml)
+  from the same update site.
+- **Display Python code in exercises.** The [Wodel-Edu extended features](wodeledu.additions/feature.xml)
+  package includes the [Python model-to-text plug-in](wodeledu.model2text.py). See the
+  [Moodle example](#generate-moodle-questions) for how to use it.
 
-If you prefer a ready-to-run environment, you can download:
+The [update site](https://gomezabajo.github.io/Wodel/update-site/) serves published builds.
+The [project website](https://gomezabajo.github.io/Wodel/) also links to preconfigured
+distributions. Check the build you are installing if you need a specific release.
 
-- [Standalone Eclipse with Wodel pre-installed](https://www.dropbox.com/scl/fi/ygwr91ir761bexl9uj2es/eclipse.zip?rlkey=x5negwalmf30fzjmfyxr10sj7&dl=0)
-- [Windows 7 x64 VirtualBox VM with Wodel](https://www.dropbox.com/scl/fi/wlpr7e0ab0981kvfthi5n/Windows.7.x64.Wodel.2.0.zip?rlkey=hxlk3y0mh3flqp6763dfsgm20&st=pkor7ex6&dl=0)
+### From source
 
-### Option 3: From source
+Clone the [repository](https://github.com/gomezabajo/Wodel) and import the required projects
+through **File → Import… → General → Existing Projects into Workspace** in Eclipse with the
+Plug-in Development Environment (PDE). Use the [feature definitions](#repository-guide) to
+choose the projects. Resolve the target platform and local JARs listed in each bundle's
+`META-INF/MANIFEST.MF` and `.classpath` before launching an Eclipse Application.
+For example, the [Wodel utilities project](wodel.utils/.classpath) references
+`lib/jython-standalone-2.7.5.jar`, and [ATL comparison](wodel.semantic.comparison.atl/.classpath)
+references `lib/xmlunit-core-2.14.1.jar`.
 
-Clone this repository and import the plug-in projects into an Eclipse workspace with the Plug-in Development Environment (PDE) installed. 
+## Getting started
 
-## Getting Started
+1. Open **File → New → Other… → Wodel → Examples → Finite Automata (1)**.
+2. Accept the defaults. The wizard creates the `fa1` project, a program in
+   `src/fa1.mutator` and [seed models](wodel.project.examples/models/automata) in `data/model/`.
+3. Right-click `src/fa1.mutator` and select **Wodel… → Execute Mutations**.
+4. Open `data/out/` to inspect the generated models. To trace a change, enable
+   **Generate registry** in **Preferences → Wodel** before running the program.
 
-Once installed, create your first Wodel project via **File → New → Other… → Wodel → New Wodel Project**, and follow the [Get Started tutorial](https://github.com/gomezabajo/Wodel/wiki/1.-Get-Started). A complete example project (finite automata) is available [here](https://gomezabajo.github.io/Wodel/zip/automata/DFAWodel.zip).
+For your own metamodel, choose **File → New → Other… → Wodel → New Wodel Project**.
+See the [tutorial](https://github.com/gomezabajo/Wodel/wiki/1.-Get-Started) and
+[additional examples](https://gomezabajo.github.io/Wodel/samples.html).
 
-Wodel 3.0.0 also includes the **Wodel AI Assistant 1.0.0**. From an active Wodel project, the assistant
-can execute common project actions, analyse mutation artefacts, help author or repair Wodel programs,
-and generate or assess seed models. See [Wodel AI Assistant](#wodel-ai-assistant) below.
+![Wodel editor and mutation views in Eclipse](https://gomezabajo.github.io/Wodel/images/wodelIDE.png)
 
-## A quick example
+## Mutation and validation
 
-The following Wodel program generates two mutants of Finite Automaton models by redirecting the target of a transition to a different state:
+### Redirect a transition
 
-```
+This smaller program uses the default `fa1` project paths. It requests two mutants. Each
+application selects a transition and redirects its `tar` reference to a different state.
+
+```text
 generate 2 mutants
 in "data/out/"
 from "data/model/"
-metamodel "http://dfaAutomaton/1.0"
+metamodel "/fa1/data/model/DFAAutomaton.ecore"
 
 with commands {
-     modify target tar from one Transition to other State
+    modify target tar from one Transition to other State
 }
 ```
 
-Mutations can also be organized into *blocks* — optionally chained, so that one block mutates the mutants produced by a previous one — and constrained with OCL to ensure that every generated mutant remains a valid model:
+For example, [`dfa1.model`](wodel.project.examples/models/automata/dfa1.model) has a transition
+from `s0` to the final state `s1` on input `a`. Redirecting that transition to `s0` makes the
+automaton reject the one-letter word `a`. Validation and duplicate filtering can reduce the
+number of mutants saved.
 
-```
+Wodel's nine mutation primitives cover object and reference creation and deletion, reference
+redirection, attribute changes, cloning and retyping. Use `with blocks` to name groups of
+commands, `from` to chain blocks and `constraints` to add OCL invariants. Use
+`generate exhaustive mutants` to enumerate applicable choices. See the
+[Wodel grammar](wodel.dsls.wodel/src/wodel/dsls/Wodel.xtext) for the full syntax.
+
+<details>
+<summary>Chain two blocks and require every state to be reachable</summary>
+
+The second block renames a state in a mutant produced by the first block. The OCL constraint
+follows incoming transitions to check that each state is reachable from an initial state.
+
+```text
 generate mutants
 in "data/out/"
-from "data/model/exercise1.model"
-metamodel "http://dfaAutomaton/1.0"
+from "data/model/dfa1.model"
+metamodel "/fa1/data/model/DFAAutomaton.ecore"
 
 with blocks {
-    first {
-         modify target tar from one Transition to other State [3]
+    redirect {
+        modify target tar from one Transition to other State
     } [2]
-    second from first repeat=no {
-         modify one State with { name = random-string(4,6)}
+    rename from redirect repeat=no {
+        modify one State with { name = random-string(4,6) }
     } [3]
 }
 constraints {
     context State connected:: "isInitial or Set{self}->
-            closure(s | Transition.allInstances()->
-            select(t | t.tar=s)->collect(src))->exists(s | s.isInitial)"
+        closure(s | Transition.allInstances()->
+        select(t | t.tar=s)->collect(src))->exists(s | s.isInitial)"
 }
 ```
 
-The Wodel engine checks that each mutant conforms to the domain meta-model and satisfies its integrity constraints, and avoids generating duplicated mutants.
-
-![The Wodel IDE](http://gomezabajo.github.io/Wodel/images/wodelIDE.png)
-
-
-> [`wodel.examples`](https://github.com/gomezabajo/Wodel/tree/master/wodel.examples) /
-> [`wodel.project.examples`](https://github.com/gomezabajo/Wodel/tree/master/wodel.project.examples),
-> and follow the [tutorial](https://github.com/gomezabajo/Wodel/wiki/1.-Get-Started) for the
-> authoritative syntax.
-
-
-Running the program produces a folder of valid mutants, ready to be consumed by Wodel-Edu, Wodel-Test, or a custom post-processor. More examples are available on the
-[samples page](https://gomezabajo.github.io/Wodel/samples.html).
-
----
-
-## Wodel
-
-Wodel is the core DSL described in [Overview](#overview). Learn more:
-
-- [Wodel website](https://gomezabajo.github.io/Wodel/)
-- [Wodel tutorial](https://github.com/gomezabajo/Wodel/wiki/1.-Get-Started)
-
-<details>
-<summary><b>Wodel plugins</b></summary>
-
-- [wodel.core](https://github.com/gomezabajo/Wodel/tree/master/wodel.core)
-  - [wodel.dsls.wodel](https://github.com/gomezabajo/Wodel/tree/master/wodel.dsls.wodel) &middot; [wodel.dsls.wodel.ide](https://github.com/gomezabajo/Wodel/tree/master/wodel.dsls.wodel.ide) &middot; [wodel.dsls.wodel.ui](https://github.com/gomezabajo/Wodel/tree/master/wodel.dsls.wodel.ui)
-  - [wodel.extension](https://github.com/gomezabajo/Wodel/tree/master/wodel.extension) &middot; [wodel.models](https://github.com/gomezabajo/Wodel/tree/master/wodel.models) &middot; [wodel.postprocessor](https://github.com/gomezabajo/Wodel/tree/master/wodel.postprocessor)
-  - [wodel.project](https://github.com/gomezabajo/Wodel/tree/master/wodel.project) &middot; [wodel.registry](https://github.com/gomezabajo/Wodel/tree/master/wodel.registry) &middot; [wodel.registry.reduce](https://github.com/gomezabajo/Wodel/tree/master/wodel.registry.reduce) &middot; [wodel.run](https://github.com/gomezabajo/Wodel/tree/master/wodel.run)
-  - [wodel.semantic.comparison](https://github.com/gomezabajo/Wodel/tree/master/wodel.semantic.comparison) &middot; [wodel.semantic.validation](https://github.com/gomezabajo/Wodel/tree/master/wodel.semantic.validation)
-  - [wodel.syntactic.comparison](https://github.com/gomezabajo/Wodel/tree/master/wodel.syntactic.comparison) &middot; [wodel.syntactic.validation](https://github.com/gomezabajo/Wodel/tree/master/wodel.syntactic.validation) &middot; [wodel.utils](https://github.com/gomezabajo/Wodel/tree/master/wodel.utils)
-- [wodel.footprints](https://github.com/gomezabajo/Wodel/tree/master/wodel.footprints)
-  - [wodel.metrics.command](https://github.com/gomezabajo/Wodel/tree/master/wodel.metrics.command) &middot; [wodel.metrics.data](https://github.com/gomezabajo/Wodel/tree/master/wodel.metrics.data) &middot; [wodel.metrics.debug](https://github.com/gomezabajo/Wodel/tree/master/wodel.metrics.debug) &middot; [wodel.metrics.dynamic](https://github.com/gomezabajo/Wodel/tree/master/wodel.metrics.dynamic) &middot; [wodel.metrics.fixed](https://github.com/gomezabajo/Wodel/tree/master/wodel.metrics.fixed)
-- [wodel.additions](https://github.com/gomezabajo/Wodel/tree/master/wodel.additions)
-  - [wodel.semantic.comparison.atl](https://github.com/gomezabajo/Wodel/tree/master/wodel.semantic.comparison.atl) &middot; [wodel.semantic.comparison.dfa](https://github.com/gomezabajo/Wodel/tree/master/wodel.semantic.comparison.dfa) &middot; [wodel.semantic.comparison.java](https://github.com/gomezabajo/Wodel/tree/master/wodel.semantic.comparison.java) &middot; [wodel.semantic.validation.atl](https://github.com/gomezabajo/Wodel/tree/master/wodel.semantic.validation.atl) &middot; [wodel.semantic.validation.java](https://github.com/gomezabajo/Wodel/tree/master/wodel.semantic.validation.java)
-- [wodel.examples](https://github.com/gomezabajo/Wodel/tree/master/wodel.examples)
-  - [wodel.project.examples](https://github.com/gomezabajo/Wodel/tree/master/wodel.project.examples)
-- [wodel.json](https://github.com/gomezabajo/Wodel/tree/master/wodel.json)
-  - [wodel.postprocessor.json](https://github.com/gomezabajo/Wodel/tree/master/wodel.postprocessor.json)
-- [wodel.asple](https://github.com/gomezabajo/Wodel/tree/master/wodel.asple)
-  - [wodel.dsls.asple](https://github.com/gomezabajo/Wodel/tree/master/wodel.dsls.asple) &middot; [wodel.dsls.asple.ide](https://github.com/gomezabajo/Wodel/tree/master/wodel.dsls.asple.ide) &middot; [wodel.dsls.asple.ui](https://github.com/gomezabajo/Wodel/tree/master/wodel.dsls.asple.ui)
-- [wodel.seed.synthesis](https://github.com/gomezabajo/Wodel/tree/master/wodel.seed.synthesis)
-  - [wodel.synthesizer](https://github.com/gomezabajo/Wodel/tree/master/wodel.synthesizer)
-- [wodel.emf.comparison](https://github.com/gomezabajo/Wodel/tree/master/wodel.emf.comparison)
-  - [wodel.syntactic.comparison.emf](https://github.com/gomezabajo/Wodel/tree/master/wodel.syntactic.comparison.emf)
-- [wodel.emf.validation](https://github.com/gomezabajo/Wodel/tree/master/wodel.emf.validation)
-  - [wodel.syntactic.validation.emf](https://github.com/gomezabajo/Wodel/tree/master/wodel.syntactic.validation.emf)
-
 </details>
+
+### Python operators
+
+Under **File → New → Other… → Wodel → Examples**, choose the Python example.
+The [wizard](wodel.project.examples/src/wodel/project/examples/wizards/PythonWizard.java)
+creates a project called `python` by default. It includes a [Python 3.14 AST metamodel](wodel.project.examples/models/py/python.ecore)
+and a [seed model](wodel.project.examples/models/py/bits.model) with five bitwise operations.
+The following program isolates one block from that example.
+
+```text
+generate exhaustive mutants
+in "data/out/"
+from "data/model/"
+metamodel "/python/data/model/python.ecore"
+
+with blocks {
+    bwor_lshift {
+        retype one LShift as [RShift, BitOr, BitXor, BitAnd]
+    }
+}
+```
+
+For `x << n`, the four candidate replacements are `x >> n`, `x | n`, `x ^ n` and `x & n`.
+The [Python validator](wodel.semantic.validation.py) compiles a Python file or the source
+rendered from an AST. The [TCE comparator](wodel.semantic.comparison.py) compares normalized
+CPython bytecode. Neither check imports or runs the candidate module. A bytecode difference
+alone cannot establish that two programs behave differently.
+
+Set the JVM property `wodel.python.executable` or the environment variable `WODEL_PYTHON`
+to the CPython executable. The property takes precedence. The defaults are `python` on
+Windows and `python3` elsewhere.
+
+With **Wodel extended features** installed, select the Python project and open
+**Preferences → Wodel**. Choose **Python program semantic validation** to check compilation.
+To filter compiler-equivalent mutants, enable **Discard semantic equivalent mutants** and
+select **Python program semantic comparison (TCE)**.
+
+### Choose the checks for your model
+
+Select the project and open **Preferences → Wodel**. The available extensions depend on the
+metamodel namespace and installed plug-ins.
+Choose a domain validator under **Mutants valid programs extension**. To filter equivalent
+mutants, enable **Discard semantic equivalent mutants** and select a comparator.
+Validation checks a candidate on its own. Comparison can tell you whether it differs from the seed.
+
+| Domain | Validation | Comparison |
+| --- | --- | --- |
+| EMF | [Model conformance](wodel.syntactic.validation.emf) and configured constraints | [Syntactic duplicate detection](wodel.syntactic.comparison.emf) |
+| DFA | [Six DFA rules](wodel.semantic.validation.dfa) cover initial and final states, unique state names and alphabet symbols, reachability and deterministic, complete transitions. | [Accepted languages](wodel.semantic.comparison.dfa) |
+| Logic circuits | [Gate arity, names and wiring](wodel.semantic.validation.lc). The default profile also requires an acyclic circuit with one output. | [Generated Boolean expressions](wodel.semantic.comparison.lc) |
+| Python | [EMF checks and CPython compilation](wodel.semantic.validation.py) | [Trivial compiler equivalence](wodel.semantic.comparison.py) |
+| Java | [Java program validation](wodel.semantic.validation.java) | [Compiled class files](wodel.semantic.comparison.java) |
+| ATL | [Transformation analysis with anATLyzer](wodel.semantic.validation.atl) | [Compiled ATL modules (.asm)](wodel.semantic.comparison.atl) |
+
+The introductory automata include partial transition tables. The DFA validator requires exactly
+one outgoing transition per symbol at every state. For that check, use the
+[complete DFA examples](wodel.project.examples/models/wodeledufa) with their accompanying
+`DFAAutomaton.ecore`. Both sets of examples use the same namespace.
 
 ## Wodel AI Assistant
 
-**Wodel AI Assistant 1.0.0** is the first released baseline of Wodel's conversational and
-AI-assisted environment. It is designed as an additional interaction layer over Wodel rather than
-as a replacement for the existing DSL, editors, commands, mutation engine, validators, synthesizer,
-or Wodel-Test infrastructure.
+**Wodel AI Assistant 1.0.0** is part of Wodel core. With a Wodel project selected, open
+**Window → Show View → Other… → Wodel → Chat** and type `/help`. Project inspection, source
+validation and mutation execution work without an API key.
 
-The assistant combines **deterministic command handling** for well-defined IDE operations with
-**LLM-backed tasks** for activities where explanation, synthesis, diagnosis, or guided improvement
-are useful. LLM startup is lazy, so ordinary Wodel commands do not require an AI request.
-
-### Project and mutation commands
-
-The assistant can reuse Wodel's native Eclipse commands and project context for common operations.
-The supported conversational/slash-command workflows include, among others:
-
-- `/run` and `/all` — execute the corresponding Wodel mutation workflows.
-- `/mutants` — inspect generated mutants.
-- `/operators` — inspect the mutation operators/commands defined for the project.
-- `/project` — summarise the active Wodel project and its relevant resources.
-- `/clean-output` and `/clean-registry` — clean generated mutation artefacts or registry data.
-- `/help` — display the available assistant commands.
-
-Mutation execution can also be parameterised. For example:
+For the default `fa1` example, enter these commands one at a time. Wait for generation to
+finish before checking coverage.
 
 ```text
-/generate program=testFA1 mutants=20 attempts=5 blocks=BlockA,BlockB seed=1234 registry=true
+/validate
+/blocks
+/generate program=fa1.mutator mutants=10 attempts=5 seed=42 registry=true
+/adequacy program=fa1.mutator
 ```
 
-The request is translated into Wodel's mutation-execution infrastructure, preserving options such as
-the selected source program/model, number of mutants, attempts, block selection, random seed, and
-registry use.
+Here, `seed=42` controls the random number generator. A *seed model* is the input model
+that Wodel mutates. The registry records which commands ran and which objects they changed.
 
-### AI-assisted Wodel engineering
+| Task | Commands |
+| --- | --- |
+| Inspect the project and installation | `/project`, `/blocks`, `/validate`, `/doctor` |
+| Execute one program, all programs or a configured run | `/run`, `/all`, `/generate` |
+| Open the mutant or operator generation wizard | `/mutants`, `/operators` |
+| Analyze changes and coverage | `/explain-mutant`, `/adequacy`, `/why-no-mutants`, `/metrics` |
+| Compare results and record a run | `/compare-mutants`, `/equivalents`, `/compare-seeds`, `/reproduce` |
+| Use installed Wodel-Test features | `/test`, `/test-results`, `/survivors`, `/optimise-mutants` |
+| Clear generated files or registry data | `/clean-output`, `/clean-registry` |
 
-Wodel-aware AI tasks use the current project, active `.mutator` source, language reference, and
-meta-model information as context. Current workflows include:
+### Author programs and generate seeds
 
-- `/explain` — explain a Wodel mutation program or selected fragment.
-- `/diagnose` — analyse likely problems and validation failures.
-- `/repair` — propose a corrected Wodel program.
-- `/repair ... apply=true` — explicitly apply an accepted repair to the source.
-- `/suggest` — suggest mutation operations or strategies appropriate to the current context.
-- `/author` — help author Wodel mutation programs from a natural-language objective.
+Use `/seeds 3` for native synthesis with the optional USE/Kodkod synthesizer. This command
+works without an API key.
 
-Generated or repaired Wodel source is checked through Wodel/Xtext validation and can be iteratively
-refined using validation feedback. Repairs are not silently applied: source modification requires an
-explicit apply request.
+For generative tasks, set **gen-AI API Key** in **Preferences → Wodel** or set
+`OPENAI_API_KEY` before starting Eclipse. The assistant can send source code, metamodel
+information and example models to the configured API. Use project data you can share with that service.
 
-### Seed-model generation
-
-Wodel AI Assistant provides two complementary ways to create seed models.
-
-**Native synthesis.** The `/seed` and `/seeds` workflows can invoke Wodel's existing model-synthesis
-infrastructure (including the `wodel.synthesizer` facilities when available). This remains separate
-from the random seed used to reproduce mutation execution.
-
-**AI-assisted synthesis.** `/seeds-ai` (also available through the AI-seed aliases supported by the
-assistant) asks the LLM to generate EMF/XMI models conforming to the project's domain meta-model.
-Unlike unconstrained text generation, the workflow is grounded in the actual Wodel project:
-
-1. the active Wodel source and meta-model are resolved;
-2. the relevant `EPackage`s and Ecore classifiers/features are inspected;
-3. the Wodel program and optional requested model features are added to the generation context;
-4. when a valid seed already exists, one valid XMI model is supplied as a **serialization example**
-   so the LLM can learn the concrete containment, `xsi:type`, namespace, and cross-reference idioms
-   used by that meta-model;
-5. the LLM is required to return one XMI document rather than prose;
-6. the candidate is parsed and loaded through EMF, checked for resource/load errors, structurally
-   validated, and passed through Wodel's model-validation facilities;
-7. validation errors are fed back to the LLM and generation is retried when necessary;
-8. accepted models are fingerprinted to reject duplicates and are used as context to encourage
-   subsequent seeds to be structurally different; and
-9. validated models are stored using the `<program>_aiN.model` naming scheme.
-
-This validation loop is especially important for large meta-models, where XML can be well formed yet
-still violate EMF typing, containment, abstract-class, or reference constraints. The serialization-
-example mechanism also helps with meta-model-specific representations such as intermediate
-`TypeAccess` objects and URI-fragment references in the Eclipse MoDisco Java meta-model.
-
-The workflow has been exercised with several substantially different domains, including **deterministic
-finite automata**, **ATL/OCL abstract-syntax models**, and **Eclipse MoDisco Java models**. These tests
-cover simple graph-shaped models as well as deep containment hierarchies, typed OCL/Java expressions,
-and non-trivial EMF cross-references.
-
-### Analysis and feedback workflows
-
-The assistant also provides post-generation and post-mutation analysis. The implemented workflows
-cover:
-
-- explanation of individual mutants and mutation effects;
-- mutation adequacy and applicability analysis;
-- diagnosis of situations in which no mutants are produced;
-- mutation metrics and comparisons between generated artefacts;
-- support for analysing potentially equivalent mutants;
-- Wodel-Test result and optimiser information;
-- project/installation diagnostics ("doctor" workflows);
-- reproducibility information for mutation runs;
-- comparison of seed models; and
-- guidance for improving seeds when the current models do not exercise enough mutation commands.
-
-Together, these facilities enable an iterative workflow in which a user can **author or inspect a
-Wodel program → generate or select seeds → run mutation → analyse adequacy/results → improve the
-program or seeds** without leaving the Wodel environment.
-
-<details>
-<summary><b>Wodel AI Assistant plugin</b></summary>
-
-- [wodel.ai.assistant](https://github.com/gomezabajo/Wodel/tree/master/wodel.ai.assistant)
-
-</details>
+- Use `/explain` and `/diagnose` to investigate a program. Use `/author`, `/suggest` or
+  `/repair` to request source changes. Review the proposed repair first. The assistant writes
+  a repair only when you explicitly add `apply=true` and Xtext reports no errors.
+- Use `/seeds-ai 3` to request three XMI models. The assistant uses the metamodel and
+  Wodel program as context, checks candidates with EMF and Wodel, retries invalid output
+  and rejects duplicate fingerprints. Accepted models use the name `<program>_aiN.model`.
+- After a run with `registry=true`, use `/improve-seeds` to request models targeting uncovered
+  mutation commands. Rerun generation and use `/adequacy` to see whether coverage improved.
 
 ## Wodel-Edu
 
-Wodel-Edu is an extension to Wodel for the **automated generation of exercises**. It produces
-seven kinds of exercises:
+Wodel-Edu turns mutation blocks into exercises. With the example plug-ins installed, open
+**File → New → Other… → Wodel → Wodel-Edu** and choose
+[Finite Automata](wodeledu.extension.examples/models/wodeledufa),
+[Logic Circuits](wodeledu.extension.examples/models/wodeledulc),
+[UML Class Diagrams](wodeledu.extension.examples/models/wodeleducd) or
+[Python Programming](wodeledu.extension.examples/models/wodeledupy).
 
-- **Alternative response** — the student decides whether a diagram or its textual representation is correct.
-- **Multiple diagram choice** — the student selects which of the shown diagrams is correct.
-- **Multiple text choice** — the student selects which of the shown textual representations is correct.
-- **Multiple emendation choice** — the student selects which text options fix the shown diagram.
-- **Match pairs choice** — the student matches each statement on the left with the correct drop-down option.
-- **Missing words choice** — the student fills the gaps in a text using the correct drop-down options to match the statement.
-- **Text drag and drop** — the student fills the gaps in a text using labelled options grouped in categories to match the statement.
+The [EduTest grammar](wodeledu.dsls.edutest/src/wodeledu/dsls/EduTest.xtext) defines
+seven exercise types. Alternative responses have separate keywords for diagrams and text.
 
-Learn more:
+| Exercise | EduTest keyword | Student task |
+| --- | --- | --- |
+| Alternative response | `AlternativeResponse`, `AlternativeTextResponse` | Decide whether a diagram or textual representation is correct. |
+| Diagram choice | `MultiChoiceDiagram` | Select the correct diagram. |
+| Text choice | `MultiChoiceText` | Select the correct text or program. |
+| Emendation | `MultiChoiceEmendation` | Identify the edits that correct a diagram or program. |
+| Matching | `MatchPairs` | Match each variant to its description. |
+| Missing words | `MissingWords` | Choose an option for each gap. |
+| Drag and drop | `DragAndDropText` | Drag items into the correct positions. |
 
-- [Wodel-Edu website](https://gomezabajo.github.io/Wodel/wodel-edu.html)
-- [Wodel-Edu tutorial](https://github.com/gomezabajo/Wodel/wiki/2.-Get-Started-with-Wodel-Edu)
+### Generate Moodle questions
 
-<details>
-<summary><b>Wodel-Edu plugins</b></summary>
+Choose **Preferences → Wodel-Edu → Wodel-Edu mode → Moodle**. Generate the mutants for
+the example, then save the corresponding `.test` file. With the default output settings,
+look for the Moodle XML in `src-gen/xml/`. Other modes include Web, HotPotatoes, PoLyGloT,
+AndroidApp and iOSApp.
 
-- [wodel.wodeledu](https://github.com/gomezabajo/Wodel/tree/master/wodel.wodeledu)
-  - [wodeledu.extension](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.extension) &middot; [wodeledu.model2text](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.model2text) &middot; [wodeledu.models](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.models) &middot; [wodeledu.run](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.run) &middot; [wodeledu.utils](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.utils)
-- [wodeledu.additions](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.additions)
-  - [wodel.semantic.comparison.lc](https://github.com/gomezabajo/Wodel/tree/master/wodel.semantic.comparison.lc) &middot; [wodeledu.extension.examples](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.extension.examples) &middot; [wodeledu.model2text.dfa](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.model2text.dfa) &middot; [wodeledu.model2text.lc](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.model2text.lc)
+- **DFA matching.** For a `reg-exp` question, Wodel-Edu excludes mutants that recognize
+  the seed language and keeps one representative per distinct changed language. Each question
+  needs at least two such languages over the seed's alphabet.
+- **Logic circuits.** A `bool-exp` true/false question uses the original Boolean expression
+  even when the displayed diagram is a mutant. Repair questions can ask students to identify
+  a gate change.
+- **Python.** In an EduTest `.test` file, use `text='py-code'` to display Python source
+  generated from a Python 3.14 AST. For example, the
+  [Python Programming wizard](wodeledu.extension.examples/src/wodeledu/extension/examples/wizards/WodelEduPythonWizard.java)
+  uses [`max2.model`](wodeledu.extension.examples/models/wodeledupy/max2.model) to ask students
+  which function returns the larger of two integers. Matching questions pair code variants
+  with their edits. Missing-word questions draw alternatives from a single token position.
+  Drag-and-drop questions can ask students to restore the order of assignments.
+  The multiple-choice generator removes duplicate answers and balances positive and negative
+  credit for checkbox questions.
 
-**eduTest DSL** — [wodeledu.dsls.edutest](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.dsls.edutest) &middot; [.ide](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.dsls.edutest.ide) &middot; [.ui](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.dsls.edutest.ui)
-
-**modelDraw DSL** — [wodeledu.dsls.modeldraw](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.dsls.modeldraw) &middot; [.ide](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.dsls.modeldraw.ide) &middot; [.ui](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.dsls.modeldraw.ui)
-
-**modelText DSL** — [wodeledu.dsls.modeltext](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.dsls.modeltext) &middot; [.ide](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.dsls.modeltext.ide) &middot; [.ui](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.dsls.modeltext.ui)
-
-**mutaText DSL** — [wodeledu.dsls.mutatext](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.dsls.mutatext) &middot; [.ide](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.dsls.mutatext.ide) &middot; [.ui](https://github.com/gomezabajo/Wodel/tree/master/wodeledu.dsls.mutatext.ui)
-
-</details>
+[Wodel-Edu website](https://gomezabajo.github.io/Wodel/wodel-edu.html) ·
+[Wodel-Edu tutorial](https://github.com/gomezabajo/Wodel/wiki/2.-Get-Started-with-Wodel-Edu)
 
 ## Wodel-Test
 
-Wodel-Test is built on top of Wodel. Because Wodel is language-independent, mutation operators
-can be defined for any language given by a meta-model. Once the operators are defined,
-**Wodel-Test generates a complete Mutation Testing (MT) environment for that language as an
-Eclipse plugin**. The generated MT tool parses a program into a model conforming to the language
-meta-model, applies the mutation operators, evaluates the test suite against the resulting
-mutants, and reports a rich collection of metrics about the MT process.
+Wodel-Test generates an Eclipse plug-in for mutation testing in a target language. You
+provide a metamodel, mutation operators and the code that connects the language to its
+test runner. The resulting tool creates mutants, runs the test suite and reports which
+mutants the tests killed and which survived.
 
-Learn more:
+Under **File → New → Other… → Wodel**, select **Wodel-Test** to create an example project
+or **Wodel-Test update-sites** to package a tool. The example wizards cover Java, ATL,
+finite automata (FA), logic circuits (LC), chatbots and Python.
 
-- [Wodel-Test website](https://gomezabajo.github.io/Wodel/Wodel-Test/)
-- [Wodel-Test companion repository](https://github.com/gomezabajo/Wodel-Test)
-- [Wodel-Test designer tutorial](https://github.com/gomezabajo/Wodel-Test/wiki/Get-Started-with-Wodel%E2%80%90Test-Designer)
+### Try the Python example
 
-<details>
-<summary><b>Wodel-Test plugins</b></summary>
+Choose **Wodel-Test → Python**. The [example runner](wodeltest.extension.examples/wodeltest/py/WodelTest.java)
+invokes `python -m pytest`. Ensure that Eclipse can find `python` on its path and that
+this interpreter has `pytest` installed. The `WODEL_PYTHON` setting applies to the compiler
+checks only.
 
-- [wodel.wodeltest](https://github.com/gomezabajo/Wodel/tree/master/wodel.wodeltest)
-  - [wodeltest.designer](https://github.com/gomezabajo/Wodel/tree/master/wodeltest.designer) &middot; [wodeltest.extension](https://github.com/gomezabajo/Wodel/tree/master/wodeltest.extension) &middot; [wodeltest.optimiser](https://github.com/gomezabajo/Wodel/tree/master/wodeltest.optimiser) &middot; [wodeltest.run](https://github.com/gomezabajo/Wodel/tree/master/wodeltest.run)
-- [wodeltest.additions](https://github.com/gomezabajo/Wodel/tree/master/wodeltest.additions)
-  - [wodeltest.conga.parsers](https://github.com/gomezabajo/Wodel/tree/master/wodeltest.conga.parsers) &middot; [wodeltest.extension.examples](https://github.com/gomezabajo/Wodel/tree/master/wodeltest.extension.examples) &middot; [wodeltest.optimiser.subsumption](https://github.com/gomezabajo/Wodel/tree/master/wodeltest.optimiser.subsumption)
+The example pairs [`bits.py`](wodeltest.extension.examples/wodeltest/sample/py/sut/bits.py)
+with [`test_bits.py`](wodeltest.extension.examples/wodeltest/sample/py/test/test_bits.py).
+For instance, a test expects `desplazar_izquierda(4, 1)` to return `8`. Replacing `<<` with
+`>>` returns `2`, so that test kills the mutant.
 
-</details>
+### Package a Python mutation testing tool
 
----
+To distribute your own tool, choose **Wodel-Test update-sites → Wodel-Test for Python**.
+The [wizard](wodeltest.extension.examples/src/wodeltest/extension/examples/wizards/generators/updatesite/WodelTest4PyUpdateSiteWizard.java)
+selects `wodel.semantic.validation.py` and `wodel.semantic.comparison.py` for the generated
+update site. To use these checks in an existing Eclipse installation, select
+**Wodel extended features** from the [main Wodel update site](#eclipse-update-site).
+
+[Wodel-Test website](https://gomezabajo.github.io/Wodel/Wodel-Test/) ·
+[Companion repository](https://github.com/gomezabajo/Wodel-Test) ·
+[Designer tutorial](https://github.com/gomezabajo/Wodel-Test/wiki/Get-Started-with-Wodel%E2%80%90Test-Designer)
+
+## Repository guide
+
+The [main Wodel update site](wodel.updatesite/site.xml), [Wodel-Edu](wodeledu.updatesite/site.xml),
+[Wodel-Test Designer](wodeltest.designer/site.xml) and [Wodel-Test](wodeltest.updatesite/site.xml)
+each have a `site.xml` descriptor. Each feature's `feature.xml` identifies its plug-ins.
+
+When exporting a plug-in that contributes an Eclipse extension, include its `plugin.xml`
+in the `bin.includes` list in `build.properties`. For example, the Python renderer's
+[extension declaration](wodeledu.model2text.py/plugin.xml) registers the class that
+generates code, and its [build settings](wodeledu.model2text.py/build.properties)
+include that declaration in the binary build.
+
+| Area | Source and feature definitions |
+| --- | --- |
+| Wodel | [Core](wodel.core/feature.xml), [DSL](wodel.dsls.wodel), [project wizards](wodel.project), [execution](wodel.run), [runtime utilities](wodel.utils), [examples](wodel.examples/feature.xml) |
+| Domain checks | [Wodel extended features](wodel.additions/feature.xml) for DFAs, logic circuits and Python. [Wodel-Test extended features](wodeltest.additions/feature.xml) for Java and ATL. |
+| Extension points | [Semantic validation](wodel.semantic.validation), [semantic comparison](wodel.semantic.comparison), [post-processors](wodel.postprocessor), [JSON output](wodel.json/feature.xml) |
+| Analysis and generation | [Registry](wodel.registry), [footprints](wodel.footprints/feature.xml), [seed synthesis](wodel.seed.synthesis/feature.xml), [AI assistant](wodel.ai.assistant) |
+| ASPLE | [ASPLE](wodel.asple/feature.xml), [ASPLE grammar](wodel.dsls.asple/src/wodel/dsls/ASPLE.xtext) |
+| Wodel-Edu | [Core](wodel.wodeledu/feature.xml), [extensions](wodeledu.additions/feature.xml), [Moodle generators](wodeledu.dsls.edutest/src/wodeledu/dsls/generator/moodle), [ModelDraw](wodeledu.dsls.modeldraw), [ModelText](wodeledu.dsls.modeltext), [MutaText](wodeledu.dsls.mutatext) |
+| Wodel-Test | [Core](wodel.wodeltest/feature.xml), [extensions](wodeltest.additions/feature.xml), [designer](wodeltest.designer), [examples](wodeltest.extension.examples), [subsumption optimizer](wodeltest.optimiser.subsumption) |
 
 ## Roadmap
 
-With **Wodel AI Assistant 1.0.0** now available as part of Wodel 3.0.0, future work is focused on
-improving the quality and automation of AI-assisted mutation engineering rather than introducing the
-assistant itself. Current directions include:
-
-- **Mutation-aware seed optimisation** — close the loop between seed generation and mutation adequacy
-  so new seeds can deliberately target commands that are not yet applicable.
-- **Structural diversity metrics** — derive meta-model-independent signatures from generated EMF
-  models (EClass populations, references, containment depth, graph structure, attribute diversity,
-  and related measures) to detect near-isomorphic seeds and drive stronger diversity.
-- **Deeper semantic validation** — complement generic EMF conformance with language-specific checks
-  where suitable, for example ATL semantic/compiler validation or additional Java consistency checks.
-- **Richer reproducibility and comparison support** — continue improving traceability between seed
-  models, mutation configurations, generated mutants, metrics, and Wodel-Test results.
-- **Broader validation on heterogeneous modelling languages** — continue evaluating the assistant on
-  increasingly large and structurally different Ecore meta-models and mutation scenarios.
+Further work includes measuring structural diversity among seed models, connecting mutation
+traces to test results and evaluating seed generation on a wider range of metamodels.
 
 ## Acknowledgements and third-party components
 
-Wodel builds upon and redistributes components from several projects, including:
-
-- **[anATLyzer](https://github.com/anatlyzer/anatlyzer)** — static analysis of ATL transformations (`anatlyzer.*`).
-- **[eFinder](https://github.com/jesusc/efinder)** — model finding / constraint solving (`efinder.*`).
-- **[tinytools](https://github.com/jesusc/tiny-tools)** — supporting EMF utilities (`tinytools.*`).
-
-Developed in the context of work at the Universidad Autónoma de Madrid and the Universidad de Murcia.
+Wodel builds on [Xtext](https://eclipse.dev/Xtext/), [Sirius](https://eclipse.dev/sirius/)
+and [Epsilon](https://eclipse.dev/epsilon/). The repository includes components from
+[anATLyzer](https://github.com/anatlyzer/anatlyzer) for ATL analysis,
+[eFinder](https://github.com/jesusc/efinder) for model finding and constraint solving,
+and [tinytools](https://github.com/jesusc/tiny-tools) for EMF utilities.
 
 ## Citing Wodel
 
-If you use Wodel, Wodel-Edu, or Wodel-Test in academic work, please cite the relevant
-publication(s):
+If you use Wodel, Wodel-Edu or Wodel-Test in academic work, please cite the relevant publications.
+
+<details>
+<summary>BibTeX entries for Wodel, Wodel-Edu and Wodel-Test</summary>
 
 ```bibtex
 @inproceedings{GomezAbajo2016Wodel,
@@ -509,31 +487,28 @@ publication(s):
 }
 ```
 
+</details>
+
 ## Funding
 
-This work has been funded by the Spanish Ministry of Science (RTI2018-095255-B-I00, project "MASSIVE") and the R&D programme of Madrid (P2018/TCS-4314, project
+This work has been funded by the Spanish Ministry of Science (RTI2018-095255-B-I00, project
+"MASSIVE") and the R&D programme of Madrid (P2018/TCS-4314, project
 "[FORTE](https://antares.sip.ucm.es/forte-cm/)").
 
 ## License
 
 The Wodel plug-ins developed by this project are distributed under the
-[**Eclipse Public License 2.0 (EPL-2.0)**](https://github.com/gomezabajo/Wodel/blob/master/LICENSE). This repository also includes the
-`anatlyzer.*` projects from [anATLyzer](https://anatlyzer.github.io/),
-a static analyser for ATL used by the ATL case study, which retain their
-original license. Please consult the license headers of each plug-in for details.
-
-> **Note:** the `anatlyzer.*` projects are a bundled copy of
-> [anATLyzer](https://anatlyzer.github.io/), a static analyser for ATL
-> developed by third parties, which Wodel uses for the ATL model
-> transformation use case. They are not part of Wodel itself.
-
+[**Eclipse Public License 2.0 (EPL-2.0)**](LICENSE). Bundled third-party components,
+including the `anatlyzer.*` projects, retain their original licenses. See the license
+headers and notices in each project.
 
 ## Credits
 
-**Wodel, Wodel AI Assistant, Wodel-Edu & Wodel-Test** — by Juan de Lara, Esther Guerra, Pablo Gómez-Abajo *et al.*, of the [miso research group](http://www.miso.es/), Universidad Autónoma de Madrid.
+The [miso research group](http://www.miso.es/) at Universidad Autónoma de Madrid started
+Wodel in September 2013. Víctor López Rivero implemented the initial IDE. Pablo Gómez-Abajo
+has developed Wodel since March 2015, with supervision from Esther Guerra and Juan de Lara
+and, during his doctoral studies, Mercedes G. Merayo. The project includes work carried out
+at Universidad Autónoma de Madrid and Universidad de Murcia.
 
-The Wodel project was started by the miso group in September 2013; its initial IDE was
-implemented by Víctor López Rivero. Since March 2015 it has been developed by Pablo Gómez-Abajo under the supervision of Esther Guerra and Juan de Lara (and, during his PhD studies, Mercedes G. Merayo). **Wodel AI Assistant 1.0.0** was introduced with Wodel 3.0.0 as the first released conversational and generative-AI layer for Wodel. Wodel builds on [Xtext](https://eclipse.dev/Xtext/),
-[Sirius](https://eclipse.dev/sirius/), and [Epsilon](https://eclipse.dev/epsilon/), among other frameworks.
-
-Thanks to [@jameseb7](https://github.com/jameseb7) for his priceless help regarding the Ubuntu/Linux compatibility fix.
+Thanks to [@jameseb7](https://github.com/jameseb7) for helping resolve the Ubuntu/Linux
+compatibility issue.

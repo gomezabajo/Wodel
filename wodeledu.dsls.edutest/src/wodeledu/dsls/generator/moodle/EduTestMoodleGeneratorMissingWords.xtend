@@ -15,7 +15,6 @@ import wodeledu.dsls.generator.TestOption
 import wodeledu.dsls.generator.ComparableSimpleEntry
 import java.util.AbstractMap.SimpleEntry
 import java.io.File
-import java.util.UUID
 import wodeledu.utils.manager.WodelEduManager
 
 class EduTestMoodleGeneratorMissingWords {
@@ -52,19 +51,22 @@ class EduTestMoodleGeneratorMissingWords {
 		return resource.compile().toString()		
 	}
 
+	// Single gate retypes require one location and type on each side.
+	// Keep the existing Python and general diagram branches for other exercises.
+	private def String renderSpecial(Test test, EClass statementClass) {
+		if (exercise.markedBlocks.empty) return null
+		if (MoodleLogicCircuit.supports(statementClass) && exercise.markedBlocks.size == 1) {
+			val rendered = MoodleLogicCircuit.repair("gapselect", projectPath, ModelManager.getOutputPath(),
+				test.source, exercise.markedBlocks.get(0).block.name, test.question,
+				generator.options.get(exercise)?.get(test), li.get(0) + 1, false, 0.3333333)
+			li.set(0, li.get(0) + 1)
+			return rendered
+		}
+		return MoodlePythonQuestions.missingWords(projectPath, test.source,
+			statementClass.name, exercise.markedBlocks.get(0).block.name, test.question)
+	}
+
 	def compile(Resource resource) '''
-«FOR Test test : exercise.tests»
-<!-- «var int k = 0»-->
-<!-- «var int solution = 0»-->
-<!-- «var String textWithGaps = ""»-->
-<!-- «var TestOption op = null»-->
-«IF generator.options.get(exercise).get(test).size() > 0»
-«var int rndIndex = WodelEduManager.getRandomIndex(generator.options.get(exercise).get(test))»
-«FOR TestOption opt : generator.options.get(exercise).get(test).get(rndIndex)»
-«IF opt.path.contains(exercise.markedBlocks.get(0).block.name)»
-<!--«op = opt»-->
-«ENDIF»
-«ENDFOR»
 <!-- «var EClass answersClass = null»-->
 <!-- «var EClass statementClass = null»-->
 «FOR EClass root : roots»
@@ -93,10 +95,24 @@ class EduTestMoodleGeneratorMissingWords {
 «{statementClass = roots.get(0); ""}»
 «ENDIF»
 «ENDIF»
+«FOR Test test : exercise.tests»
+«val String specialQuestion = renderSpecial(test, statementClass)»
+«IF specialQuestion !== null»
+«specialQuestion»
+«ELSE»
+<!-- «var int k = 0»-->
+<!-- «var int solution = 0»-->
+<!-- «var String textWithGaps = ""»-->
+<!-- «var TestOption op = null»-->
+«IF !exercise.markedBlocks.empty && generator.options.get(exercise) !== null && generator.options.get(exercise).get(test) !== null && !generator.options.get(exercise).get(test).empty»
+«var int rndIndex = WodelEduManager.getRandomIndex(generator.options.get(exercise).get(test))»
+«FOR TestOption opt : generator.options.get(exercise).get(test).get(rndIndex)»
+«IF opt.path !== null && opt.path.contains(exercise.markedBlocks.get(0).block.name)»
+«{op = opt; ""}»
+«ENDIF»
+«ENDFOR»
 «IF op !== null»
 <!-- «var String diagram = op.path»-->
-<!-- «var String code = op.path.replace("diagram/", "code/")»-->
-<!-- «var UUID uuid = UUID.randomUUID()»-->
 «IF op.options !== null»
 «FOR String key : op.options.keySet()»
 <!-- «var int tmp = k»-->
@@ -123,7 +139,6 @@ class EduTestMoodleGeneratorMissingWords {
 <!--«var String model = data.substring(0, data.lastIndexOf("/"))»-->
 <!--«var String mutOperator = data.substring(data.indexOf(model + "/") + (model + "/").length(), data.length())»-->
 <!--«{diagram = "diagrams/" + model + "/" + mutOperator + "/" + statementClass.name + "_" + diagram.substring(diagram.lastIndexOf("/") + 1, diagram.length())}»-->
-<!--«{code = "code/" + model + "/" + mutOperator + "/" + statementClass.name + "_" + code.substring(code.lastIndexOf("/") + 1, code.length()).replace(".png", ".py")}»-->
 <!--«var File file = new File(workspacePath + "/" + projectName +  "/src-gen/html/" + diagram)»-->
 «IF file.isFile && file.exists()»
 <question type="gapselect">
@@ -131,8 +146,7 @@ class EduTestMoodleGeneratorMissingWords {
 <text><![CDATA[<p>«test.question.replace("\"", "'")»<br></p>]]></text>
 </name>
 <questiontext format="html">
-<text><![CDATA[<p>«test.question.replace("\"", "'")»<br></p><p>«textWithGaps.trim()»<br></p><p><img width="20%" height="20%" src="data:image/png;base64,«generator.getStringBase64(diagram)»"><br></p><!--<p><img src="@@PLUGINFILE@@/exercise_«uuid».png" alt="" width="20%" height="20%" role="presentation" class="img-responsive atto_image_button_text-bottom"><br><br></p><p>«textWithGaps.trim()»<br></p>-->]]></text>
-<!--<file name="exercise_«uuid».png" path="/" encoding="base64">«generator.getStringBase64(diagram)»</file>-->
+<text><![CDATA[<p>«test.question.replace("\"", "'")»</p><p>«textWithGaps.trim()»</p><p><img alt="Diagram" style="max-width:100%;height:auto;" src="data:image/png;base64,«generator.getStringBase64(diagram)»"></p>]]></text>
 </questiontext>
 <generalfeedback format="html">
 <text></text>
@@ -160,47 +174,6 @@ class EduTestMoodleGeneratorMissingWords {
 «FOR ComparableSimpleEntry<String, SimpleEntry<EClass, SimpleEntry<String, SimpleEntry<Integer, Boolean>>>> entry : entries»
 <selectoption>
 <text>«entry.getKey().trim()»</text>
-<group>«entry.getValue().getValue().getValue().getKey()»</group>
-</selectoption>
-«ENDFOR»
-«ENDFOR»
-</question>
-«ELSE»
-<!--«file = new File(workspacePath + "/" + projectName +  "/src-gen/html/" + code)»-->
-«IF file.isFile && file.exists()»
-<question type="gapselect">
-<name>
-<text><![CDATA[<p>«test.question.replace("\"", "'")»<br></p>]]></text>
-</name>
-<questiontext format="html">
-<text><![CDATA[<p>«test.question.replace("\"", "'")»<br></p><p>«textWithGaps.trim()»<br></p><p>«generator.getPythonHtmlCode(code)»</p>]]></text>
-</questiontext>
-<generalfeedback format="html">
-<text></text>
-</generalfeedback>
-<defaultgrade>1.0000000</defaultgrade>
-<penalty>0.3333333</penalty>
-<hidden>0</hidden>
-<idnumber></idnumber>
-<shuffleanswers>0</shuffleanswers>
-<correctfeedback format="html">
-<!--<text>Respuesta correcta</text>-->
-<text>Right answer.</text>
-</correctfeedback>
-<partiallycorrectfeedback format="html">
-<!--<text>Respuesta parcialmente correcta.</text>-->
-<text>Partially right answer.</text>
-</partiallycorrectfeedback>
-<incorrectfeedback format="html">
-<!--<text>Respuesta incorrecta.</text>-->
-<text>Wrong answer.</text>
-</incorrectfeedback>
-<shownumcorrect/>
-«FOR String key : op.options.keySet()»
-<!-- «var List<ComparableSimpleEntry<String, SimpleEntry<EClass, SimpleEntry<String, SimpleEntry<Integer, Boolean>>>>> entries = op.options.get(key)»-->
-«FOR ComparableSimpleEntry<String, SimpleEntry<EClass, SimpleEntry<String, SimpleEntry<Integer, Boolean>>>> entry : entries»
-<selectoption>
-<text>«entry.getValue().getValue().getKey().trim()»</text>
 <group>«entry.getValue().getValue().getValue().getKey()»</group>
 </selectoption>
 «ENDFOR»

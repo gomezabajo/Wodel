@@ -1,6 +1,6 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: Logic circuits semantic comparison
+Bundle-Name: Logic Circuits semantic comparison
 Bundle-SymbolicName: wodel.semantic.comparison.lc;singleton:=true
 Bundle-Version: 1.0.0.qualifier
 Bundle-Activator: wodel.semantic.comparison.lc.Activator

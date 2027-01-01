@@ -281,7 +281,7 @@ public class AspleWizard extends Wizard implements INewWizard {
 		final IFile file = srcFolder.getFile(new Path(fileName));
 		try {
 			InputStream stream = openContentStream();
-			String def = "generate 2 mutants\n"
+			String def = "generate exhaustive mutants\n"
 					+ "in \"" + mutantName + "/\"\n"
 					+ "from \"" + modelName + "/\"\n";
 			def += "metamodel \"/" + projectName + "/" + modelName + "/" + metamodel + "\"\n\n";
@@ -296,7 +296,7 @@ public class AspleWizard extends Wizard implements INewWizard {
 			def += "\t}\n";
 			def += "\trli {\n";
 			def += "\t\tloop = select one Loop\n";
-			def += "\t\t\tcreate Boolean in loop->expression with {value = true}\n";
+			def += "\t\tcreate Boolean in loop->expression with {value = true}\n";
 			def += "\t}\n";
 			def += "\trst {\n";
 			def += "\t\tremove one Statement\n";

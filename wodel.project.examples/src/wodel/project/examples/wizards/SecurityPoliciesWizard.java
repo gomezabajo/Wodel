@@ -306,7 +306,7 @@ public class SecurityPoliciesWizard extends Wizard implements INewWizard {
 			def += "\t\tt = select one RuleType\n";
 			def += "\t\tsetp = select all Parameter where {type in t->parameters}\n";
 			def += "\t\tp = select sample from setp with distinct {type}\n";
-			def += "\t\tcreate Rule with {type = t, parameters = p}\n";
+			def += "\t\tcreate Rule with {name = random-string(4, 6), type = t, parameters = p}\n";
 			def += "\t}\n";
 			def += "}";
 			if (file.exists()) {

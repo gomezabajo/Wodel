@@ -661,17 +661,18 @@ class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGeneratorGen
 					}
 	   				«attributeOperation.module(attributeName, "obSelection", counter)»
 	   			«ENDIF»
-				«ELSE»
+				}
+			«ELSE»
 				if (obSelection == null) {
 					continue;
-				}
-				«ENDIF»
-				«IF !(c instanceof AttributeSwap) && !(c instanceof AttributeCopy)»
-				«IF counter.get(0) == 1»
+				} else {
+					«/* Give each ordinary attribute its own Java locals, even after an operation. */»
+					«val attributeCounter = new ArrayList<Integer>()»
+					«{attributeCounter.add(1); ""}»
 					List<AttributeConfigurationStrategy> atts = null;
-				«ENDIF»
-					«c.method(false, true, counter, position, true, "obSelection")»
-				«ENDIF»
+					«c.method(false, true, attributeCounter, 1, true, "obSelection")»
+				}
+			«ENDIF»
 				«ENDFOR»
 		Map<String, List<ReferenceConfigurationStrategy>> refsList = new LinkedHashMap<String, List<ReferenceConfigurationStrategy>>();
 		Map<String, List<AttributeConfigurationStrategy>> attsRefList = new LinkedHashMap<String, List<AttributeConfigurationStrategy>>();
@@ -747,44 +748,63 @@ if (selected.isEmpty()) {
 					   		else {
 								refs = new ArrayList<ReferenceConfigurationStrategy>();
 					   		}
-							SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> entry_«(referenceSwap.object as SpecificObjectSelection).objSel.name» = null;
-				   			EObject recovered = null;
-						if (hmObjects.get("«(referenceSwap.object as SpecificObjectSelection).objSel.name»") != null) {
-							entry_«(referenceSwap.object as SpecificObjectSelection).objSel.name» = hmObjects.get("«(referenceSwap.object as SpecificObjectSelection).objSel.name»");
-				   			recovered = MutatorUtils.recoverLocalObject(resource, entry_«(referenceSwap.object as SpecificObjectSelection).objSel.name».getKey());
-							EObject key = ModelManager.getObject(resource, recovered);
-							if (key == null) {
-								recovered = null; 
-							}
-				   		}
-					List<SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>>> entries = new ArrayList<SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>>>();
-					if (hmList.get("«(referenceSwap.object as SpecificObjectSelection).objSel.name»") != null) {
-						entries.addAll(hmList.get("«(referenceSwap.object as SpecificObjectSelection).objSel.name»"));
-					}
-				if (recovered == null && entries.isEmpty()) {
-					continue;
-				}
-				List<EObject> selected = new ArrayList<EObject>();
-				if (recovered != null && recovered.eResource() == resource) {
-					selected.add(recovered);
-				}
-				if (entries != null) {
-					for (SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> entry : entries) {
-						if (entry.getKey() != null) {
-							EObject key = ModelManager.getObject(resource, entry.getKey());
-							if (key == null) {
+							EObject swapTargetOwner = obSelection.getObject();
+							if (swapTargetOwner.eResource() != resource) {
 								continue;
 							}
-							if (!selected.contains(key) && key.eResource() == resource) {
-								selected.add(key);
+							SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> swapEntry =
+									hmObjects.get("«(referenceSwap.object as SpecificObjectSelection).objSel.name»");
+							EObject swapSourceOwner = null;
+							if (swapEntry != null) {
+								swapSourceOwner = MutatorUtils.recoverLocalObject(resource, swapEntry.getKey());
+								if (swapSourceOwner == null || swapSourceOwner.eResource() != resource) {
+									continue;
+								}
 							}
-						}
-					}
-				}
-if (selected.isEmpty()) {
-	continue;
-}
-							refs.add(new SwapReferenceConfigurationStrategy(obSelection.getObject(), selected, "«c.getReference().get(0).name»", "«c.getReference().get(1).name»"));
+							EStructuralFeature swapTargetFeature =
+									swapTargetOwner.eClass().getEStructuralFeature("«c.getReference().get(0).name»");
+							if (!(swapTargetFeature instanceof EReference) || !swapTargetOwner.eIsSet(swapTargetFeature)) {
+								continue;
+							}
+							EStructuralFeature swapSourceFeature = swapSourceOwner == null ? null
+									: swapSourceOwner.eClass().getEStructuralFeature("«c.getReference().get(1).name»");
+							if (swapSourceFeature instanceof EReference) {
+								// A named owner supplies the other side of a two-way exchange.
+								if (!swapSourceOwner.eIsSet(swapSourceFeature)) {
+									continue;
+								}
+								refs.add(new SwapReferenceConfigurationStrategy(swapTargetOwner, swapSourceOwner,
+										"«c.getReference().get(0).name»", "«c.getReference().get(1).name»"));
+							} else {
+								«IF c.getReference().get(0).isMany() && c.getReference().get(0).name == c.getReference().get(1).name»
+								// Only genuine replacement values can use the multi-valued overload.
+								List<EObject> selected = new ArrayList<EObject>();
+								if (swapSourceOwner != null) {
+									selected.add(swapSourceOwner);
+								} else {
+									List<SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>>> swapEntries =
+											hmList.get("«(referenceSwap.object as SpecificObjectSelection).objSel.name»");
+									if (swapEntries != null) {
+										for (SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> swapValue : swapEntries) {
+											if (swapValue == null || swapValue.getKey() == null) {
+												continue;
+											}
+											EObject localValue = MutatorUtils.recoverLocalObject(resource, swapValue.getKey());
+											if (localValue != null && localValue.eResource() == resource && !selected.contains(localValue)) {
+												selected.add(localValue);
+											}
+										}
+									}
+								}
+								if (selected.isEmpty()) {
+									continue;
+								}
+								refs.add(new SwapReferenceConfigurationStrategy(swapTargetOwner, selected,
+										"«c.getReference().get(0).name»", "«c.getReference().get(1).name»"));
+								«ELSE»
+								continue;
+								«ENDIF»
+							}
 							refsList.put("«referenceName»", refs);
 						} else {
 							continue;

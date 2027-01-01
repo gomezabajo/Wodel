@@ -221,6 +221,7 @@ public class WodelTest4LCUpdateSiteWizard extends Wizard implements INewWizard {
 			featureMap.put("wodel.additions", "Wodel extended features");
 			includedPlugins = new LinkedHashSet<String>();
 			includedPlugins.add("wodel.semantic.comparison.lc");
+			includedPlugins.add("wodel.semantic.validation.lc");
 			featureIncludedPluginsMap.put("wodel.additions", includedPlugins);
 			includedFeatures = new LinkedHashSet<String>();
 			featureIncludedFeaturesMap.put("wodel.additions", includedFeatures);

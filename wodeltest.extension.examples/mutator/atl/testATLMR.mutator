@@ -1,4 +1,4 @@
-generate 2 mutants
+generate exhaustive mutants
 in "data/out/"
 from "data/model/"
 metamodel "/[@**@]/data/model/ATL.ecore"

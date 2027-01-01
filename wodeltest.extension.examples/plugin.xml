@@ -102,5 +102,13 @@
             name="Wodel-Test for Chatbots"
             project="true">
       </wizard>
+      <wizard
+            category="wodel.project.WodelProject/wodeltest.extension.WodelTestProjectExamplesUpdatesiteGenerators"
+            class="wodeltest.extension.examples.wizards.generators.updatesite.WodelTest4PyUpdateSiteWizard"
+            icon="icons/wodel4.jpg"
+            id="wodeltest.extension.examples.wizards.generators.updatesite.WodelTest4PyUpdateSiteWizard"
+            name="Wodel-Test for Python"
+            project="true">
+      </wizard>
    </extension>
 </plugin>

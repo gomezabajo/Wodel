@@ -6,9 +6,12 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.math.BigInteger;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.security.CodeSource;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -28,7 +31,10 @@ import org.eclipse.emf.common.util.BasicDiagnostic;
 import org.eclipse.emf.common.util.Diagnostic;
 import org.eclipse.emf.common.util.DiagnosticChain;
 import org.eclipse.emf.common.util.URI;
+import org.eclipse.core.resources.IContainer;
+import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IProject;
+import org.eclipse.core.resources.IWorkspaceRoot;
 import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.*;
 import org.eclipse.emf.common.util.EList;
@@ -67,6 +73,8 @@ import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
 import org.eclipse.emf.ecore.xmi.impl.XMLParserPoolImpl;
 import org.eclipse.emf.ecore.xmi.impl.XMLResourceFactoryImpl;
 import org.eclipse.emf.ecore.xmi.impl.XMLResourceImpl;
+import org.osgi.framework.Bundle;
+import org.osgi.framework.FrameworkUtil;
 
 import wodel.utils.commands.selection.strategies.ObSelectionStrategy;
 import wodel.utils.commands.strategies.AttributeConfigurationStrategy;
@@ -7391,6 +7399,79 @@ public class ModelManager {
 			}
 		}
 		return null;
+	}
+	
+	public static IProject getProject(Class<?> clazz) {
+
+	    if (clazz == null) {
+	        return null;
+	    }
+
+	    IWorkspaceRoot root =
+	        ResourcesPlugin.getWorkspace().getRoot();
+
+	    Set<IProject> projects = new LinkedHashSet<>();
+
+	    // 1. Dynamically loaded or compiled Java class
+	    CodeSource codeSource =
+	        clazz.getProtectionDomain().getCodeSource();
+
+	    if (codeSource != null) {
+	        URL location = codeSource.getLocation();
+
+	        if (location != null &&
+	                "file".equalsIgnoreCase(location.getProtocol())) {
+	            try {
+	                collectProjects(root, location.toURI(), projects);
+	            } catch (URISyntaxException e) {
+	                // Try resolving the Eclipse bundle instead.
+	            }
+	        }
+	    }
+
+	    // 2. Eclipse plug-in / OSGi bundle
+	    if (projects.isEmpty()) {
+	        Bundle bundle = FrameworkUtil.getBundle(clazz);
+
+	        if (bundle != null) {
+	            FileLocator.getBundleFileLocation(bundle)
+	                .filter(file -> file.isDirectory())
+	                .ifPresent(file ->
+	                    collectProjects(root, file.toURI(), projects));
+	        }
+	    }
+
+	    // Return only an unambiguous project
+	    return projects.size() == 1
+	        ? projects.iterator().next()
+	        : null;
+	}
+
+	private static void collectProjects(
+	        IWorkspaceRoot root,
+	        java.net.URI location,
+	        Set<IProject> projects) {
+
+	    for (IContainer container :
+	            root.findContainersForLocationURI(location)) {
+
+	        IProject project = container.getProject();
+
+	        if (project != null && project.isAccessible()) {
+	            projects.add(project);
+	        }
+	    }
+	}
+	
+	public static IProject getProject(
+	        Class<?> clazz,
+	        IProject project) {
+
+	    if (project != null && project.isAccessible()) {
+	        return project;
+	    }
+
+	    return getProject(clazz);
 	}
 	
 	public static boolean isBigInteger (String type) { return type.equals("EBigInteger"); }	

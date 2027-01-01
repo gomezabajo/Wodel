@@ -2,7 +2,7 @@ divert(-1)
  
    libgen.m4                    Base macros for dpic and gpic diagrams
 
-* Circuit_macros Version 11.0.4, copyright (c) 2026 J. D. Aplevich under     *
+* Circuit_macros Version 11.1, copyright (c) 2026 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -49,6 +49,8 @@ define(`NeedDpicTools',`if !dpictools_ then { copydpictools_($1) }')
                                 Processor shortcuts
 define(`ifdpic',`ifelse(m4picprocessor,dpic,`$1',`$2')')
 define(`ifgpic',`ifelse(m4picprocessor,gpic,`$1',`$2')')
+define(`ifrpic',`ifelse(m4picprocessor,rpic,`$1',`$2')')
+define(`ifdrpic',`ifdpic(`$1',`ifrpic(`$1',`$2')')')
 
 define(`ifmfpic',`ifelse(m4postprocessor,mfpic,`$1',`$2')')
 define(`ifmpost',`ifelse(m4postprocessor,mpost,`$1',`$2')')
@@ -192,7 +194,8 @@ define(`latexcommand',
    `$2')')
 
 define(`m4announceprocessor',`dnl Do not change the format of the next line:
-`#' `$1' Version 11.0.4: ifelse(m4picprocessor,gpic,`Gpic',
+`#' `$1' Version 11.1: ifelse(m4picprocessor,gpic,`Gpic',
+  m4picprocessor,rpic,`Rpic',
   m4postprocessor,pstricks,`PSTricks',
   m4postprocessor,pgf,`TikZ PGF',
   m4postprocessor,mfpic,`Mfpic',
@@ -306,7 +309,7 @@ define(`rpoint_',`line invis ifelse(`$1',,linewid/10,`$1')
 define(`m4xpand',`$1')
                                `Enclose dpic position in parentheses 
                                 to allow position expressions as arguments'
-ifdpic(
+ifdrpic(
 `define(`M4Pos',`($1)')',
 `define(`M4Pos',`$1')')
                                `Polar to rectangular coords, returning a pair
@@ -638,15 +641,15 @@ define(`sign_',`ifelse(index($1,-),0,-,)')
 
                                `Vector sum: Vsum_(A,B) evaluates to A+B with
                                 dpic, A+(B.x,B.y) with gpic'
-define(`Vsum_',`ifdpic(`$1'+`$2',
+define(`Vsum_',`ifdrpic(`$1'+`$2',
  ``$1'+(`$2'.x,`$2'.y)')')
                                `Vector difference: evaluates to A-(B) with
                                 dpic, A-(B.x,B.y) with gpic'
-define(`Vdiff_',`ifdpic(`$1'-(`$2'),
+define(`Vdiff_',`ifdrpic(`$1'-(`$2'),
  ``$1'-(`$2'.x,`$2'.y)')')
                                `Product of vector and scalar: (V)*(s) with dpic,
                                 (V.x*s,V.y*s) with gpic'
-define(`Vsprod_',`ifdpic(`ifelse(`$2',0,0,`$2',1,(`$1'),(`$1')*(`$2'))',
+define(`Vsprod_',`ifdrpic(`ifelse(`$2',0,0,`$2',1,(`$1'),(`$1')*(`$2'))',
  `(prod_(`$1'.x,`$2'),prod_(`$1'.y,`$2'))')')
                                `The x,y coordinate pair of a position'
 define(`Vcoords_',`(`$1').x,(`$1').y')
@@ -1169,7 +1172,7 @@ define(`rotbox',`[
     continue to Pf[0] ',
  `$4',t=,
    `pushkey_(`$4',t,0)dnl
-    spline ifdpic(m4t) from E to vec_(m4bw2,m4bh2) \
+    spline ifdrpic(m4t) from E to vec_(m4bw2,m4bh2) \
       then to vec_(-m4bw2,m4bh2) \
       then to ifgpic(W `$3'; spline to) vec_(-m4bw2,-m4bh2) \
       then to vec_( m4bw2,-m4bh2) \
@@ -1190,7 +1193,7 @@ define(`rotellipse',
   define(`m4ehh',(ifelse(`$2',,ellipseht,`($2)')/2))dnl
   N: vec_(0,m4ehh); E: vec_(m4ehw,0); S: vec_(0,-m4ehh); W: vec_(-m4ehw,0)
   C: (0,0)
-  spline ifdpic(
+  spline ifdrpic(
    `ctension_ from S to vec_(m4ehw,-m4ehh) \
       then to vec_(m4ehw,m4ehh) then to vec_(-m4ehw,m4ehh) \
       then to vec_(-m4ehw,-m4ehh) then to S',
@@ -1245,8 +1248,8 @@ define(`m4lstring',`ifelse(
                         If arg 3 begins with [ it is copied verbatim '
 define(`dimension_',`rpoint_(`$1') ; {
   define(`m4g',ifelse(`$4',,0,
-   `$4',W,(s_wd + ifdpic(textoffset,`2 bp__')*2),
-   `$4',H,(s_ht + s_dp + ifdpic(textoffset,`2 bp__')*2),
+   `$4',W,(s_wd + ifdrpic(textoffset,`2 bp__')*2),
+   `$4',H,(s_ht + s_dp + ifdrpic(textoffset,`2 bp__')*2),
    `$4',D,vlength(s_wd,s_ht),`($4)'))dnl
   define(`m4h',`(rp_len ifelse((`$4'),(),,neg_(m4g)))')dnl
   ifelse((`$2'),(),,`if (`$2') != 0 then {
@@ -1291,8 +1294,8 @@ define(`arcdimension_',`arc invis `$1' ; {
   m4voff = ifelse(`$2',,0,`$2')
   m4hr = m4Arcr+m4voff
   define(`m4g',`ifelse(`$4',,0,
-   `$4',W,(s_wd + ifdpic(textoffset,`2 bp__')*2),
-   `$4',H,(s_ht + s_dp + ifdpic(textoffset,`2 bp__')*2),
+   `$4',W,(s_wd + ifdrpic(textoffset,`2 bp__')*2),
+   `$4',H,(s_ht + s_dp + ifdrpic(textoffset,`2 bp__')*2),
    `$4',D,vlength(s_wd,s_ht),
           `($4)')')dnl
   m4ah = abs((m4eang-m4sang)*m4Arcr) ifelse(`$4',,,neg_(m4g))
@@ -1538,7 +1541,7 @@ define(`sarrow',
    `Q: (-C.y,C.x)*((m4wdth-m4_sath)/2)
     Y: m4affine(m4lgth-m4_sath/2,0,Point,C)
     line from Z to Y m4shaft; line to Point m4head
-    ifdpic(`spline 0.4 from Point+Q to Y+Q then to Y-Q then to Point-Q',
+    ifdrpic(`spline 0.4 from Point+Q to Y+Q then to Y-Q then to Point-Q',
      `spline from Point+(Q.x,Q.y) to Y+(Q.x,Q.y) \
        then to Y-(Q.x,Q.y) then to Point-(Q.x,Q.y)') m4head',
   m4type,R,
@@ -1653,7 +1656,7 @@ define(`Cintersect',
    (vscal_(sqrt(abs(m4cls*m4Cr1^2-m4cq^2))/m4cls,-m4cdy,m4cdx))')
 define(`cintersect',`Cintersect($@)')
 
-ifdpic(
+ifdrpic(
                                 `LCintersect(Name of line,
                                    Centre,rad,[R],[Start,End])
                                  First (second if arg4 is R) intersection
@@ -1686,24 +1689,25 @@ popdef(`LES',`LEE',`LEV',`LEC',`leasq',`lebsq',`leqa',`leqb',`leqc',`leqt')')
                                 `LCtangent(Pos,Center,rad,[R])
                                  Left (right if arg4=R) tangent point of line
                                  from Pos to circle at Center with radius arg3'
-define(`LCtangent',`ifdpic(
-`define(`m4dx',`((`$1').x-(`$2').x)')define(`m4dy',`((`$1').y-(`$2').y)')',
-`define(`m4dx',`(`$1'.x-`$2'.x)')define(`m4dy',`(`$1'.y-`$2'.y)')')dnl
-define(`m4lcr',`ifelse(`$3',,circlerad,`($3)')')dnl
-define(`m4dsq',`(m4dx^2+m4dy^2)')dnl
+define(`LCtangent',`ifdrpic(
+`pushdef(`m4dx',`((`$1').x-(`$2').x)')pushdef(`m4dy',`((`$1').y-(`$2').y)')',
+`pushdef(`m4dx',`(`$1'.x-`$2'.x)')pushdef(`m4dy',`(`$1'.y-`$2'.y)')')dnl
+pushdef(`m4lcr',`ifelse(`$3',,circlerad,`($3)')')dnl
+pushdef(`m4dsq',`(m4dx^2+m4dy^2)')dnl
 (`$2'+\
 (m4dx*m4lcr^2/m4dsq ifinstr(`$4',R,-,+)m4dy*m4lcr*sqrt(m4dsq-m4lcr^2)/m4dsq,\
- m4dy*m4lcr^2/m4dsq ifinstr(`$4',R,+,-)m4dx*m4lcr*sqrt(m4dsq-m4lcr^2)/m4dsq))')
+ m4dy*m4lcr^2/m4dsq ifinstr(`$4',R,+,-)m4dx*m4lcr*sqrt(m4dsq-m4lcr^2)/m4dsq))dnl
+ popdef(`m4dsq',`m4lcr',`m4dy',`m4dx')')
 
                                 `LEtangent(Pos,Center,ellipsewid,ellipseht,[R])
                                  Left (right if arg5=R) tangent point of line
                                  from Pos to ellipse at Center'
 define(`LEtangent',
-`define(`m4LEta',`(ifelse(`$3',,ellipsewid,`($3)')/2)')dnl
-define(`m4LEtb',`(ifelse(`$4',,ellipseht, `($4)')/2)')dnl
-define(`M4LP',`($1-($2))')dnl
-define(`M4LET',`LCtangent((M4LP.x/m4LEta,M4LP.y/m4LEtb),`(0,0)',1,`$5')')dnl
-(`$2'+(M4LET.x*m4LEta,M4LET.y*m4LEtb))')
+`pushdef(`m4LEta',`(ifelse(`$3',,ellipsewid,`($3)')/2)')dnl
+pushdef(`m4LEtb',`(ifelse(`$4',,ellipseht, `($4)')/2)')dnl
+pushdef(`M4LP',`($1-($2))')dnl
+pushdef(`M4LET',`LCtangent((M4LP.x/m4LEta,M4LP.y/m4LEtb),`(0,0)',1,`$5')')dnl
+(`$2'+(M4LET.x*m4LEta,M4LET.y*m4LEtb))popdef(`M4LET',`M4LP',`m4LEtb',`m4LEta')')
 
                                 `langle(Start,End,[d])
                                  Angle relative to horizontal of a line
@@ -1790,7 +1794,7 @@ define(`showbox_',`define(`M4obj',`ifelse(`$1',,last [],`$1')')dnl
    ifinstr(`$3',P,`{print (M4obj.wid,M4obj.ht)}')')
 
                                 `use continue if dpic, otherwise line or other'
-define(`contline',`ifdpic(continue,ifelse(`$1',,line,`$1'))')
+define(`contline',`ifdrpic(continue,ifelse(`$1',,line,`$1'))')
 
                                 `arcto(pos1,pos2,radius,attributes)
                                  line toward pos1 with arc toward pos2,
@@ -1892,7 +1896,7 @@ define(`sinc',`sin(max(pi_*abs(`$1'),1e-6))/max(pi_*abs(`$1'),1e-6)')
                          amplitude a, of n cycles over length 0 to x:
                          sinusoid(a,twopi_*n/x,-pi_/2,0,x,dashed) \
                            with [.Start|.End|.Origin] at position'
-ifdpic(`
+ifdrpic(`
 define(`sinusoid',
  `pushdef(`m4s_a',`ifelse(`$1',,linewid,(`$1'))')dnl
   pushdef(`m4s_ph',`ifelse(`$3',,0,(`$3'))')dnl

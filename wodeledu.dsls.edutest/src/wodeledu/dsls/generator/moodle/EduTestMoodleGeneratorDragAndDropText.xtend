@@ -55,6 +55,20 @@ class EduTestMoodleGeneratorDragAndDropText {
 		return resource.compile().toString()		
 	}
 
+	// Route single gate repairs and Python edits before the generic text template.
+	private def String renderSpecial(Test test, EClass statementClass) {
+		if (exercise.markedBlocks.empty) return null
+		if (MoodleLogicCircuit.supports(statementClass) && exercise.markedBlocks.size == 1) {
+			val rendered = MoodleLogicCircuit.repair("ddwtos", projectPath, ModelManager.getOutputPath(),
+				test.source, exercise.markedBlocks.get(0).block.name, test.question,
+				generator.options.get(exercise)?.get(test), li.get(0) + 1, false, 0.3333333)
+			li.set(0, li.get(0) + 1)
+			return rendered
+		}
+		return MoodlePythonQuestions.dragAndDropText(projectPath, test.source,
+			statementClass.name, exercise.markedBlocks.get(0).block.name, test.question)
+	}
+
 	def compile(Resource resource) '''
 <!-- «var Map<Test, Map<String, Map<String, Map<String, Integer>>>> groups = new LinkedHashMap<Test, Map<String, Map<String, Map<String, Integer>>>>()»-->
 <!-- «var Map<String, Integer> indexes = new TreeMap<String, Integer>()»-->
@@ -87,20 +101,23 @@ class EduTestMoodleGeneratorDragAndDropText {
 «ENDIF»
 «ENDIF»
 «FOR Test test : exercise.tests»
+«val String specialQuestion = renderSpecial(test, statementClass)»
+«IF specialQuestion !== null»
+«specialQuestion»
+«ELSE»
 <!-- «var int k = 0»-->
 <!-- «var String textWithGaps = ""»-->
 <!-- «var Map<String, Map<String, Map<String, Integer>>> group = new TreeMap<String, Map<String, Map<String, Integer>>>()» -->
 <!-- «var TestOption op = null»-->
-«IF generator.options.get(exercise).get(test).size() > 0»
+«IF !exercise.markedBlocks.empty && generator.options.get(exercise) !== null && generator.options.get(exercise).get(test) !== null && !generator.options.get(exercise).get(test).empty»
 «var int rndIndex = WodelEduManager.getRandomIndex(generator.options.get(exercise).get(test))»
 «FOR TestOption opt : generator.options.get(exercise).get(test).get(rndIndex)»
-«IF opt.path.contains(exercise.markedBlocks.get(0).block.name)»
-<!--«op = opt»-->
+«IF opt.path !== null && opt.path.contains(exercise.markedBlocks.get(0).block.name)»
+«{op = opt; ""}»
 «ENDIF»
 «ENDFOR»
 «IF op !== null»
 <!-- «var String diagram = op.path»-->
-<!-- «var String code = op.path.replace("diagrams/", "code/")»-->
 <!-- «var UUID uuid = UUID.randomUUID()»-->
 <!-- «var Map<String, Integer> solutions = new LinkedHashMap<String, Integer>()»-->
 <!-- «var int tmp = k»-->
@@ -176,7 +193,6 @@ class EduTestMoodleGeneratorDragAndDropText {
 <!--«var String model = data.substring(0, data.lastIndexOf("/"))»-->
 <!--«var String mutOperator = data.substring(data.indexOf(model + "/") + (model + "/").length(), data.length())»-->
 <!--«{diagram = "diagrams/" + model + "/" + mutOperator + "/" + statementClass.name + "_" + diagram.substring(diagram.lastIndexOf("/") + 1, diagram.length())}»-->
-<!--«{code = "code/" + model + "/" + mutOperator + "/" + statementClass.name + "_" + code.substring(code.lastIndexOf("/") + 1, code.length()).replace(".png", ".py")}»-->
 <!--«var File file = new File(workspacePath + "/" + projectName +  "/src-gen/html/" + diagram)»-->
 «IF file.isFile && file.exists()»
 <question type="ddwtos">
@@ -186,51 +202,6 @@ class EduTestMoodleGeneratorDragAndDropText {
 <questiontext format="html">
 <text><![CDATA[<p>«test.question.replace("\"", "'")»</p><p>«textWithGaps.trim()»<br><img width="20%" height="20%" src="data:image/png;base64,«generator.getStringBase64(diagram)»"><br></p><!--<p><img src="@@PLUGINFILE@@/exercise_«uuid».png" alt="" width="20%" height="20%" role="presentation" class="img-responsive atto_image_button_text-bottom"><br><br></p><p>«textWithGaps.trim()»<br></p>-->]]></text>
 <file name="exercise_«uuid».png" path="/" encoding="base64">«generator.getStringBase64(diagram)»</file>
-</questiontext>
-<generalfeedback format="html">
-<text></text>
-</generalfeedback>
-<defaultgrade>1.0000000</defaultgrade>
-<penalty>0.3333333</penalty>
-<hidden>0</hidden>
-<idnumber></idnumber>
-<shuffleanswers>0</shuffleanswers>
-<correctfeedback format="html">
-<!--<text>Respuesta correcta</text>-->
-<text>Right answer.</text>
-</correctfeedback>
-<partiallycorrectfeedback format="html">
-<!--<text>Respuesta parcialmente correcta.</text>-->
-<text>Partially right answer.</text>
-</partiallycorrectfeedback>
-<incorrectfeedback format="html">
-<!--<text>Respuesta incorrecta.</text>-->
-<text>Wrong answer.</text>
-</incorrectfeedback>
-<shownumcorrect/>
-«FOR String typeName : groups.get(test).keySet()»
-<!-- «var Map<String, Map<String, Integer>> entries = groups.get(test).get(typeName)»-->
-«FOR String attName : entries.keySet()»
-<!-- «var Map<String, Integer> entry = groups.get(test).get(typeName).get(attName)»-->
-«FOR String key : entry.keySet()»
-<dragbox>
-<text>«key.trim()»</text>
-<group>«groups.get(test).get(typeName).get(attName).get(key)»</group>
-<infinite/>
-</dragbox>
-«ENDFOR»
-«ENDFOR»
-«ENDFOR»
-</question>
-«ELSE»
-<!--«file = new File(workspacePath + "/" + projectName +  "/src-gen/html/" + code)»-->
-«IF file.isFile && file.exists()»
-<question type="ddwtos">
-<name>
-<text><![CDATA[<p>«test.question.replace("\"", "'")»<br></p>]]></text>
-</name>
-<questiontext format="html">
-<text><![CDATA[<p>«test.question.replace("\"", "'")»<br>«textWithGaps.trim()»<br></p><p>«generator.getPythonHtmlCode(code)»</p>]]></text>
 </questiontext>
 <generalfeedback format="html">
 <text></text>

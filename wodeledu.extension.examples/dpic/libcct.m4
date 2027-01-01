@@ -1,7 +1,7 @@
 divert(-1)
   libcct.m4
 
-* Circuit_macros Version 11.0.4, copyright (c) 2026 J. D. Aplevich under     *
+* Circuit_macros Version 11.1, copyright (c) 2026 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -303,12 +303,12 @@ ifelse(
    [box invis wid Circle.diam ht Circle.diam] at Circle ',
  m4type,T,
   `{ tl=m4lgth/2+m4wdth; move to M4C
-     Env: spline ifdpic(ctension_) from rvec_(ifdpic(0,-tl*3/40),m4wdth*4/3)\
+     Env: spline ifdrpic(ctension_) from rvec_(ifdrpic(0,-tl*3/40),m4wdth*4/3)\
      to rvec_( tl/3,m4wdth*4/3) then to rvec_( tl,m4wdth*8/9) \
      then to rvec_( tl,-m4wdth*8/9) then to rvec_( tl/3,-m4wdth*4/3) \
      then to rvec_(-tl/3,-m4wdth*4/3) then to rvec_(-tl,-m4wdth*8/9) \
      then to rvec_(-tl,m4wdth*8/9) then to rvec_(-tl/3,m4wdth*4/3) \
-     then to rvec_(ifdpic(0,tl*3/40),m4wdth*4/3) m4env }
+     then to rvec_(ifdrpic(0,tl*3/40),m4wdth*4/3) m4env }
    ifinstr(`$2',=,
     `resistor(`$1',patsubst(`$2',type=T),`$3',`$4')',
     `resistor(`$1',`$2',patsubst(`$3',T),`$4')')
@@ -514,7 +514,7 @@ define(`inductor',`eleminit_(`$1')
       arc cw from Here to rvec_(vscal_(m4hlw,m4ct+m4c2t,m4s2t-m4st)) \
          with .c at rvec_(vscal_(m4hlw,m4c2t,m4s2t)); round ',
     `$2',L,`define(`m4ht',`m4hlw*10/8')define(`m4dp',`m4hlw/2')dnl
-      round; spline ifdpic(0.55) to rvec_(0,m4ht) \
+      round; spline ifdrpic(ctension_) to rvec_(0,m4ht) \
       for_(1,m4n,1,`\
        then to rvec_((m4x+0.3)*m4hlw, m4ht) \
        then to rvec_((m4x+0.3)*m4hlw,-m4dp) \
@@ -784,9 +784,8 @@ define(`source',`ifelse(`$4',R,
                round }')
              {line from rvec_(m4h/2,0) \
           to rvec_(m4h,0)}}',
-  `$2',V,`{"ifsvg(-,`\scriptsize$-$')" at rvec_(-m4h/2,0) ifsvg(+(0,textht/10))}
-          {"ifsvg(svg_small(+),`\scriptsize$+$')" \
-              at rvec_( m4h/2,0) ifsvg(+(0,textht/10))}',
+  `$2',V,`{"cct_minus" at rvec_(-m4h/2,0) ifsvg(+(0,textht/10))}
+          {"cct_plus"  at rvec_( m4h/2,0) ifsvg(+(0,textht/10))}',
   `$2',tv,`{line thick 2*linethick from rvec_(-m4h,0) \
           to rvec_(m4h,0) chop m4h/4}',
   `$2',v,`{line from rvec_(-m4h,0) \
@@ -915,10 +914,8 @@ define(`consource',`ifelse(`$3',R,
      `$2',i,
       `{line from N to S}',
      `$2',V,
-      `{"iflatex(`\scriptsize$-$',-)" \
-        at rvec_(csdim_*0.5,0) ifsvg(+(0,textht/10))}
-       {"iflatex(`\scriptsize$+$',+)" \
-        at rvec_(csdim_*1.5,0) ifsvg(+(0,textht/10))}',
+      `{"cct_minus" at rvec_(csdim_*0.5,0) ifsvg(+(0,textht/10))}
+       {"cct_plus"  at rvec_(csdim_*1.5,0) ifsvg(+(0,textht/10))}',
      `$2',tv,
       `{line thick 2*linethick to E chop csdim_/4} ',
      `$2',v,
@@ -1284,7 +1281,7 @@ eleminit_(ifinstr(`$2',T,m4hw*2,`$1'))
  { [ circle rad dimen_/5 `$3' ] at rvec_(rp_len/2,m4ng`'dimen_/3.2) }
  { line to rvec_(rp_len/2-m4hw,0) \
      then to rvec_(rp_len/2-m4hw,m4ng`'dimen_/3.2)
-   spline ifdpic(ctension_) to rvec_(0,m4ht) \
+   spline ifdrpic(ctension_) to rvec_(0,m4ht) \
       then to rvec_(1.3*m4hw, m4ht) \
       then to rvec_(1.3*m4hw,-m4dp) \
       then to rvec_(0.7*m4hw,-m4dp) \
@@ -1469,7 +1466,7 @@ define(`ground',`box invis ht 0 wid 0 with .c ifelse(`$1',,`at Here',`$1')
           to rvec_(2*m4h,-dimen_/14)')
    resetdir_} ')
 
-                        `antenna(at, position, T|stem length, A|D|F|L|P|S|T,
+                        `antenna(at position, T|stem length, A|D|F|L|P|S|T,
                                    U|D|L|R|degrees)
                                  arg2=T: truncate stem
                                  arg3=A aerial, D dipole, F fork, L loop,
@@ -2013,10 +2010,10 @@ define(`opamp',
  In1: vec_(0,m4wdth/4)
  In2: vec_(0,-m4wdth/4)
    { move to In`'ifinstr(dna_,R,2,1)
-     ifelse(`$2',,"iflatex(`{\scriptsize$-$}',-)" \
+     ifelse(`$2',,"cct_minus" \
        at rvec_(4pt__,0) ifsvg(+(0,textht/10)),m4lstring(`$2',"`$2'"))}
    { move to In`'ifinstr(dna_,R,1,2)
-     ifelse(`$3',,"iflatex(`{\scriptsize$+$}',+)" \
+     ifelse(`$3',,"cct_plus" \
        at rvec_(4pt__,0) ifsvg(+(0,textht/10)),m4lstring(`$3',"`$3'"))}
  sc_draw(`dna_',P,
    `{line from E1 to (vec_(m4lgth/2,m4wdth/4+m4wdth/8));    V1: Here}
@@ -2108,12 +2105,12 @@ define(`diode',
     dma_,w,LAdvXdR,
     dma_,Z,LAZR,
     dma_,z,LAzR,
-    dma_)')
+    dma_)')dnl
   ifelse(dma_,Sh,`poppushdef(`m4ahd')',
-         dma_,L, `poppushdef(`m4ahd',xtract(m4ahd,M))')
+         dma_,L, `poppushdef(`m4ahd',xtract(m4ahd,M))')dnl
   eleminit_(`$1')
   m4gen_d(m4cts,m4ahd)
-  ifinstr(`$3',E,`pushdef(`m4dh',`dimen_*0.7')pushdef(`m4dv',`m4dh')dnl
+  ifinstr(`$3',E,`pushdef(`m4dh',`dimen_*0.7')pushdef(`m4v',`m4dh')dnl
     { Diode_Env: circle diam m4dh at rvec_(rp_len/2,0) }')
   pushdef(`m4dm',
    `ifelse(dma_,S,`m4dv/4',
@@ -2591,7 +2588,7 @@ define(`tline',`eleminit_(`$1')
    {line from last line.c+vec_(m4h/2+m4v/4,0) \
         to last line.end}
    {line to 2nd last line.c+vec_(-m4h/2,0); round
-   [ifdpic(
+   [ifdrpic(
     `line from rvec_(0,-m4v/2) \
           to rvec_(m4h,-m4v/2)
      spline 0.5523 to rvec_(m4v/4,0) \
@@ -3695,16 +3692,19 @@ define(`Pconn',`[
   popdef(`m4type',`m4lgth',`m4wdth',`m4sep',`m4head',`m4pitch',`m4m',`m4nn',
    `m4pinlen') ]')
 
-                          `tbox( text,wid,ht,<|>|<>,attributes )
-                           Pointed terminal box.
-                           text is placed at centre of rectangle in math mode
-                           unless it starts with a double quote or sprintf
+                          `tbox( text,wid,ht,<|>|<>,attributes,U|D|L|R,degrees )
+                           [] block containing a pointed terminal box
+                           in the current drawing direction unless
+                           specified by arg6.  text is placed at centre
+                           of rectangle in math mode unless it starts
+                           with a double quote or sprintf
                            arg4= > point on right end (default)
-                                 < point on left end; <> both ends
+                                 < point on left end
+                                 <> both ends
                            Defaults: wid dimen_*2/3 ht dimen_/3 
                            type= eg dotted outlined "red"
-                           eg tbox(`$V_2$', 30pt__, 15pt__,,fill_(0.9) )' 
-define(`tbox',`[ define(`m4td',`ifelse(`$4',,>,`$4')')
+                           eg tbox(`$V_2$', 30pt__, 15pt__,,fill_(0.9),R )' 
+define(`tbox',`[ setdir_(`$6') define(`m4td',`ifelse(`$4',,>,`$4')')
   pushdef(`m4tw2',`ifelse(`$2',,(dimen_*0.4),`(($2)/2)')')dnl
   pushdef(`m4th2',`ifelse(`$3',,(dimen_/6),`(($3)/2)')')dnl
   N: vec_(0,m4th2)
@@ -3719,7 +3719,7 @@ define(`tbox',`[ define(`m4td',`ifelse(`$4',,>,`$4')')
     then to SW ifinstr(m4td,<,then to W) then to NW then to N `$5'
   move to C
   ifelse(`$1',,,`m4lstring(`$1',`"iflatex(`$ `$1'$',` $1')"')')
-  `$6' popdef(`m4th2') popdef(`m4tw2') ]')
+  `$7' popdef(`m4th2') popdef(`m4tw2') ]')
 
                           `pconnex(R|L|U|D|degrees,chars,attributes)
                            arg1: drawing direction
@@ -3917,7 +3917,7 @@ define(`nullator',`eleminit_(`$1')
    pushdef(`m4ht',ifelse(`$3',,`dimen_/4',`($3)'))dnl
    {line to rvec_(max(0,rp_len/2-m4wd/2),0)
     move to rvec_(m4wd/2,0)
-    { spline ifdpic(0.58) from rvec_(ifdpic(0,-m4wd/20),m4ht/2) \
+    { spline ifdrpic(0.58) from rvec_(ifdrpic(0,-m4wd/20),m4ht/2) \
       to rvec_(m4wd/20*3,m4ht/2) \
       then to rvec_(m4wd/2,m4ht/4) \
       then to rvec_(m4wd/2,-m4ht/4) \
@@ -3926,7 +3926,7 @@ define(`nullator',`eleminit_(`$1')
       then to rvec_(-m4wd/2,-m4ht/4) \
       then to rvec_(-m4wd/2,m4ht/4) \
       then to rvec_(-m4wd/20*3,m4ht/2) \
-      then to rvec_(ifdpic(0,m4wd/20),m4ht/2) `$4'
+      then to rvec_(ifdrpic(0,m4wd/20),m4ht/2) `$4'
       }
     line from rvec_(m4wd/2,0) \
           to rvec_(max(0,rp_len/2),0)}
@@ -3980,7 +3980,7 @@ define(`ACsymbol',`[ Origin: Here
                         `Deltasymbol(at position, keys, U|D|L|R|degrees,
                            attributes)
                           keys: size=expr;
-                                type=C|O (default C for Closed, O means open);
+                                type=C[losed]|E[xtended]|O[pen],
                           Arg3: drawing direction (default: Up)'
 define(`Deltasymbol',`[ sq3 = sqrt(3)
  pushkeys_(`$2',size:dimen_/10; type:C:N )dnl
@@ -3990,6 +3990,13 @@ define(`Deltasymbol',`[ sq3 = sqrt(3)
      vec_(vscal_(m4size,-sq3,1)) then to Here \
      then to vec_(vscal_(m4size,-sq3,-1)) \
      then to vec_(vscal_(m4size,-sq3,0))',
+ m4type,E,
+  `line `$4' from vec_(vscal_(m4size/2,-sq3*3/2,3/2)) to Here \
+     then to vec_(vscal_(m4size/2,sq3/2,1/2)) \
+     then to vec_(vscal_(m4size/2,-sq3,-1)) \
+     then to vec_(vscal_(m4size/2,-sq3,-2)) \
+     then to vec_(vscal_(m4size/2,-sq3,1))',
+ m4type,O,
   `line `$4' from vec_(vscal_(m4size,-sq3/2,-1/2)) \
      to vec_(vscal_(m4size,-sq3,-1)) \
      then to vec_(vscal_(m4size,-sq3,1)) \
@@ -3998,19 +4005,31 @@ define(`Deltasymbol',`[ sq3 = sqrt(3)
   resetdir_ popdef(`m4size',`m4type') ] ifelse(`$1',,`at Here',`$1')')
 
                         `Ysymbol(at position, keys, U|D|L|R|degrees, attributes)
-                          keys: size=expr; type=G[L] (grounded,
-                            L puts the ground on the left);
+                          keys: size=expr; type=[N|Z][R|L] (N=normal, Z=zig,
+                            R=right grounded, L=left grounded);
                           Arg3: drawing direction (default: Up)'
 define(`Ysymbol',`[ sq3 = sqrt(3)
- pushkeys_(`$2',`size:dimen_/10:; type::N')dnl
+ pushkeys_(`$2',`size:dimen_/10:; type:N:N')dnl
+ pushdef(`m4ground',patsubst(m4type,N\|Z))dnl
+ poppushdef(`m4type',patsubst(m4type,m4ground))dnl
  setdir_(`$3',U)
  C: Here; N: C
- line from vec_(vscal_(m4size,-2/sq3,0)) to C
- { line `$4' from vec_(vscal_(m4size,1/sq3,1)) to C \
-     then to vec_(vscal_(m4size,1/sq3,-1)) }
- ifelse(m4type,,,`line `$4' ifinstr(m4type,L,left_,right_) m4size*3/2
+ ifinstr(m4type,Z,
+  `line `$4' from vec_(vscal_(m4size,-2/sq3,1/sq3)) \
+     to vec_(vscal_(m4size,-1/sq3,0)) then to C
+   { line `$4' \
+      from vec_(vscal_(m4size,vrot_(-2/sq3,1/sq3,cosd(-120),sind(-120)))) \
+      to vec_(vscal_(m4size,vrot_(-1/sq3,0,cosd(-120),sind(-120)))) \
+      then to C \
+      then to vec_(vscal_(m4size,vrot_(-1/sq3,0,cosd(120),sind(120)))) \
+      then to vec_(vscal_(m4size,vrot_(-2/sq3,1/sq3,cosd(120),sind(120)))) }',
+  `line `$4' from vec_(vscal_(m4size,-2/sq3,0)) to C
+   { line `$4' from vec_(vscal_(m4size,1/sq3,1)) to C \
+     then to vec_(vscal_(m4size,1/sq3,-1)) }')
+ ifelse(m4ground,,,`line `$4' ifinstr(m4ground,L,left_,right_) m4size*3/2
    corner(,`$4'); pushdef(`dimen_',m4size*4) ground popdef(`dimen_') ')
- `$5'; resetdir_ popdef(`m4size',`m4type') ] ifelse(`$1',,`at Here',`$1')')
+ `$5'
+ resetdir_ popdef(`m4size',`m4type',`m4ground') ] ifelse(`$1',,`at Here',`$1')')
                         `Wyesymbol(at position, keys, U|D|L|R|degrees)
                          Synonym for Ysymbol'
 define(`Wyesymbol',`Ysymbol($@)')
@@ -4556,6 +4575,10 @@ define(`em_arrowwid',`(dimen_/9)')   `em_arrows arrowhead width'
 define(`em_arrowht',`(dimen_/7)')    `em_arrows arrowhead ht'
 define(`em_arrowhead',1)             `em_arrows arrowhead style'
 define(`hoprad_',`dimen_/12')        `arc radius for crossover macro'
+                                     `redefine these if needed by the font, e.g.
+                                       \lower1.1ex{\scriptsize$-$}'
+define(`cct_minus',`iflatex(\scriptsize$-$,-)')
+define(`cct_plus',`iflatex(\scriptsize$+$,ifsvg(svg_small(+),+))')
 
 right_
 divert(0)dnl

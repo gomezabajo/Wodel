@@ -2,7 +2,7 @@ divert(-1)
  
   libSLD.m4                    Draft macros for single-line diagram elements
 
-* Circuit_macros Version 11.0.4, copyright (c) 2026 J. D. Aplevich under     *
+* Circuit_macros Version 11.1, copyright (c) 2026 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -223,6 +223,51 @@ define(`sl_generator',
        popdef(`dimen_') point_(m4angt)}')
    [ box invis wid_ m4lcd ht_ m4lcd ] at last circle }') dnl
  popdef(`m4type',`m4name', `m4lgth', `m4wdth', `m4box', `m4text')')
+
+                            `sl_capacitor( stem linespec, keys,
+                                 breaker or Sn:slash keys)
+                                 head keys:
+                                   name= head name; (default Head)
+                                   wdth=expr; (default sl_boxlen_/2)
+                                   lgth=expr; (default m4wdth/3)
+                                   head=attributes;
+                                   headline=attributes;
+                                 default breaker name is Br'
+define(`sl_capacitor',
+`sl_eleminit_(`$1')
+ pushkeys_(`$2',`name:Head:N; wdth:sl_sboxlen_/2; lgth:m4`'wdth/3; head::N;
+  headline::N')dnl
+ ifelse(`$3',,
+  `line from last line.end to last line.start 
+   { m4name: [S:Here;
+    ifelse(m4head,,,
+     `line invis m4head from S+vec_(0,-m4wdth/2) to S+vec_(0,m4wdth/2) \
+       then to S+vec_(m4lgth,m4wdth/2) then to S+vec_(m4lgth,-m4wdth/2) \
+       then to S+vec_(0,-m4wdth/2)')
+    line m4headline to rvec_(0,m4wdth) at S
+    line m4headline to rvec_(0,m4wdth) at S+vec_(m4lgth,0)
+ ] with .S at last line.start } ',
+  `m4_one(`sl_capacitor',$@)') dnl
+ popdef(`m4name', `m4wdth', `m4lgth', `m4head', `m4headline') ')
+
+                            `sl_inductor( stem linespec, keys,
+                                 breaker or Sn:slash keys)
+                                 head keys:
+                                   cycles=integer; (default 4)
+                                   name= inductor name; (default Head)
+                                   side= L|R; (default L)
+                                 default breaker name is Br'
+define(`sl_inductor',
+`sl_eleminit_(`$1')
+ pushkeys_(`$2',`name:Head:N; cycles::N; side:L:N;')dnl
+ ifelse(`$3',,
+  `line from last line.end to last line.start 
+   { m4name: [S:Here; ifelse(m4side,L,
+      `inductor(to (rvec_(dimen_/2,0)),,m4cycles)',
+      `inductor(from (rvec_(dimen_/2,0)) to Here,,m4cycles)')
+ ] with .S at last line.start } ',
+  `m4_one(`sl_inductor',$@)') dnl
+ popdef(`m4name', `m4cycles', `m4side') ')
 
                             `sl_syncmeter( stem linespec, keys,
                                            breaker or Sn:slash )'

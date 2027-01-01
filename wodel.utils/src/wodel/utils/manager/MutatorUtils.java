@@ -42,6 +42,7 @@ import mutatorenvironment.SpecificClosureSelection;
 import mutatorenvironment.SpecificObjectSelection;
 
 import org.eclipse.core.resources.IProject;
+import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.FileLocator;
 import org.eclipse.core.runtime.IConfigurationElement;
 import org.eclipse.core.runtime.IProgressMonitor;
@@ -12602,11 +12603,13 @@ public class MutatorUtils {
 			    resolveMetamodelPath(
 			        metamodel,
 			        seed);
-		
+
+		final IProject wodelProject = test == null ? project : ModelManager.getProject(test.getClass(), project);
+
 		synchronized (EPACKAGE_REGISTRY_LOCK) {
 			registerMetamodels(registeredPackages, localRegisteredPackages);
 			try {
-				valid = validation(project.getName(), resolvedMetamodel, seed.getURI().toFileString().replace("\\", "/"), cls);
+				valid = validation(wodelProject.getName(), resolvedMetamodel, seed.getURI().toFileString().replace("\\", "/"), cls);
 			}
 			finally {
 				unregisterMetamodels(registeredPackages, localRegisteredPackages);
@@ -12627,7 +12630,7 @@ public class MutatorUtils {
 			synchronized (EPACKAGE_REGISTRY_LOCK) {
 				registerMetamodels(registeredPackages, localRegisteredPackages);
 				try {
-					value = test.modelToProject(className, model, "", mutantName, project, null);
+					value = test.modelToProject(className, model, "", mutantName, wodelProject, null);
 				}
 				finally {
 					unregisterMetamodels(registeredPackages, localRegisteredPackages);
@@ -12639,8 +12642,8 @@ public class MutatorUtils {
 			if (value) {
 				synchronized (CLASSES_LOCK) {
 					if (classes != null && classes.size() > 0) {
-						String projectPath = Platform.getLocation().toFile().getPath().replace("\\", "/") + "/" + project.getName() + "/" + className + "/" + mutantName + "/src/";
-						WodelUtils.addPathToClasses(project.getName(), classes, projectPath);
+						String projectPath = Platform.getLocation().toFile().getPath().replace("\\", "/") + "/" + wodelProject.getName() + "/" + className + "/" + mutantName + "/src/";
+						WodelUtils.addPathToClasses(wodelProject.getName(), classes, projectPath);
 					}
 				}
 			}
@@ -12700,7 +12703,7 @@ public class MutatorUtils {
 					synchronized (EPACKAGE_REGISTRY_LOCK) {
 						registerMetamodels(registeredPackages, localRegisteredPackages);
 						try {
-							isValid = validation(project.getName(), resolvedMetamodel, seed.getURI().toFileString().replace("\\", "/"), cls);
+							isValid = validation(wodelProject.getName(), resolvedMetamodel, seed.getURI().toFileString().replace("\\", "/"), cls);
 						}
 						finally {
 							unregisterMetamodels(registeredPackages, localRegisteredPackages);
@@ -12715,7 +12718,7 @@ public class MutatorUtils {
 					synchronized (EPACKAGE_REGISTRY_LOCK) {
 						registerMetamodels(registeredPackages, localRegisteredPackages);
 						try {
-							isValid = validate(resolvedMetamodel, seed.getURI().toFileString().replace("\\", "/"), mutFilename.replace("\\", "/"), cls, project);
+							isValid = validate(resolvedMetamodel, seed.getURI().toFileString().replace("\\", "/"), mutFilename.replace("\\", "/"), cls, wodelProject);
 						}
 						finally {
 							unregisterMetamodels(registeredPackages, localRegisteredPackages);
@@ -12731,7 +12734,7 @@ public class MutatorUtils {
 					synchronized (EPACKAGE_REGISTRY_LOCK) {
 						registerMetamodels(registeredPackages, localRegisteredPackages);
 						try {
-							isRepeated = different(resolvedMetamodel, mutFilename, hashsetMutants, project, cls);
+							isRepeated = different(resolvedMetamodel, mutFilename, hashsetMutants, wodelProject, cls);
 						}
 						finally {
 							unregisterMetamodels(registeredPackages, localRegisteredPackages);
@@ -12749,7 +12752,7 @@ public class MutatorUtils {
 					synchronized (EPACKAGE_REGISTRY_LOCK) {
 						registerMetamodels(registeredPackages, localRegisteredPackages);
 						try {
-							isEquivalent = equivalent(metamodels, modelFilename, mutFilename, project, cls);
+							isEquivalent = equivalent(metamodels, modelFilename, mutFilename, wodelProject, cls);
 						}
 						finally {
 							unregisterMetamodels(registeredPackages, localRegisteredPackages);
@@ -15512,6 +15515,8 @@ public class MutatorUtils {
 	        resolveMetamodelPath(
 	            metamodel,
 	            seed);
+	    
+	    final IProject wodelProject = test == null ? project : ModelManager.getProject(test.getClass(), project);
 
 
 	    /*
@@ -15530,7 +15535,7 @@ public class MutatorUtils {
 
 	            valid =
 	                validation(
-	                    project.getName(),
+	                    wodelProject.getName(),
 	                    resolvedMetamodel,
 	                    seed.getURI()
 	                        .toFileString()
@@ -15582,7 +15587,7 @@ public class MutatorUtils {
 	                        model,
 	                        block,
 	                        mutantName,
-	                        project,
+	                        wodelProject,
 	                        null);
 	            }
 	            finally {
@@ -15607,7 +15612,7 @@ public class MutatorUtils {
 	                    .getPath()
 	                    .replace('\\', '/')
 	                + "/"
-	                + project.getName()
+	                + wodelProject.getName()
 	                + "/"
 	                + className
 	                + "/"
@@ -15619,7 +15624,7 @@ public class MutatorUtils {
 	            synchronized (CLASSES_LOCK) {
 
 	                WodelUtils.addPathToClasses(
-	                    project.getName(),
+	                    wodelProject.getName(),
 	                    classes,
 	                    projectPath);
 	            }
@@ -15759,7 +15764,7 @@ public class MutatorUtils {
 
 	                isValid =
 	                    validation(
-	                        project.getName(),
+	                        wodelProject.getName(),
 	                        resolvedMetamodel,
 	                        mutFilename,
 	                        cls);
@@ -15803,7 +15808,7 @@ public class MutatorUtils {
 	                        .toFileString().replace("\\", "/"),
 	                    mutFilename.replace("\\", "/"),
 	                    cls,
-	                    project);
+	                    wodelProject);
 	        }
 	        finally {
 
@@ -15841,7 +15846,7 @@ public class MutatorUtils {
 	                    resolvedMetamodel,
 	                    mutFilename,
 	                    hashsetMutantsBlock,
-	                    project,
+	                    wodelProject,
 	                    cls);
 	        }
 	        finally {
@@ -15886,7 +15891,7 @@ public class MutatorUtils {
 	                    metamodels,
 	                    modelFilename,
 	                    mutFilename,
-	                    project,
+	                    wodelProject,
 	                    cls);
 	        }
 	        finally {

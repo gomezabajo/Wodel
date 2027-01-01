@@ -1,5 +1,5 @@
 
-* Circuit_macros Version 11.0.4, copyright (c) 2026 J. D. Aplevich under     *
+* Circuit_macros Version 11.1, copyright (c) 2026 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -216,6 +216,13 @@ WORKFLOW:
   brackets, braces, parentheses, and, expecially for m4 programming,
   single quotes.
 
+RPIC:
+  Andre Leite Wanderley has produced a version of pic at
+  https://github.com/milkway/rpic-lang.  From the website: "A modern
+  reimplementation of the pic graphics language in Rust -- SVG/PNG/PDF
+  output, GSAP animation, and an 79-element circuit library. Bindings
+  for Python, R and JS/TS."  Very interesting.
+
 INTEGRATION WITH OTHER TOOLS:
   To automate document production, I simply added commands to
   the appropriate Makefiles. However, others have developed tools
@@ -247,6 +254,9 @@ INTEGRATION WITH OTHER TOOLS:
   The rendered version is available at
   https://lab-411.github.io/Technicka_Grafika/_build/html/index.html
   It is in the Slovak language but Google Translate works well with it.
+
+  A script for diagrams is available from Fabrizio Sossan at
+  https://github.com/fsossan/circuit-macros-wrapper
 
   Examples and hints for logic circuits are at:
   https://aprikose.sumomo.ne.jp/madchemiker/

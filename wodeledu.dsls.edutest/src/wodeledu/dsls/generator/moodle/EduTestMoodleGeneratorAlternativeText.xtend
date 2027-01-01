@@ -5,7 +5,6 @@ import org.eclipse.emf.ecore.EClass
 import java.util.List
 import java.util.ArrayList
 import java.io.File
-import java.util.UUID
 import java.util.Collections
 import java.util.LinkedHashSet
 import java.util.Set
@@ -83,30 +82,30 @@ class EduTestMoodleGeneratorAlternativeText {
 «ENDIF»
 «ENDIF»
 «FOR Test test : exercise.tests»
-«var String solution = generator.diagrams.get(exercise).get(test).get(answersClass) !== null ? generator.diagrams.get(exercise).get(test).get(answersClass).size() > 0 ? generator.diagrams.get(exercise).get(test).get(answersClass).get(0)»
 «var List<String> answers = new ArrayList<String>()»
 «var Set<String> answersSet = new LinkedHashSet<String>()»
 «IF generator.diagrams.get(exercise).get(test).get(answersClass) !== null && generator.diagrams.get(exercise).get(test).get(answersClass).size() > 0»
 «{answersSet.addAll(generator.diagrams.get(exercise).get(test).get(answersClass)); ""}»
 «{answers.addAll(answersSet); ""}»
+«val circuit = MoodleLogicCircuit.supports(answersClass) && exercise.config.identifier == "bool-exp"»
+«val solution = if (circuit) MoodleMultiChoice.reference(answers, answersClass.name, test.source.replace(".model", "")) else answers.get(0)»
 «{Collections.shuffle(answers); ""}»
 <!-- «var String diagram = answers.get(0)»-->
-<!--«var File file = new File(workspacePath + "/" + projectName +  "/src-gen/html/diagrams/" + test.source.replace('.model', '') + "/" + diagram)»-->
+<!--«var File file = new File(projectPath + "/src-gen/html/diagrams/" + test.source.replace('.model', '') + "/" + diagram)»-->
 «IF file.isFile && file.exists()»
 <question type="truefalse">
 <name>
 <text><![CDATA[<p>«test.question.replace("\"", "'")»<br></p>]]></text>
 </name>
 <questiontext format="html">
-<!-- «var UUID uuid = UUID.randomUUID()»-->
-<!-- «var String text = ""»-->
-«/*IF diagram.equals(test.source.replace('.model', '.png'))*/»
-<!--«text = generator.getText((exercise as AlternativeText).config.identifier, ModelManager.getMetaModelPath() + "/" + test.source, resource)»-->
-«/*ELSE*/»
-<!--«/*text = generator.getText((exercise as AlternativeText).config.identifier, ModelManager.getOutputPath() + "/" + test.source.replace('.model', '') + "/" + diagram.replace(".png", ".model"), resource)*/»-->
-«/*ENDIF*/»
-<text><![CDATA[<p>«test.question.replace("\"", "'")»<br></p><p><img width="20%" height="20%" src="data:image/png;base64,«generator.getStringBase64("diagrams/" + test.source.replace('.model', '') + "/" + diagram)»"><br></p><!--<p><img src="@@PLUGINFILE@@/exercise_«uuid».png" alt="«test.question.replace("\"", "'")»" width="20%" height="20%" class="img-responsive atto_image_button_text-bottom"><br></p><p>«text»<br></p>-->]]></text>
-<!--<file name="exercise_«uuid».png" path="/" encoding="base64">«generator.getStringBase64("diagrams/" + test.source.replace('.model', '') + "/" + diagram)»</file>-->
+«val seedPath = ModelManager.getModelsFolder() + "/" + test.source»
+«val expression = generator.getText(exercise.config.identifier, seedPath, resource)»
+«val png = generator.getStringBase64("diagrams/" + test.source.replace(".model", "") + "/" + diagram)»
+«IF circuit»
+<text><![CDATA[«MoodleLogicCircuit.alternativeBody(test.question, expression, png)»]]></text>
+«ELSE»
+<text><![CDATA[<p>«test.question.replace("\"", "'")»</p><p><img alt="Diagram" style="max-width:100%;height:auto;" src="data:image/png;base64,«png»"></p><p>«MoodleLogicCircuit.html(expression)»</p>]]></text>
+«ENDIF»
 </questiontext>
 <generalfeedback format="html">
 <text></text>

@@ -28,4 +28,20 @@
          id="wodel.semantic.comparison.lc"
          version="0.0.0"/>
 
+   <plugin
+         id="wodel.semantic.validation.dfa"
+         version="0.0.0"/>
+
+   <plugin
+         id="wodel.semantic.validation.lc"
+         version="0.0.0"/>
+
+   <plugin
+         id="wodel.semantic.comparison.py"
+         version="0.0.0"/>
+
+   <plugin
+         id="wodel.semantic.validation.py"
+         version="0.0.0"/>
+
 </feature>

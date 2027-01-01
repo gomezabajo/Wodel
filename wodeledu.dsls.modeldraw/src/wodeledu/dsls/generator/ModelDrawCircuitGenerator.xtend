@@ -126,7 +126,7 @@ class ModelDrawCircuitGenerator extends AbstractGenerator {
             private static final String METAMODEL_FILE_NAME = "«javaString(metamodelFileName)»";
             private static final String RENDERER_PLUGIN_ID = "wodeledu.dsls.EduTest";
             private static final String RENDERER_PREFERENCE = "Model-Draw renderer path";
-            private static final String BATIK_JAR = "batik-rasterizer-1.19.jar";
+            private static final String BATIK_JAR = "batik-rasterizer-1.20.jar";
 
             private class RunMutatorDrawWithProgress implements IRunnableWithProgress {
                 @Override

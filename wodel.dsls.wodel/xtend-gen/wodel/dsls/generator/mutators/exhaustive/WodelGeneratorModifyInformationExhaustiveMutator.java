@@ -2202,13 +2202,16 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                   }
                 } else {
                   if ((c instanceof AttributeOperation)) {
+                    _builder.append("\t   \t\t\t");
                     final AttributeOperation attributeOperation = ((AttributeOperation) c);
                     _builder.newLineIfNotEmpty();
+                    _builder.append("\t   \t\t\t");
                     _builder.append("if (obSelection != null && obSelection.getObject() != null) {");
                     _builder.newLine();
                     {
                       AttributeEvaluationType _value = attributeOperation.getValue();
                       if ((_value instanceof ObjectAttributeType)) {
+                        _builder.append("\t   \t\t\t");
                         _builder.append("//");
                         AttributeEvaluationType _value_1 = attributeOperation.getValue();
                         final ObjectAttributeType objectAtt = ((ObjectAttributeType) _value_1);
@@ -2279,9 +2282,10 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                         _builder.append("\t\t\t\t\t");
                         _builder.append("}");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("Object value = ModelManager.getAttribute(\"");
                         String _name_151 = objectAtt.getAttribute().getName();
-                        _builder.append(_name_151);
+                        _builder.append(_name_151, "\t   \t\t\t");
                         _builder.append("\", recovered);");
                         _builder.newLineIfNotEmpty();
                       }
@@ -2289,13 +2293,15 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     {
                       AttributeEvaluationType _value_2 = attributeOperation.getValue();
                       if ((_value_2 instanceof SpecificIntegerType)) {
+                        _builder.append("\t   \t\t\t");
                         _builder.append("//");
                         AttributeEvaluationType _value_3 = attributeOperation.getValue();
                         final SpecificIntegerType specInt = ((SpecificIntegerType) _value_3);
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("Object value = ");
                         int _value_4 = specInt.getValue();
-                        _builder.append(_value_4);
+                        _builder.append(_value_4, "\t   \t\t\t");
                         _builder.append(";");
                         _builder.newLineIfNotEmpty();
                       }
@@ -2303,20 +2309,24 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     {
                       AttributeEvaluationType _value_5 = attributeOperation.getValue();
                       if ((_value_5 instanceof RandomIntegerType)) {
+                        _builder.append("\t   \t\t\t");
                         _builder.append("//");
                         AttributeEvaluationType _value_6 = attributeOperation.getValue();
                         final RandomIntegerType rnInt = ((RandomIntegerType) _value_6);
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("int min = ");
                         int _min = rnInt.getMin();
-                        _builder.append(_min);
+                        _builder.append(_min, "\t   \t\t\t");
                         _builder.append(";");
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("int max = ");
                         int _max = rnInt.getMax();
-                        _builder.append(_max);
+                        _builder.append(_max, "\t   \t\t\t");
                         _builder.append(";");
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("Object value = (min == 0 && max == 0) ? 0 : ModelManager.rn.nextInt(max - min) + min;");
                         _builder.newLine();
                       }
@@ -2324,15 +2334,18 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     {
                       AttributeEvaluationType _value_7 = attributeOperation.getValue();
                       if ((_value_7 instanceof RandomIntegerNumberType)) {
+                        _builder.append("\t   \t\t\t");
                         _builder.append("//");
                         AttributeEvaluationType _value_8 = attributeOperation.getValue();
                         final RandomIntegerNumberType rnNumInt = ((RandomIntegerNumberType) _value_8);
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("int min = ");
                         int _min_1 = rnNumInt.getMin();
-                        _builder.append(_min_1);
+                        _builder.append(_min_1, "\t   \t\t\t");
                         _builder.append(";");
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("int max = 0;");
                         _builder.newLine();
                         {
@@ -2373,6 +2386,7 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                             _builder.newLineIfNotEmpty();
                           }
                         }
+                        _builder.append("\t   \t\t\t");
                         _builder.append("Object value = (min == 0 && max == 0) ? 0 : ModelManager.rn.nextInt(max - min) + min;");
                         _builder.newLine();
                       }
@@ -2380,13 +2394,15 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     {
                       AttributeEvaluationType _value_9 = attributeOperation.getValue();
                       if ((_value_9 instanceof SpecificDoubleType)) {
+                        _builder.append("\t   \t\t\t");
                         _builder.append("//");
                         AttributeEvaluationType _value_10 = attributeOperation.getValue();
                         final SpecificDoubleType specDouble = ((SpecificDoubleType) _value_10);
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("Object value = ");
                         double _value_11 = specDouble.getValue();
-                        _builder.append(_value_11);
+                        _builder.append(_value_11, "\t   \t\t\t");
                         _builder.append(";");
                         _builder.newLineIfNotEmpty();
                       }
@@ -2394,30 +2410,38 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     {
                       AttributeEvaluationType _value_12 = attributeOperation.getValue();
                       if ((_value_12 instanceof RandomDoubleType)) {
+                        _builder.append("\t   \t\t\t");
                         _builder.append("//");
                         AttributeEvaluationType _value_13 = attributeOperation.getValue();
                         final RandomDoubleType rnDouble = ((RandomDoubleType) _value_13);
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("int min = (int) Math.floor(");
                         double _min_2 = rnDouble.getMin();
-                        _builder.append(_min_2);
+                        _builder.append(_min_2, "\t   \t\t\t");
                         _builder.append(" * 100);");
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("int max = (int) Math.floor(");
                         double _max_1 = rnDouble.getMax();
-                        _builder.append(_max_1);
+                        _builder.append(_max_1, "\t   \t\t\t");
                         _builder.append(" * 100);");
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("Object value = 0.0;");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("if (min != 0 || max != 0) {");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("\t");
                         _builder.append("int rn = ModelManager.rn.nextInt(max - min) + min;");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("\t");
                         _builder.append("value = rn / 100.0;");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("}");
                         _builder.newLine();
                       }
@@ -2490,18 +2514,21 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     {
                       AttributeEvaluationType _value_16 = attributeOperation.getValue();
                       if ((_value_16 instanceof MinValueType)) {
+                        _builder.append("\t   \t\t\t");
                         _builder.append("//");
                         AttributeEvaluationType _value_17 = attributeOperation.getValue();
                         final MinValueType minValue = ((MinValueType) _value_17);
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("MinValueConfigurationStrategy minStrategy = new MinValueConfigurationStrategy(obSelection.getMetaModel(), obSelection.getModel(), \"");
                         String _typeName = MutatorUtils.getTypeName(minValue);
-                        _builder.append(_typeName);
+                        _builder.append(_typeName, "\t   \t\t\t");
                         _builder.append("\", \"");
                         String _name_160 = minValue.getAttribute().getName();
-                        _builder.append(_name_160);
+                        _builder.append(_name_160, "\t   \t\t\t");
                         _builder.append("\");");
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("Object value = minStrategy.getValue(); ");
                         _builder.newLine();
                       }
@@ -2509,18 +2536,21 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     {
                       AttributeEvaluationType _value_18 = attributeOperation.getValue();
                       if ((_value_18 instanceof MaxValueType)) {
+                        _builder.append("\t   \t\t\t");
                         _builder.append("//");
                         AttributeEvaluationType _value_19 = attributeOperation.getValue();
                         final MaxValueType maxValue = ((MaxValueType) _value_19);
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("MaxValueConfigurationStrategy maxStrategy = new MaxValueConfigurationStrategy(obSelection.getMetaModel(), obSelection.getModel(), \"");
                         String _typeName_1 = MutatorUtils.getTypeName(maxValue);
-                        _builder.append(_typeName_1);
+                        _builder.append(_typeName_1, "\t   \t\t\t");
                         _builder.append("\", \"");
                         String _name_161 = maxValue.getAttribute().getName();
-                        _builder.append(_name_161);
+                        _builder.append(_name_161, "\t   \t\t\t");
                         _builder.append("\");");
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("Object value = maxStrategy.getValue(); ");
                         _builder.newLine();
                       }
@@ -2529,29 +2559,37 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                       ArithmeticOperator _operator = attributeOperation.getOperator();
                       boolean _equals_2 = Objects.equals(_operator, ArithmeticOperator.ADD);
                       if (_equals_2) {
+                        _builder.append("\t   \t\t\t");
                         _builder.append("List<AttributeConfigurationStrategy> atts = null;");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("if (attsList.get(\"");
-                        _builder.append(attributeName);
+                        _builder.append(attributeName, "\t   \t\t\t");
                         _builder.append("\") != null) {");
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("\t");
                         _builder.append("atts = attsList.get(\"");
-                        _builder.append(attributeName, "\t");
+                        _builder.append(attributeName, "\t   \t\t\t\t");
                         _builder.append("\");");
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("}");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("else {");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("\t");
                         _builder.append("atts = new ArrayList<AttributeConfigurationStrategy>();");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("}");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         final List<Integer> _converted_counter = (List<Integer>)counter;
                         CharSequence _add_2 = this.add(attributeOperation, attributeName, "obSelection", ((int[])Conversions.unwrapArray(_converted_counter, int.class)));
-                        _builder.append(_add_2);
+                        _builder.append(_add_2, "\t   \t\t\t");
                         _builder.newLineIfNotEmpty();
                       }
                     }
@@ -2559,29 +2597,37 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                       ArithmeticOperator _operator_1 = attributeOperation.getOperator();
                       boolean _equals_3 = Objects.equals(_operator_1, ArithmeticOperator.SUBTRACT);
                       if (_equals_3) {
+                        _builder.append("\t   \t\t\t");
                         _builder.append("List<AttributeConfigurationStrategy> atts = null;");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("if (attsList.get(\"");
-                        _builder.append(attributeName);
+                        _builder.append(attributeName, "\t   \t\t\t");
                         _builder.append("\") != null) {");
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("\t");
                         _builder.append("atts = attsList.get(\"");
-                        _builder.append(attributeName, "\t");
+                        _builder.append(attributeName, "\t   \t\t\t\t");
                         _builder.append("\");");
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("}");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("else {");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("\t");
                         _builder.append("atts = new ArrayList<AttributeConfigurationStrategy>();");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("}");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         final List<Integer> _converted_counter_1 = (List<Integer>)counter;
                         CharSequence _subtract = this.subtract(attributeOperation, attributeName, "obSelection", ((int[])Conversions.unwrapArray(_converted_counter_1, int.class)));
-                        _builder.append(_subtract);
+                        _builder.append(_subtract, "\t   \t\t\t");
                         _builder.newLineIfNotEmpty();
                       }
                     }
@@ -2621,24 +2667,31 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                       ArithmeticOperator _operator_3 = attributeOperation.getOperator();
                       boolean _equals_5 = Objects.equals(_operator_3, ArithmeticOperator.DIVIDE);
                       if (_equals_5) {
+                        _builder.append("\t   \t\t\t");
                         _builder.append("List<AttributeConfigurationStrategy> atts = null;");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("if (attsList.get(\"");
-                        _builder.append(attributeName);
+                        _builder.append(attributeName, "\t   \t\t\t");
                         _builder.append("\") != null) {");
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("\t");
                         _builder.append("atts = attsList.get(\"");
-                        _builder.append(attributeName, "\t");
+                        _builder.append(attributeName, "\t   \t\t\t\t");
                         _builder.append("\");");
                         _builder.newLineIfNotEmpty();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("}");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("else {");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("\t");
                         _builder.append("atts = new ArrayList<AttributeConfigurationStrategy>();");
                         _builder.newLine();
+                        _builder.append("\t   \t\t\t");
                         _builder.append("}");
                         _builder.newLine();
                         _builder.append("\t   \t\t\t");
@@ -2680,6 +2733,9 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                         _builder.newLineIfNotEmpty();
                       }
                     }
+                    _builder.append("\t");
+                    _builder.append("}");
+                    _builder.newLine();
                   } else {
                     _builder.append("\t");
                     _builder.append("if (obSelection == null) {");
@@ -2689,31 +2745,38 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("continue;");
                     _builder.newLine();
                     _builder.append("\t");
-                    _builder.append("}");
+                    _builder.append("} else {");
                     _builder.newLine();
-                  }
-                }
-              }
-            }
-            {
-              if (((!(c instanceof AttributeSwap)) && (!(c instanceof AttributeCopy)))) {
-                {
-                  Integer _get_7 = counter.get(0);
-                  boolean _equals_7 = ((_get_7).intValue() == 1);
-                  if (_equals_7) {
+                    _builder.append("\t");
+                    _builder.append("\t");
+                    _builder.newLine();
+                    _builder.append("\t");
+                    _builder.append("\t");
+                    final ArrayList<Integer> attributeCounter = new ArrayList<Integer>();
+                    _builder.newLineIfNotEmpty();
+                    _builder.append("\t");
+                    _builder.append("\t");
+                    String _xblockexpression_5 = null;
+                    {
+                      attributeCounter.add(Integer.valueOf(1));
+                      _xblockexpression_5 = "";
+                    }
+                    _builder.append(_xblockexpression_5, "\t\t");
+                    _builder.newLineIfNotEmpty();
                     _builder.append("\t");
                     _builder.append("\t");
                     _builder.append("List<AttributeConfigurationStrategy> atts = null;");
                     _builder.newLine();
+                    _builder.append("\t");
+                    _builder.append("\t");
+                    CharSequence _method_2 = this.method(c, false, true, ((int[])Conversions.unwrapArray(attributeCounter, int.class)), 1, true, "obSelection");
+                    _builder.append(_method_2, "\t\t");
+                    _builder.newLineIfNotEmpty();
+                    _builder.append("\t");
+                    _builder.append("}");
+                    _builder.newLine();
                   }
                 }
-                _builder.append("\t");
-                _builder.append("\t");
-                _builder.append("\t");
-                final List<Integer> _converted_counter_5 = (List<Integer>)counter;
-                CharSequence _method_2 = this.method(c, false, true, ((int[])Conversions.unwrapArray(_converted_counter_5, int.class)), position, true, "obSelection");
-                _builder.append(_method_2, "\t\t\t");
-                _builder.newLineIfNotEmpty();
               }
             }
           }
@@ -2729,52 +2792,52 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
         _builder.newLine();
         _builder.append("\t");
         _builder.append("//COUNTER:");
-        String _xblockexpression_5 = null;
-        {
-          counter.set(0, Integer.valueOf(0));
-          _xblockexpression_5 = "";
-        }
-        _builder.append(_xblockexpression_5, "\t");
-        _builder.newLineIfNotEmpty();
-        _builder.append("\t");
-        _builder.append("//POSITION:");
         String _xblockexpression_6 = null;
         {
-          position = 0;
+          counter.set(0, Integer.valueOf(0));
           _xblockexpression_6 = "";
         }
         _builder.append(_xblockexpression_6, "\t");
+        _builder.newLineIfNotEmpty();
+        _builder.append("\t");
+        _builder.append("//POSITION:");
+        String _xblockexpression_7 = null;
+        {
+          position = 0;
+          _xblockexpression_7 = "";
+        }
+        _builder.append(_xblockexpression_7, "\t");
         _builder.newLineIfNotEmpty();
         {
           EList<ReferenceSet> _references = mut.getReferences();
           for(final ReferenceSet c_1 : _references) {
             _builder.append("\t");
             _builder.append("//COUNTER:");
-            String _xblockexpression_7 = null;
-            {
-              Integer _get_8 = counter.get(0);
-              int _plus = ((_get_8).intValue() + 1);
-              counter.set(0, Integer.valueOf(_plus));
-              _xblockexpression_7 = "";
-            }
-            _builder.append(_xblockexpression_7, "\t");
-            _builder.newLineIfNotEmpty();
-            _builder.append("\t");
-            _builder.append("//POSITION");
             String _xblockexpression_8 = null;
             {
-              position++;
+              Integer _get_7 = counter.get(0);
+              int _plus = ((_get_7).intValue() + 1);
+              counter.set(0, Integer.valueOf(_plus));
               _xblockexpression_8 = "";
             }
             _builder.append(_xblockexpression_8, "\t");
+            _builder.newLineIfNotEmpty();
+            _builder.append("\t");
+            _builder.append("//POSITION");
+            String _xblockexpression_9 = null;
+            {
+              position++;
+              _xblockexpression_9 = "";
+            }
+            _builder.append(_xblockexpression_9, "\t");
             _builder.newLineIfNotEmpty();
             _builder.append("\t");
             _builder.append("//REFERENCE NAME: ");
             String referenceName = "";
             _builder.newLineIfNotEmpty();
             {
-              EReference _get_8 = c_1.getReference().get(0);
-              boolean _tripleNotEquals_7 = (_get_8 != null);
+              EReference _get_7 = c_1.getReference().get(0);
+              boolean _tripleNotEquals_7 = (_get_7 != null);
               if (_tripleNotEquals_7) {
                 _builder.append("\t");
                 final EReference reference = c_1.getReference().get(0);
@@ -2999,104 +3062,59 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                           _builder.append("}");
                           _builder.newLine();
                           _builder.append("\t\t");
-                          _builder.append("SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> entry_");
+                          _builder.append("EObject swapTargetOwner = obSelection.getObject();");
+                          _builder.newLine();
+                          _builder.append("\t\t");
+                          _builder.append("if (swapTargetOwner.eResource() != resource) {");
+                          _builder.newLine();
+                          _builder.append("\t\t\t");
+                          _builder.append("continue;");
+                          _builder.newLine();
+                          _builder.append("\t\t");
+                          _builder.append("}");
+                          _builder.newLine();
+                          _builder.append("\t\t");
+                          _builder.append("SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> swapEntry =");
+                          _builder.newLine();
+                          _builder.append("\t\t\t\t");
+                          _builder.append("hmObjects.get(\"");
                           ObSelectionStrategy _object_145 = referenceSwap.getObject();
                           String _name_172 = ((SpecificObjectSelection) _object_145).getObjSel().getName();
-                          _builder.append(_name_172, "\t\t");
-                          _builder.append(" = null;");
-                          _builder.newLineIfNotEmpty();
-                          _builder.append("\t\t\t\t   \t\t\t");
-                          _builder.append("EObject recovered = null;");
-                          _builder.newLine();
-                          _builder.append("\t");
-                          _builder.append("if (hmObjects.get(\"");
-                          ObSelectionStrategy _object_146 = referenceSwap.getObject();
-                          String _name_173 = ((SpecificObjectSelection) _object_146).getObjSel().getName();
-                          _builder.append(_name_173, "\t");
-                          _builder.append("\") != null) {");
-                          _builder.newLineIfNotEmpty();
-                          _builder.append("\t\t");
-                          _builder.append("entry_");
-                          ObSelectionStrategy _object_147 = referenceSwap.getObject();
-                          String _name_174 = ((SpecificObjectSelection) _object_147).getObjSel().getName();
-                          _builder.append(_name_174, "\t\t");
-                          _builder.append(" = hmObjects.get(\"");
-                          ObSelectionStrategy _object_148 = referenceSwap.getObject();
-                          String _name_175 = ((SpecificObjectSelection) _object_148).getObjSel().getName();
-                          _builder.append(_name_175, "\t\t");
+                          _builder.append(_name_172, "\t\t\t\t");
                           _builder.append("\");");
                           _builder.newLineIfNotEmpty();
-                          _builder.append("\t\t\t\t   \t\t\t");
-                          _builder.append("recovered = MutatorUtils.recoverLocalObject(resource, entry_");
-                          ObSelectionStrategy _object_149 = referenceSwap.getObject();
-                          String _name_176 = ((SpecificObjectSelection) _object_149).getObjSel().getName();
-                          _builder.append(_name_176, "\t\t\t\t   \t\t\t");
-                          _builder.append(".getKey());");
-                          _builder.newLineIfNotEmpty();
                           _builder.append("\t\t");
-                          _builder.append("EObject key = ModelManager.getObject(resource, recovered);");
+                          _builder.append("EObject swapSourceOwner = null;");
                           _builder.newLine();
                           _builder.append("\t\t");
-                          _builder.append("if (key == null) {");
+                          _builder.append("if (swapEntry != null) {");
                           _builder.newLine();
                           _builder.append("\t\t\t");
-                          _builder.append("recovered = null; ");
+                          _builder.append("swapSourceOwner = MutatorUtils.recoverLocalObject(resource, swapEntry.getKey());");
                           _builder.newLine();
-                          _builder.append("\t\t");
-                          _builder.append("}");
-                          _builder.newLine();
-                          _builder.append("\t\t\t\t   \t\t");
-                          _builder.append("}");
-                          _builder.newLine();
-                          _builder.append("List<SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>>> entries = new ArrayList<SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>>>();");
-                          _builder.newLine();
-                          _builder.append("if (hmList.get(\"");
-                          ObSelectionStrategy _object_150 = referenceSwap.getObject();
-                          String _name_177 = ((SpecificObjectSelection) _object_150).getObjSel().getName();
-                          _builder.append(_name_177);
-                          _builder.append("\") != null) {");
-                          _builder.newLineIfNotEmpty();
-                          _builder.append("\t");
-                          _builder.append("entries.addAll(hmList.get(\"");
-                          ObSelectionStrategy _object_151 = referenceSwap.getObject();
-                          String _name_178 = ((SpecificObjectSelection) _object_151).getObjSel().getName();
-                          _builder.append(_name_178, "\t");
-                          _builder.append("\"));");
-                          _builder.newLineIfNotEmpty();
-                          _builder.append("}");
+                          _builder.append("\t\t\t");
+                          _builder.append("if (swapSourceOwner == null || swapSourceOwner.eResource() != resource) {");
                           _builder.newLine();
                           _builder.append("\t\t\t\t");
-                          _builder.append("if (recovered == null && entries.isEmpty()) {");
-                          _builder.newLine();
                           _builder.append("continue;");
                           _builder.newLine();
-                          _builder.append("\t\t\t\t");
+                          _builder.append("\t\t\t");
                           _builder.append("}");
                           _builder.newLine();
-                          _builder.append("\t\t\t\t");
-                          _builder.append("List<EObject> selected = new ArrayList<EObject>();");
-                          _builder.newLine();
-                          _builder.append("\t\t\t\t");
-                          _builder.append("if (recovered != null && recovered.eResource() == resource) {");
-                          _builder.newLine();
-                          _builder.append("selected.add(recovered);");
-                          _builder.newLine();
-                          _builder.append("\t\t\t\t");
+                          _builder.append("\t\t");
                           _builder.append("}");
                           _builder.newLine();
+                          _builder.append("\t\t");
+                          _builder.append("EStructuralFeature swapTargetFeature =");
+                          _builder.newLine();
                           _builder.append("\t\t\t\t");
-                          _builder.append("if (entries != null) {");
-                          _builder.newLine();
-                          _builder.append("for (SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> entry : entries) {");
-                          _builder.newLine();
-                          _builder.append("\t");
-                          _builder.append("if (entry.getKey() != null) {");
-                          _builder.newLine();
+                          _builder.append("swapTargetOwner.eClass().getEStructuralFeature(\"");
+                          String _name_173 = ((ReferenceSwap)c_1).getReference().get(0).getName();
+                          _builder.append(_name_173, "\t\t\t\t");
+                          _builder.append("\");");
+                          _builder.newLineIfNotEmpty();
                           _builder.append("\t\t");
-                          _builder.append("EObject key = ModelManager.getObject(resource, entry.getKey());");
-                          _builder.newLine();
-                          _builder.append("\t\t");
-                          _builder.append("if (key == null) {");
+                          _builder.append("if (!(swapTargetFeature instanceof EReference) || !swapTargetOwner.eIsSet(swapTargetFeature)) {");
                           _builder.newLine();
                           _builder.append("\t\t\t");
                           _builder.append("continue;");
@@ -3105,38 +3123,153 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                           _builder.append("}");
                           _builder.newLine();
                           _builder.append("\t\t");
-                          _builder.append("if (!selected.contains(key) && key.eResource() == resource) {");
-                          _builder.newLine();
-                          _builder.append("\t\t\t");
-                          _builder.append("selected.add(key);");
-                          _builder.newLine();
-                          _builder.append("\t\t");
-                          _builder.append("}");
-                          _builder.newLine();
-                          _builder.append("\t");
-                          _builder.append("}");
-                          _builder.newLine();
-                          _builder.append("}");
+                          _builder.append("EStructuralFeature swapSourceFeature = swapSourceOwner == null ? null");
                           _builder.newLine();
                           _builder.append("\t\t\t\t");
-                          _builder.append("}");
+                          _builder.append(": swapSourceOwner.eClass().getEStructuralFeature(\"");
+                          String _name_174 = ((ReferenceSwap)c_1).getReference().get(1).getName();
+                          _builder.append(_name_174, "\t\t\t\t");
+                          _builder.append("\");");
+                          _builder.newLineIfNotEmpty();
+                          _builder.append("\t\t");
+                          _builder.append("if (swapSourceFeature instanceof EReference) {");
                           _builder.newLine();
-                          _builder.append("if (selected.isEmpty()) {");
+                          _builder.append("\t\t\t");
+                          _builder.append("// A named owner supplies the other side of a two-way exchange.");
                           _builder.newLine();
-                          _builder.append("\t");
+                          _builder.append("\t\t\t");
+                          _builder.append("if (!swapSourceOwner.eIsSet(swapSourceFeature)) {");
+                          _builder.newLine();
+                          _builder.append("\t\t\t\t");
                           _builder.append("continue;");
                           _builder.newLine();
+                          _builder.append("\t\t\t");
                           _builder.append("}");
                           _builder.newLine();
-                          _builder.append("\t\t");
-                          _builder.append("refs.add(new SwapReferenceConfigurationStrategy(obSelection.getObject(), selected, \"");
-                          String _name_179 = ((ReferenceSwap)c_1).getReference().get(0).getName();
-                          _builder.append(_name_179, "\t\t");
+                          _builder.append("\t\t\t");
+                          _builder.append("refs.add(new SwapReferenceConfigurationStrategy(swapTargetOwner, swapSourceOwner,");
+                          _builder.newLine();
+                          _builder.append("\t\t\t\t\t");
+                          _builder.append("\"");
+                          String _name_175 = ((ReferenceSwap)c_1).getReference().get(0).getName();
+                          _builder.append(_name_175, "\t\t\t\t\t");
                           _builder.append("\", \"");
-                          String _name_180 = ((ReferenceSwap)c_1).getReference().get(1).getName();
-                          _builder.append(_name_180, "\t\t");
+                          String _name_176 = ((ReferenceSwap)c_1).getReference().get(1).getName();
+                          _builder.append(_name_176, "\t\t\t\t\t");
                           _builder.append("\"));");
                           _builder.newLineIfNotEmpty();
+                          _builder.append("\t\t");
+                          _builder.append("} else {");
+                          _builder.newLine();
+                          {
+                            if ((((ReferenceSwap)c_1).getReference().get(0).isMany() && Objects.equals(((ReferenceSwap)c_1).getReference().get(0).getName(), ((ReferenceSwap)c_1).getReference().get(1).getName()))) {
+                              _builder.append("\t\t\t");
+                              _builder.append("// Only genuine replacement values can use the multi-valued overload.");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("List<EObject> selected = new ArrayList<EObject>();");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("if (swapSourceOwner != null) {");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t");
+                              _builder.append("selected.add(swapSourceOwner);");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("} else {");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t");
+                              _builder.append("List<SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>>> swapEntries =");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t\t\t");
+                              _builder.append("hmList.get(\"");
+                              ObSelectionStrategy _object_146 = referenceSwap.getObject();
+                              String _name_177 = ((SpecificObjectSelection) _object_146).getObjSel().getName();
+                              _builder.append(_name_177, "\t\t\t\t\t\t");
+                              _builder.append("\");");
+                              _builder.newLineIfNotEmpty();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t");
+                              _builder.append("if (swapEntries != null) {");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t\t");
+                              _builder.append("for (SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> swapValue : swapEntries) {");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t\t\t");
+                              _builder.append("if (swapValue == null || swapValue.getKey() == null) {");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t\t\t\t");
+                              _builder.append("continue;");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t\t\t");
+                              _builder.append("}");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t\t\t");
+                              _builder.append("EObject localValue = MutatorUtils.recoverLocalObject(resource, swapValue.getKey());");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t\t\t");
+                              _builder.append("if (localValue != null && localValue.eResource() == resource && !selected.contains(localValue)) {");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t\t\t\t");
+                              _builder.append("selected.add(localValue);");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t\t\t");
+                              _builder.append("}");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t\t");
+                              _builder.append("}");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t");
+                              _builder.append("}");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("}");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("if (selected.isEmpty()) {");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t");
+                              _builder.append("continue;");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("}");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("refs.add(new SwapReferenceConfigurationStrategy(swapTargetOwner, selected,");
+                              _builder.newLine();
+                              _builder.append("\t\t\t");
+                              _builder.append("\t\t");
+                              _builder.append("\"");
+                              String _name_178 = ((ReferenceSwap)c_1).getReference().get(0).getName();
+                              _builder.append(_name_178, "\t\t\t\t\t");
+                              _builder.append("\", \"");
+                              String _name_179 = ((ReferenceSwap)c_1).getReference().get(1).getName();
+                              _builder.append(_name_179, "\t\t\t\t\t");
+                              _builder.append("\"));");
+                              _builder.newLineIfNotEmpty();
+                            } else {
+                              _builder.append("\t\t\t");
+                              _builder.append("continue;");
+                              _builder.newLine();
+                            }
+                          }
+                          _builder.append("\t\t");
+                          _builder.append("}");
+                          _builder.newLine();
                           _builder.append("\t\t");
                           _builder.append("refsList.put(\"");
                           _builder.append(referenceName, "\t\t");
@@ -3182,15 +3315,15 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                       _builder.newLine();
                       _builder.append("\t\t\t\t\t");
                       _builder.append("refs.add(new SwapReferenceConfigurationStrategy(obSelection.getObject(), \"");
-                      ObSelectionStrategy _object_152 = mut.getObject();
-                      String _name_181 = ((RandomTypeSelection) _object_152).getType().getName();
+                      ObSelectionStrategy _object_147 = mut.getObject();
+                      String _name_180 = ((RandomTypeSelection) _object_147).getType().getName();
+                      _builder.append(_name_180, "\t\t\t\t\t");
+                      _builder.append("\", \"");
+                      String _name_181 = ((ReferenceSwap)c_1).getReference().get(0).getName();
                       _builder.append(_name_181, "\t\t\t\t\t");
                       _builder.append("\", \"");
-                      String _name_182 = ((ReferenceSwap)c_1).getReference().get(0).getName();
+                      String _name_182 = ((ReferenceSwap)c_1).getReference().get(1).getName();
                       _builder.append(_name_182, "\t\t\t\t\t");
-                      _builder.append("\", \"");
-                      String _name_183 = ((ReferenceSwap)c_1).getReference().get(1).getName();
-                      _builder.append(_name_183, "\t\t\t\t\t");
                       _builder.append("\", resource));");
                       _builder.newLineIfNotEmpty();
                       _builder.append("\t\t\t\t\t");
@@ -3228,11 +3361,11 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                       _builder.newLine();
                       _builder.append("\t");
                       _builder.append("refs.add(new SwapReferenceConfigurationStrategy(obSelection.getObject(), \"");
-                      String _name_184 = ((ReferenceSwap)c_1).getReference().get(0).getName();
-                      _builder.append(_name_184, "\t");
+                      String _name_183 = ((ReferenceSwap)c_1).getReference().get(0).getName();
+                      _builder.append(_name_183, "\t");
                       _builder.append("\", \"");
-                      String _name_185 = ((ReferenceSwap)c_1).getReference().get(1).getName();
-                      _builder.append(_name_185, "\t");
+                      String _name_184 = ((ReferenceSwap)c_1).getReference().get(1).getName();
+                      _builder.append(_name_184, "\t");
                       _builder.append("\"));");
                       _builder.newLineIfNotEmpty();
                       _builder.append("\t");
@@ -3252,16 +3385,16 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                 final ReferenceUnset referenceUnset = ((ReferenceUnset) c_1);
                 _builder.newLineIfNotEmpty();
                 {
-                  ObSelectionStrategy _object_153 = referenceUnset.getObject();
-                  boolean _tripleNotEquals_10 = (_object_153 != null);
+                  ObSelectionStrategy _object_148 = referenceUnset.getObject();
+                  boolean _tripleNotEquals_10 = (_object_148 != null);
                   if (_tripleNotEquals_10) {
                     {
-                      ObSelectionStrategy _object_154 = referenceUnset.getObject();
-                      if ((_object_154 instanceof RandomTypeSelection)) {
+                      ObSelectionStrategy _object_149 = referenceUnset.getObject();
+                      if ((_object_149 instanceof RandomTypeSelection)) {
                         _builder.append("if (hmObjects.get(\"");
-                        ObSelectionStrategy _object_155 = referenceUnset.getObject();
-                        String _name_186 = ((RandomTypeSelection) _object_155).getName();
-                        _builder.append(_name_186);
+                        ObSelectionStrategy _object_150 = referenceUnset.getObject();
+                        String _name_185 = ((RandomTypeSelection) _object_150).getName();
+                        _builder.append(_name_185);
                         _builder.append("\") != null) {");
                         _builder.newLineIfNotEmpty();
                         _builder.append("\t");
@@ -3291,31 +3424,31 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                         _builder.newLine();
                         _builder.append("\t");
                         _builder.append("SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> entry_");
-                        ObSelectionStrategy _object_156 = referenceUnset.getObject();
-                        String _name_187 = ((RandomTypeSelection) _object_156).getName();
-                        _builder.append(_name_187, "\t");
+                        ObSelectionStrategy _object_151 = referenceUnset.getObject();
+                        String _name_186 = ((RandomTypeSelection) _object_151).getName();
+                        _builder.append(_name_186, "\t");
                         _builder.append(" = hmObjects.get(\"");
-                        ObSelectionStrategy _object_157 = referenceUnset.getObject();
-                        String _name_188 = ((RandomTypeSelection) _object_157).getName();
-                        _builder.append(_name_188, "\t");
+                        ObSelectionStrategy _object_152 = referenceUnset.getObject();
+                        String _name_187 = ((RandomTypeSelection) _object_152).getName();
+                        _builder.append(_name_187, "\t");
                         _builder.append("\");");
                         _builder.newLineIfNotEmpty();
                         _builder.append("\t");
                         _builder.append("refs.add(new NullReferenceConfigurationStrategy(entry_");
-                        ObSelectionStrategy _object_158 = referenceUnset.getObject();
-                        String _name_189 = ((RandomTypeSelection) _object_158).getName();
-                        _builder.append(_name_189, "\t");
+                        ObSelectionStrategy _object_153 = referenceUnset.getObject();
+                        String _name_188 = ((RandomTypeSelection) _object_153).getName();
+                        _builder.append(_name_188, "\t");
                         _builder.append(".getKey(), \"");
-                        ObSelectionStrategy _object_159 = referenceUnset.getObject();
-                        String _name_190 = ((RandomTypeSelection) _object_159).getType().getName();
-                        _builder.append(_name_190, "\t");
+                        ObSelectionStrategy _object_154 = referenceUnset.getObject();
+                        String _name_189 = ((RandomTypeSelection) _object_154).getType().getName();
+                        _builder.append(_name_189, "\t");
                         _builder.append("\", \"");
-                        String _name_191 = ((ReferenceUnset)c_1).getReference().get(0).getName();
-                        _builder.append(_name_191, "\t");
+                        String _name_190 = ((ReferenceUnset)c_1).getReference().get(0).getName();
+                        _builder.append(_name_190, "\t");
                         _builder.append("\", entry_");
-                        ObSelectionStrategy _object_160 = referenceUnset.getObject();
-                        String _name_192 = ((RandomTypeSelection) _object_160).getName();
-                        _builder.append(_name_192, "\t");
+                        ObSelectionStrategy _object_155 = referenceUnset.getObject();
+                        String _name_191 = ((RandomTypeSelection) _object_155).getName();
+                        _builder.append(_name_191, "\t");
                         _builder.append(".getValue().getKey()));");
                         _builder.newLineIfNotEmpty();
                         _builder.append("\t");
@@ -3326,15 +3459,15 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                         _builder.append("}");
                         _builder.newLine();
                       } else {
-                        ObSelectionStrategy _object_161 = referenceUnset.getObject();
-                        if ((_object_161 instanceof SpecificObjectSelection)) {
+                        ObSelectionStrategy _object_156 = referenceUnset.getObject();
+                        if ((_object_156 instanceof SpecificObjectSelection)) {
                           _builder.append("if (objectSelection != null && objectSelection.getObject() != null) {");
                           _builder.newLine();
                           _builder.append("\t");
                           _builder.append("if (hmObjects.get(\"");
-                          ObSelectionStrategy _object_162 = referenceUnset.getObject();
-                          String _name_193 = ((SpecificObjectSelection) _object_162).getObjSel().getName();
-                          _builder.append(_name_193, "\t");
+                          ObSelectionStrategy _object_157 = referenceUnset.getObject();
+                          String _name_192 = ((SpecificObjectSelection) _object_157).getObjSel().getName();
+                          _builder.append(_name_192, "\t");
                           _builder.append("\") != null) {");
                           _builder.newLineIfNotEmpty();
                           _builder.append("\t\t");
@@ -3364,23 +3497,23 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                           _builder.newLine();
                           _builder.append("\t\t");
                           _builder.append("SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> entry_");
-                          ObSelectionStrategy _object_163 = referenceUnset.getObject();
-                          String _name_194 = ((SpecificObjectSelection) _object_163).getObjSel().getName();
-                          _builder.append(_name_194, "\t\t");
+                          ObSelectionStrategy _object_158 = referenceUnset.getObject();
+                          String _name_193 = ((SpecificObjectSelection) _object_158).getObjSel().getName();
+                          _builder.append(_name_193, "\t\t");
                           _builder.append(" = hmObjects.get(\"");
-                          ObSelectionStrategy _object_164 = referenceUnset.getObject();
-                          String _name_195 = ((SpecificObjectSelection) _object_164).getObjSel().getName();
-                          _builder.append(_name_195, "\t\t");
+                          ObSelectionStrategy _object_159 = referenceUnset.getObject();
+                          String _name_194 = ((SpecificObjectSelection) _object_159).getObjSel().getName();
+                          _builder.append(_name_194, "\t\t");
                           _builder.append("\");");
                           _builder.newLineIfNotEmpty();
                           _builder.append("\t\t");
                           _builder.append("refs.add(new NullReferenceConfigurationStrategy(objectSelection.getObject(), entry_");
-                          ObSelectionStrategy _object_165 = referenceUnset.getObject();
-                          String _name_196 = ((SpecificObjectSelection) _object_165).getObjSel().getName();
-                          _builder.append(_name_196, "\t\t");
+                          ObSelectionStrategy _object_160 = referenceUnset.getObject();
+                          String _name_195 = ((SpecificObjectSelection) _object_160).getObjSel().getName();
+                          _builder.append(_name_195, "\t\t");
                           _builder.append(".getKey(), \"");
-                          String _name_197 = ((ReferenceUnset)c_1).getReference().get(0).getName();
-                          _builder.append(_name_197, "\t\t");
+                          String _name_196 = ((ReferenceUnset)c_1).getReference().get(0).getName();
+                          _builder.append(_name_196, "\t\t");
                           _builder.append("\"));");
                           _builder.newLineIfNotEmpty();
                           _builder.append("\t\t");
@@ -3432,8 +3565,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.newLine();
                     _builder.append("\t");
                     _builder.append("refs.add(new NullReferenceConfigurationStrategy(objectSelection.getObject(), \"");
-                    String _name_198 = ((ReferenceUnset)c_1).getReference().get(0).getName();
-                    _builder.append(_name_198, "\t");
+                    String _name_197 = ((ReferenceUnset)c_1).getReference().get(0).getName();
+                    _builder.append(_name_197, "\t");
                     _builder.append("\"));");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t");
@@ -3453,8 +3586,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                 final ReferenceInit referenceInit = ((ReferenceInit) c_1);
                 _builder.newLineIfNotEmpty();
                 {
-                  ObSelectionStrategy _object_166 = referenceInit.getObject();
-                  if ((_object_166 instanceof SpecificObjectSelection)) {
+                  ObSelectionStrategy _object_161 = referenceInit.getObject();
+                  if ((_object_161 instanceof SpecificObjectSelection)) {
                     _builder.append("\t   \t\t");
                     _builder.append("\t");
                     _builder.append("if (obSelection != null && obSelection.getObject() != null) {");
@@ -3500,9 +3633,9 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.newLine();
                     _builder.append("\t\t\t\t\t\t\t");
                     _builder.append("SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> entry_");
-                    ObSelectionStrategy _object_167 = referenceInit.getObject();
-                    String _name_199 = ((SpecificObjectSelection) _object_167).getObjSel().getName();
-                    _builder.append(_name_199, "\t\t\t\t\t\t\t");
+                    ObSelectionStrategy _object_162 = referenceInit.getObject();
+                    String _name_198 = ((SpecificObjectSelection) _object_162).getObjSel().getName();
+                    _builder.append(_name_198, "\t\t\t\t\t\t\t");
                     _builder.append(" = null;");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t   \t\t\t");
@@ -3512,27 +3645,27 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("\t");
                     _builder.append("\t");
                     _builder.append("if (hmObjects.get(\"");
-                    ObSelectionStrategy _object_168 = referenceInit.getObject();
-                    String _name_200 = ((SpecificObjectSelection) _object_168).getObjSel().getName();
-                    _builder.append(_name_200, "\t   \t\t\t\t");
+                    ObSelectionStrategy _object_163 = referenceInit.getObject();
+                    String _name_199 = ((SpecificObjectSelection) _object_163).getObjSel().getName();
+                    _builder.append(_name_199, "\t   \t\t\t\t");
                     _builder.append("\") != null) {");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t\t\t\t");
                     _builder.append("entry_");
-                    ObSelectionStrategy _object_169 = referenceInit.getObject();
-                    String _name_201 = ((SpecificObjectSelection) _object_169).getObjSel().getName();
-                    _builder.append(_name_201, "\t\t\t\t\t\t\t");
+                    ObSelectionStrategy _object_164 = referenceInit.getObject();
+                    String _name_200 = ((SpecificObjectSelection) _object_164).getObjSel().getName();
+                    _builder.append(_name_200, "\t\t\t\t\t\t\t");
                     _builder.append(" = hmObjects.get(\"");
-                    ObSelectionStrategy _object_170 = referenceInit.getObject();
-                    String _name_202 = ((SpecificObjectSelection) _object_170).getObjSel().getName();
-                    _builder.append(_name_202, "\t\t\t\t\t\t\t");
+                    ObSelectionStrategy _object_165 = referenceInit.getObject();
+                    String _name_201 = ((SpecificObjectSelection) _object_165).getObjSel().getName();
+                    _builder.append(_name_201, "\t\t\t\t\t\t\t");
                     _builder.append("\");");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t\t\t\t");
                     _builder.append("recovered = MutatorUtils.recoverLocalObject(resource, entry_");
-                    ObSelectionStrategy _object_171 = referenceInit.getObject();
-                    String _name_203 = ((SpecificObjectSelection) _object_171).getObjSel().getName();
-                    _builder.append(_name_203, "\t\t\t\t\t\t\t");
+                    ObSelectionStrategy _object_166 = referenceInit.getObject();
+                    String _name_202 = ((SpecificObjectSelection) _object_166).getObjSel().getName();
+                    _builder.append(_name_202, "\t\t\t\t\t\t\t");
                     _builder.append(".getKey());");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t\t\t\t");
@@ -3557,16 +3690,16 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.newLine();
                     _builder.append("\t\t\t\t\t");
                     _builder.append("if (hmList.get(\"");
-                    ObSelectionStrategy _object_172 = referenceInit.getObject();
-                    String _name_204 = ((SpecificObjectSelection) _object_172).getObjSel().getName();
-                    _builder.append(_name_204, "\t\t\t\t\t");
+                    ObSelectionStrategy _object_167 = referenceInit.getObject();
+                    String _name_203 = ((SpecificObjectSelection) _object_167).getObjSel().getName();
+                    _builder.append(_name_203, "\t\t\t\t\t");
                     _builder.append("\") != null) {");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t\t\t");
                     _builder.append("entries.addAll(hmList.get(\"");
-                    ObSelectionStrategy _object_173 = referenceInit.getObject();
-                    String _name_205 = ((SpecificObjectSelection) _object_173).getObjSel().getName();
-                    _builder.append(_name_205, "\t\t\t\t\t\t");
+                    ObSelectionStrategy _object_168 = referenceInit.getObject();
+                    String _name_204 = ((SpecificObjectSelection) _object_168).getObjSel().getName();
+                    _builder.append(_name_204, "\t\t\t\t\t\t");
                     _builder.append("\"));");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t\t");
@@ -3643,8 +3776,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("\t");
                     _builder.append("\t\t");
                     _builder.append("refs.add(new SpecificReferenceConfigurationStrategy(obSelection.getModel(), obSelection.getObject(), selected, \"");
-                    String _name_206 = referenceInit.getReference().get(0).getName();
-                    _builder.append(_name_206, "\t   \t\t\t\t\t");
+                    String _name_205 = referenceInit.getReference().get(0).getName();
+                    _builder.append(_name_205, "\t   \t\t\t\t\t");
                     _builder.append("\", false));");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t   \t\t");
@@ -3672,8 +3805,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                   }
                 }
                 {
-                  ObSelectionStrategy _object_174 = referenceInit.getObject();
-                  if ((_object_174 instanceof RandomTypeSelection)) {
+                  ObSelectionStrategy _object_169 = referenceInit.getObject();
+                  if ((_object_169 instanceof RandomTypeSelection)) {
                     _builder.append("\t   \t\t");
                     _builder.append("\t");
                     _builder.append("if (obSelection != null && obSelection.getObject() != null) {");
@@ -3705,12 +3838,12 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.newLine();
                     _builder.append("\t\t   \t\t\t\t");
                     _builder.append("refs.add(new RandomReferenceConfigurationStrategy(obSelection.getModel(), obSelection.getObject(), \"");
-                    String _name_207 = referenceInit.getReference().get(0).getName();
-                    _builder.append(_name_207, "\t\t   \t\t\t\t");
+                    String _name_206 = referenceInit.getReference().get(0).getName();
+                    _builder.append(_name_206, "\t\t   \t\t\t\t");
                     _builder.append("\", \"");
-                    ObSelectionStrategy _object_175 = referenceInit.getObject();
-                    String _name_208 = ((RandomTypeSelection) _object_175).getType().getName();
-                    _builder.append(_name_208, "\t\t   \t\t\t\t");
+                    ObSelectionStrategy _object_170 = referenceInit.getObject();
+                    String _name_207 = ((RandomTypeSelection) _object_170).getType().getName();
+                    _builder.append(_name_207, "\t\t   \t\t\t\t");
                     _builder.append("\"));");
                     _builder.newLineIfNotEmpty();
                     _builder.append("   \t\t\t\t\t\t");
@@ -3725,8 +3858,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                   }
                 }
                 {
-                  ObSelectionStrategy _object_176 = referenceInit.getObject();
-                  if ((_object_176 instanceof OtherTypeSelection)) {
+                  ObSelectionStrategy _object_171 = referenceInit.getObject();
+                  if ((_object_171 instanceof OtherTypeSelection)) {
                     _builder.append("\t   \t\t");
                     _builder.append("\t");
                     _builder.append("if (obSelection != null && obSelection.getObject() != null) {");
@@ -3774,12 +3907,12 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("\t");
                     _builder.append("\t");
                     _builder.append("refs.add(new RandomReferenceConfigurationStrategy(obSelection.getModel(), obSelection.getObject(), \"");
-                    String _name_209 = referenceInit.getReference().get(0).getName();
-                    _builder.append(_name_209, "\t   \t\t\t\t");
+                    String _name_208 = referenceInit.getReference().get(0).getName();
+                    _builder.append(_name_208, "\t   \t\t\t\t");
                     _builder.append("\", \"");
-                    ObSelectionStrategy _object_177 = referenceInit.getObject();
-                    String _name_210 = ((OtherTypeSelection) _object_177).getType().getName();
-                    _builder.append(_name_210, "\t   \t\t\t\t");
+                    ObSelectionStrategy _object_172 = referenceInit.getObject();
+                    String _name_209 = ((OtherTypeSelection) _object_172).getType().getName();
+                    _builder.append(_name_209, "\t   \t\t\t\t");
                     _builder.append("\"));");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t   \t\t");
@@ -3796,8 +3929,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                   }
                 }
                 {
-                  ObSelectionStrategy _object_178 = referenceInit.getObject();
-                  if ((_object_178 instanceof NullTypeSelection)) {
+                  ObSelectionStrategy _object_173 = referenceInit.getObject();
+                  if ((_object_173 instanceof NullTypeSelection)) {
                     _builder.append("\t   \t\t");
                     _builder.append("\t");
                     _builder.append("if (objectSelection != null && objectSelection.getObject() != null) {");
@@ -3845,8 +3978,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("\t");
                     _builder.append("\t");
                     _builder.append("refs.add(new NullReferenceConfigurationStrategy(objectSelection.getModel(), objectSelection.getObject(), \"");
-                    String _name_211 = referenceInit.getReference().get(0).getName();
-                    _builder.append(_name_211, "\t   \t\t\t\t");
+                    String _name_210 = referenceInit.getReference().get(0).getName();
+                    _builder.append(_name_210, "\t   \t\t\t\t");
                     _builder.append("\"));");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t   \t\t");
@@ -3869,8 +4002,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                 final ReferenceAdd referenceAdd = ((ReferenceAdd) c_1);
                 _builder.newLineIfNotEmpty();
                 {
-                  ObSelectionStrategy _object_179 = referenceAdd.getObject();
-                  if ((_object_179 instanceof SpecificObjectSelection)) {
+                  ObSelectionStrategy _object_174 = referenceAdd.getObject();
+                  if ((_object_174 instanceof SpecificObjectSelection)) {
                     _builder.append("\t");
                     _builder.append("if (obSelection != null && obSelection.getObject() != null) {");
                     _builder.newLine();
@@ -3908,9 +4041,9 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.newLine();
                     _builder.append("\t\t\t\t\t\t\t");
                     _builder.append("SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> entry_");
-                    ObSelectionStrategy _object_180 = referenceAdd.getObject();
-                    String _name_212 = ((SpecificObjectSelection) _object_180).getObjSel().getName();
-                    _builder.append(_name_212, "\t\t\t\t\t\t\t");
+                    ObSelectionStrategy _object_175 = referenceAdd.getObject();
+                    String _name_211 = ((SpecificObjectSelection) _object_175).getObjSel().getName();
+                    _builder.append(_name_211, "\t\t\t\t\t\t\t");
                     _builder.append(" = null;");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t   \t\t\t");
@@ -3919,27 +4052,27 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("\t");
                     _builder.append("\t");
                     _builder.append("if (hmObjects.get(\"");
-                    ObSelectionStrategy _object_181 = referenceAdd.getObject();
-                    String _name_213 = ((SpecificObjectSelection) _object_181).getObjSel().getName();
-                    _builder.append(_name_213, "\t\t");
+                    ObSelectionStrategy _object_176 = referenceAdd.getObject();
+                    String _name_212 = ((SpecificObjectSelection) _object_176).getObjSel().getName();
+                    _builder.append(_name_212, "\t\t");
                     _builder.append("\") != null) {");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t\t\t\t");
                     _builder.append("entry_");
-                    ObSelectionStrategy _object_182 = referenceAdd.getObject();
-                    String _name_214 = ((SpecificObjectSelection) _object_182).getObjSel().getName();
-                    _builder.append(_name_214, "\t\t\t\t\t\t\t");
+                    ObSelectionStrategy _object_177 = referenceAdd.getObject();
+                    String _name_213 = ((SpecificObjectSelection) _object_177).getObjSel().getName();
+                    _builder.append(_name_213, "\t\t\t\t\t\t\t");
                     _builder.append(" = hmObjects.get(\"");
-                    ObSelectionStrategy _object_183 = referenceAdd.getObject();
-                    String _name_215 = ((SpecificObjectSelection) _object_183).getObjSel().getName();
-                    _builder.append(_name_215, "\t\t\t\t\t\t\t");
+                    ObSelectionStrategy _object_178 = referenceAdd.getObject();
+                    String _name_214 = ((SpecificObjectSelection) _object_178).getObjSel().getName();
+                    _builder.append(_name_214, "\t\t\t\t\t\t\t");
                     _builder.append("\");");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t   \t\t\t");
                     _builder.append("recovered = MutatorUtils.recoverLocalObject(resource, entry_");
-                    ObSelectionStrategy _object_184 = referenceAdd.getObject();
-                    String _name_216 = ((SpecificObjectSelection) _object_184).getObjSel().getName();
-                    _builder.append(_name_216, "\t\t\t\t   \t\t\t");
+                    ObSelectionStrategy _object_179 = referenceAdd.getObject();
+                    String _name_215 = ((SpecificObjectSelection) _object_179).getObjSel().getName();
+                    _builder.append(_name_215, "\t\t\t\t   \t\t\t");
                     _builder.append(".getKey());");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t\t\t\t");
@@ -3963,16 +4096,16 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.newLine();
                     _builder.append("\t\t\t\t\t");
                     _builder.append("if (hmList.get(\"");
-                    ObSelectionStrategy _object_185 = referenceAdd.getObject();
-                    String _name_217 = ((SpecificObjectSelection) _object_185).getObjSel().getName();
-                    _builder.append(_name_217, "\t\t\t\t\t");
+                    ObSelectionStrategy _object_180 = referenceAdd.getObject();
+                    String _name_216 = ((SpecificObjectSelection) _object_180).getObjSel().getName();
+                    _builder.append(_name_216, "\t\t\t\t\t");
                     _builder.append("\") != null) {");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t\t\t");
                     _builder.append("entries.addAll(hmList.get(\"");
-                    ObSelectionStrategy _object_186 = referenceAdd.getObject();
-                    String _name_218 = ((SpecificObjectSelection) _object_186).getObjSel().getName();
-                    _builder.append(_name_218, "\t\t\t\t\t\t");
+                    ObSelectionStrategy _object_181 = referenceAdd.getObject();
+                    String _name_217 = ((SpecificObjectSelection) _object_181).getObjSel().getName();
+                    _builder.append(_name_217, "\t\t\t\t\t\t");
                     _builder.append("\"));");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t\t");
@@ -4048,8 +4181,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("\t");
                     _builder.append("\t\t");
                     _builder.append("refs.add(new SpecificReferenceConfigurationStrategy(obSelection.getModel(), obSelection.getObject(), selected, \"");
-                    String _name_219 = referenceAdd.getReference().get(0).getName();
-                    _builder.append(_name_219, "\t\t\t");
+                    String _name_218 = referenceAdd.getReference().get(0).getName();
+                    _builder.append(_name_218, "\t\t\t");
                     _builder.append("\", false));");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t");
@@ -4073,8 +4206,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                   }
                 }
                 {
-                  ObSelectionStrategy _object_187 = referenceAdd.getObject();
-                  if ((_object_187 instanceof OtherTypeSelection)) {
+                  ObSelectionStrategy _object_182 = referenceAdd.getObject();
+                  if ((_object_182 instanceof OtherTypeSelection)) {
                     _builder.append("\t");
                     _builder.append("if (obSelection != null && obSelection.getObject() != null) {");
                     _builder.newLine();
@@ -4111,12 +4244,12 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.newLine();
                     _builder.append("\t");
                     _builder.append("refs.add(new RandomReferenceConfigurationStrategy(obSelection.getModel(), obSelection.getObject(), \"");
-                    String _name_220 = referenceAdd.getReference().get(0).getName();
-                    _builder.append(_name_220, "\t");
+                    String _name_219 = referenceAdd.getReference().get(0).getName();
+                    _builder.append(_name_219, "\t");
                     _builder.append("\", \"");
-                    ObSelectionStrategy _object_188 = referenceAdd.getObject();
-                    String _name_221 = ((OtherTypeSelection) _object_188).getType().getName();
-                    _builder.append(_name_221, "\t");
+                    ObSelectionStrategy _object_183 = referenceAdd.getObject();
+                    String _name_220 = ((OtherTypeSelection) _object_183).getType().getName();
+                    _builder.append(_name_220, "\t");
                     _builder.append("\", false));");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t");
@@ -4136,8 +4269,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                 final ReferenceRemove referenceRemove = ((ReferenceRemove) c_1);
                 _builder.newLineIfNotEmpty();
                 {
-                  ObSelectionStrategy _object_189 = referenceRemove.getObject();
-                  if ((_object_189 instanceof SpecificObjectSelection)) {
+                  ObSelectionStrategy _object_184 = referenceRemove.getObject();
+                  if ((_object_184 instanceof SpecificObjectSelection)) {
                     _builder.append("\t");
                     _builder.append("if (obSelection != null && obSelection.getObject() != null) {");
                     _builder.newLine();
@@ -4175,9 +4308,9 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.newLine();
                     _builder.append("\t\t\t\t\t\t\t");
                     _builder.append("SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> entry_");
-                    ObSelectionStrategy _object_190 = referenceRemove.getObject();
-                    String _name_222 = ((SpecificObjectSelection) _object_190).getObjSel().getName();
-                    _builder.append(_name_222, "\t\t\t\t\t\t\t");
+                    ObSelectionStrategy _object_185 = referenceRemove.getObject();
+                    String _name_221 = ((SpecificObjectSelection) _object_185).getObjSel().getName();
+                    _builder.append(_name_221, "\t\t\t\t\t\t\t");
                     _builder.append(" = null;");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t   \t\t\t");
@@ -4186,27 +4319,27 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("\t");
                     _builder.append("\t");
                     _builder.append("if (hmObjects.get(\"");
-                    ObSelectionStrategy _object_191 = referenceRemove.getObject();
-                    String _name_223 = ((SpecificObjectSelection) _object_191).getObjSel().getName();
-                    _builder.append(_name_223, "\t\t");
+                    ObSelectionStrategy _object_186 = referenceRemove.getObject();
+                    String _name_222 = ((SpecificObjectSelection) _object_186).getObjSel().getName();
+                    _builder.append(_name_222, "\t\t");
                     _builder.append("\") != null) {");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t\t\t\t");
                     _builder.append("entry_");
-                    ObSelectionStrategy _object_192 = referenceRemove.getObject();
-                    String _name_224 = ((SpecificObjectSelection) _object_192).getObjSel().getName();
-                    _builder.append(_name_224, "\t\t\t\t\t\t\t");
+                    ObSelectionStrategy _object_187 = referenceRemove.getObject();
+                    String _name_223 = ((SpecificObjectSelection) _object_187).getObjSel().getName();
+                    _builder.append(_name_223, "\t\t\t\t\t\t\t");
                     _builder.append(" = hmObjects.get(\"");
-                    ObSelectionStrategy _object_193 = referenceRemove.getObject();
-                    String _name_225 = ((SpecificObjectSelection) _object_193).getObjSel().getName();
-                    _builder.append(_name_225, "\t\t\t\t\t\t\t");
+                    ObSelectionStrategy _object_188 = referenceRemove.getObject();
+                    String _name_224 = ((SpecificObjectSelection) _object_188).getObjSel().getName();
+                    _builder.append(_name_224, "\t\t\t\t\t\t\t");
                     _builder.append("\");");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t   \t\t\t");
                     _builder.append("recovered = MutatorUtils.recoverLocalObject(resource, entry_");
-                    ObSelectionStrategy _object_194 = referenceRemove.getObject();
-                    String _name_226 = ((SpecificObjectSelection) _object_194).getObjSel().getName();
-                    _builder.append(_name_226, "\t\t\t\t   \t\t\t");
+                    ObSelectionStrategy _object_189 = referenceRemove.getObject();
+                    String _name_225 = ((SpecificObjectSelection) _object_189).getObjSel().getName();
+                    _builder.append(_name_225, "\t\t\t\t   \t\t\t");
                     _builder.append(".getKey());");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t\t\t\t");
@@ -4229,16 +4362,16 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.newLine();
                     _builder.append("\t\t\t\t\t");
                     _builder.append("if (hmList.get(\"");
-                    ObSelectionStrategy _object_195 = referenceRemove.getObject();
-                    String _name_227 = ((SpecificObjectSelection) _object_195).getObjSel().getName();
-                    _builder.append(_name_227, "\t\t\t\t\t");
+                    ObSelectionStrategy _object_190 = referenceRemove.getObject();
+                    String _name_226 = ((SpecificObjectSelection) _object_190).getObjSel().getName();
+                    _builder.append(_name_226, "\t\t\t\t\t");
                     _builder.append("\") != null) {");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t\t\t");
                     _builder.append("entries.addAll(hmList.get(\"");
-                    ObSelectionStrategy _object_196 = referenceRemove.getObject();
-                    String _name_228 = ((SpecificObjectSelection) _object_196).getObjSel().getName();
-                    _builder.append(_name_228, "\t\t\t\t\t\t");
+                    ObSelectionStrategy _object_191 = referenceRemove.getObject();
+                    String _name_227 = ((SpecificObjectSelection) _object_191).getObjSel().getName();
+                    _builder.append(_name_227, "\t\t\t\t\t\t");
                     _builder.append("\"));");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t\t\t\t\t");
@@ -4314,8 +4447,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("\t");
                     _builder.append("\t\t");
                     _builder.append("refs.add(new SpecificReferenceConfigurationStrategy(obSelection.getModel(), obSelection.getObject(), selected, \"");
-                    String _name_229 = referenceRemove.getReference().get(0).getName();
-                    _builder.append(_name_229, "\t\t\t");
+                    String _name_228 = referenceRemove.getReference().get(0).getName();
+                    _builder.append(_name_228, "\t\t\t");
                     _builder.append("\", true));");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t");
@@ -4339,8 +4472,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                   }
                 }
                 {
-                  ObSelectionStrategy _object_197 = referenceRemove.getObject();
-                  if ((_object_197 instanceof OtherTypeSelection)) {
+                  ObSelectionStrategy _object_192 = referenceRemove.getObject();
+                  if ((_object_192 instanceof OtherTypeSelection)) {
                     _builder.append("\t");
                     _builder.append("if (obSelection != null && obSelection.getObject() != null) {");
                     _builder.newLine();
@@ -4379,12 +4512,12 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("\t");
                     _builder.append("\t");
                     _builder.append("refs.add(new RandomReferenceConfigurationStrategy(obSelection.getModel(), obSelection.getObject(), \"");
-                    String _name_230 = referenceRemove.getReference().get(0).getName();
-                    _builder.append(_name_230, "\t\t");
+                    String _name_229 = referenceRemove.getReference().get(0).getName();
+                    _builder.append(_name_229, "\t\t");
                     _builder.append("\", \"");
-                    ObSelectionStrategy _object_198 = referenceRemove.getObject();
-                    String _name_231 = ((OtherTypeSelection) _object_198).getType().getName();
-                    _builder.append(_name_231, "\t\t");
+                    ObSelectionStrategy _object_193 = referenceRemove.getObject();
+                    String _name_230 = ((OtherTypeSelection) _object_193).getType().getName();
+                    _builder.append(_name_230, "\t\t");
                     _builder.append("\", true));");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t");
@@ -4399,8 +4532,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                   }
                 }
                 {
-                  ObSelectionStrategy _object_199 = referenceRemove.getObject();
-                  if ((_object_199 instanceof NullTypeSelection)) {
+                  ObSelectionStrategy _object_194 = referenceRemove.getObject();
+                  if ((_object_194 instanceof NullTypeSelection)) {
                     _builder.append("\t");
                     _builder.append("if (objectSelection != null && objectSelection.getObject() != null) {");
                     _builder.newLine();
@@ -4439,8 +4572,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("\t");
                     _builder.append("\t");
                     _builder.append("refs.add(new NullReferenceConfigurationStrategy(objectSelection.getModel(), objectSelection.getObject(), \"");
-                    String _name_232 = referenceRemove.getReference().get(0).getName();
-                    _builder.append(_name_232, "\t\t");
+                    String _name_231 = referenceRemove.getReference().get(0).getName();
+                    _builder.append(_name_231, "\t\t");
                     _builder.append("\"));");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t");
@@ -4482,50 +4615,50 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                           if (_tripleNotEquals_13) {
                             {
                               EObject _eContainer = referenceAtt.eContainer();
-                              ObSelectionStrategy _object_200 = ((ModifyInformationMutator) _eContainer).getObject();
-                              if ((_object_200 instanceof SpecificObjectSelection)) {
+                              ObSelectionStrategy _object_195 = ((ModifyInformationMutator) _eContainer).getObject();
+                              if ((_object_195 instanceof SpecificObjectSelection)) {
                                 _builder.append("EObject refObjectSelected = null;");
                                 _builder.newLine();
                                 _builder.append("if (hmObjects.get(\"");
                                 EObject _eContainer_1 = referenceAtt.eContainer();
-                                ObSelectionStrategy _object_201 = ((ModifyInformationMutator) _eContainer_1).getObject();
-                                String _name_233 = ((SpecificObjectSelection) _object_201).getObjSel().getName();
-                                _builder.append(_name_233);
+                                ObSelectionStrategy _object_196 = ((ModifyInformationMutator) _eContainer_1).getObject();
+                                String _name_232 = ((SpecificObjectSelection) _object_196).getObjSel().getName();
+                                _builder.append(_name_232);
                                 _builder.append("\") != null) {");
                                 _builder.newLineIfNotEmpty();
                                 _builder.append("\t");
                                 _builder.append("for (EReference ref : hmObjects.get(\"");
                                 EObject _eContainer_2 = referenceAtt.eContainer();
-                                ObSelectionStrategy _object_202 = ((ModifyInformationMutator) _eContainer_2).getObject();
-                                String _name_234 = ((SpecificObjectSelection) _object_202).getObjSel().getName();
-                                _builder.append(_name_234, "\t");
+                                ObSelectionStrategy _object_197 = ((ModifyInformationMutator) _eContainer_2).getObject();
+                                String _name_233 = ((SpecificObjectSelection) _object_197).getObjSel().getName();
+                                _builder.append(_name_233, "\t");
                                 _builder.append("\").getKey().eClass().getEReferences()) {");
                                 _builder.newLineIfNotEmpty();
                                 _builder.append("\t\t");
                                 _builder.append("if (ref.getName().equals(\"");
-                                String _name_235 = referenceAtt.getReference().get(0).getName();
-                                _builder.append(_name_235, "\t\t");
+                                String _name_234 = referenceAtt.getReference().get(0).getName();
+                                _builder.append(_name_234, "\t\t");
                                 _builder.append("\")) {");
                                 _builder.newLineIfNotEmpty();
                                 _builder.append("\t\t\t");
                                 _builder.append("SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> entry_");
                                 EObject _eContainer_3 = referenceAtt.eContainer();
-                                ObSelectionStrategy _object_203 = ((ModifyInformationMutator) _eContainer_3).getObject();
-                                String _name_236 = ((SpecificObjectSelection) _object_203).getObjSel().getName();
-                                _builder.append(_name_236, "\t\t\t");
+                                ObSelectionStrategy _object_198 = ((ModifyInformationMutator) _eContainer_3).getObject();
+                                String _name_235 = ((SpecificObjectSelection) _object_198).getObjSel().getName();
+                                _builder.append(_name_235, "\t\t\t");
                                 _builder.append(" = hmObjects.get(\"");
                                 EObject _eContainer_4 = referenceAtt.eContainer();
-                                ObSelectionStrategy _object_204 = ((ModifyInformationMutator) _eContainer_4).getObject();
-                                String _name_237 = ((SpecificObjectSelection) _object_204).getObjSel().getName();
-                                _builder.append(_name_237, "\t\t\t");
+                                ObSelectionStrategy _object_199 = ((ModifyInformationMutator) _eContainer_4).getObject();
+                                String _name_236 = ((SpecificObjectSelection) _object_199).getObjSel().getName();
+                                _builder.append(_name_236, "\t\t\t");
                                 _builder.append("\");");
                                 _builder.newLineIfNotEmpty();
                                 _builder.append("   \t\t\t");
                                 _builder.append("refObjectSelected = MutatorUtils.recoverObject(resource, entry_");
                                 EObject _eContainer_5 = referenceAtt.eContainer();
-                                ObSelectionStrategy _object_205 = ((ModifyInformationMutator) _eContainer_5).getObject();
-                                String _name_238 = ((SpecificObjectSelection) _object_205).getObjSel().getName();
-                                _builder.append(_name_238, "   \t\t\t");
+                                ObSelectionStrategy _object_200 = ((ModifyInformationMutator) _eContainer_5).getObject();
+                                String _name_237 = ((SpecificObjectSelection) _object_200).getObjSel().getName();
+                                _builder.append(_name_237, "   \t\t\t");
                                 _builder.append(".getKey());");
                                 _builder.newLineIfNotEmpty();
                                 _builder.append("\t\t\t");
@@ -4541,8 +4674,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                                 _builder.newLine();
                               } else {
                                 EObject _eContainer_6 = referenceAtt.eContainer();
-                                ObSelectionStrategy _object_206 = ((ModifyInformationMutator) _eContainer_6).getObject();
-                                if ((_object_206 instanceof RandomTypeSelection)) {
+                                ObSelectionStrategy _object_201 = ((ModifyInformationMutator) _eContainer_6).getObject();
+                                if ((_object_201 instanceof RandomTypeSelection)) {
                                   _builder.append("EObject refObjectSelected = null;");
                                   _builder.newLine();
                                   _builder.append("if (obSelection != null) {");
@@ -4555,8 +4688,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                                   _builder.newLine();
                                   _builder.append("\t\t\t");
                                   _builder.append("if (ref.getName().equals(\"");
-                                  String _name_239 = referenceAtt.getReference().get(0).getName();
-                                  _builder.append(_name_239, "\t\t\t");
+                                  String _name_238 = referenceAtt.getReference().get(0).getName();
+                                  _builder.append(_name_238, "\t\t\t");
                                   _builder.append("\")) {");
                                   _builder.newLineIfNotEmpty();
                                   _builder.append("\t\t\t\t");
@@ -4615,8 +4748,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                             _builder.append("}");
                             _builder.newLine();
                             _builder.append("\t");
-                            final List<Integer> _converted_counter_6 = (List<Integer>)counter;
-                            CharSequence _method_3 = this.method(referenceAtt.getValue(), referenceName, true, ((int[])Conversions.unwrapArray(_converted_counter_6, int.class)), true, "obSelection");
+                            final List<Integer> _converted_counter_5 = (List<Integer>)counter;
+                            CharSequence _method_3 = this.method(referenceAtt.getValue(), referenceName, true, ((int[])Conversions.unwrapArray(_converted_counter_5, int.class)), true, "obSelection");
                             _builder.append(_method_3, "\t");
                             _builder.newLineIfNotEmpty();
                             _builder.append("\t");
@@ -4668,15 +4801,15 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
         _builder.newLine();
         _builder.append("\t");
         _builder.append("//COUNTER: ");
-        int _get_9 = nRegistryMutation[0];
-        int _plus = (_get_9 + 1);
+        int _get_8 = nRegistryMutation[0];
+        int _plus = (_get_8 + 1);
         int _set_6 = nRegistryMutation[0] = _plus;
         _builder.append(_set_6, "\t");
         _builder.newLineIfNotEmpty();
         _builder.append("\t");
         _builder.append("//COUNTER: ");
-        int _get_10 = nRegistryMethodCall[0];
-        int _plus_1 = (_get_10 + 1);
+        int _get_9 = nRegistryMethodCall[0];
+        int _plus_1 = (_get_9 + 1);
         int _set_7 = nRegistryMethodCall[0] = _plus_1;
         _builder.append(_set_7, "\t");
         _builder.newLineIfNotEmpty();
@@ -4766,8 +4899,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
             _builder.append("if (mutated != null) {");
             _builder.newLine();
             {
-              String _name_240 = mut.getName();
-              boolean _tripleNotEquals_14 = (_name_240 != null);
+              String _name_239 = mut.getName();
+              boolean _tripleNotEquals_14 = (_name_239 != null);
               if (_tripleNotEquals_14) {
                 _builder.append("\t");
                 _builder.append("\t\t");
@@ -4778,15 +4911,15 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                 _builder.append("SimpleEntry<EObject, SimpleEntry<Resource, List<EPackage>>> entry = new SimpleEntry(mut.getObject(), resourceEntry);");
                 _builder.newLine();
                 {
-                  ObSelectionStrategy _object_207 = mut.getObject();
-                  boolean _not = (!(_object_207 instanceof CompleteTypeSelection));
+                  ObSelectionStrategy _object_202 = mut.getObject();
+                  boolean _not = (!(_object_202 instanceof CompleteTypeSelection));
                   if (_not) {
                     _builder.append("\t");
                     _builder.append("\t\t");
                     _builder.append("\t");
                     _builder.append("hmObjects.put(\"");
-                    String _name_241 = mut.getName();
-                    _builder.append(_name_241, "\t\t\t\t");
+                    String _name_240 = mut.getName();
+                    _builder.append(_name_240, "\t\t\t\t");
                     _builder.append("\", entry);");
                     _builder.newLineIfNotEmpty();
                   } else {
@@ -4794,16 +4927,16 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("\t\t");
                     _builder.append("\t");
                     _builder.append("hmObjects.remove(\"");
-                    String _name_242 = mut.getName();
-                    _builder.append(_name_242, "\t\t\t\t");
+                    String _name_241 = mut.getName();
+                    _builder.append(_name_241, "\t\t\t\t");
                     _builder.append("\");");
                     _builder.newLineIfNotEmpty();
                     _builder.append("\t");
                     _builder.append("\t\t");
                     _builder.append("\t");
                     _builder.append("hmList.put(\"");
-                    String _name_243 = mut.getName();
-                    _builder.append(_name_243, "\t\t\t\t");
+                    String _name_242 = mut.getName();
+                    _builder.append(_name_242, "\t\t\t\t");
                     _builder.append("\", entries);");
                     _builder.newLineIfNotEmpty();
                   }
@@ -4853,8 +4986,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
         _builder.append("\t");
         _builder.append("\t\t");
         _builder.append("//COUNTER: ");
-        int _get_11 = nMethodCall[0];
-        int _plus_2 = (_get_11 + 1);
+        int _get_10 = nMethodCall[0];
+        int _plus_2 = (_get_10 + 1);
         int _set_8 = nMethodCall[0] = _plus_2;
         _builder.append(_set_8, "\t\t\t");
         _builder.newLineIfNotEmpty();
@@ -4979,16 +5112,16 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                 _builder.append("\t");
                 _builder.append("\t\t");
                 _builder.append("if (rules.get(\"");
-                String _name_244 = constraint.getType().getName();
-                _builder.append(_name_244, "\t\t\t");
+                String _name_243 = constraint.getType().getName();
+                _builder.append(_name_243, "\t\t\t");
                 _builder.append("\") == null) {");
                 _builder.newLineIfNotEmpty();
                 _builder.append("\t");
                 _builder.append("\t\t");
                 _builder.append("\t");
                 _builder.append("rules.put(\"");
-                String _name_245 = constraint.getType().getName();
-                _builder.append(_name_245, "\t\t\t\t");
+                String _name_244 = constraint.getType().getName();
+                _builder.append(_name_244, "\t\t\t\t");
                 _builder.append("\", new ArrayList<String>());");
                 _builder.newLineIfNotEmpty();
                 _builder.append("\t");
@@ -4998,8 +5131,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                 _builder.append("\t");
                 _builder.append("\t\t");
                 _builder.append("newrules = rules.get(\"");
-                String _name_246 = constraint.getType().getName();
-                _builder.append(_name_246, "\t\t\t");
+                String _name_245 = constraint.getType().getName();
+                _builder.append(_name_245, "\t\t\t");
                 _builder.append("\");");
                 _builder.newLineIfNotEmpty();
                 {
@@ -5040,8 +5173,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                 _builder.append("\t");
                 _builder.append("\t\t");
                 _builder.append("rules.put(\"");
-                String _name_247 = constraint.getType().getName();
-                _builder.append(_name_247, "\t\t\t");
+                String _name_246 = constraint.getType().getName();
+                _builder.append(_name_246, "\t\t\t");
                 _builder.append("\", newrules);");
                 _builder.newLineIfNotEmpty();
               }
@@ -5055,17 +5188,17 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
               } else {
                 {
                   int _size = b.getFrom().size();
-                  boolean _equals_8 = (_size == 0);
-                  if (_equals_8) {
+                  boolean _equals_7 = (_size == 0);
+                  if (_equals_7) {
                     _builder.append("String mutFilename = hashmapModelFilenames.get(modelFilename) + \"/");
-                    String _name_248 = b.getName();
-                    _builder.append(_name_248);
+                    String _name_247 = b.getName();
+                    _builder.append(_name_247);
                     _builder.append("/Output\" + k[0] + \".model\";");
                     _builder.newLineIfNotEmpty();
                   } else {
                     _builder.append("String mutFilename = hashmapModelFilenames.get(modelFilename) + \"/");
-                    String _name_249 = b.getName();
-                    _builder.append(_name_249);
+                    String _name_248 = b.getName();
+                    _builder.append(_name_248);
                     _builder.append("/\" + hashmapModelFolders.get(modelFilename) + \"/Output\" + k[0] + \".model\";");
                     _builder.newLineIfNotEmpty();
                   }
@@ -5094,8 +5227,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("\t\t   \t\t");
                     _builder.append("\t");
                     _builder.append("boolean isRepeated = registryMutantStandalone(ecoreURI, packages, registeredPackages, localRegisteredPackages, seed, mutator.getModel(), rules, registryMuts, modelFilename, mutFilename, registry, hashsetMutantsBlock, hashmapModelFilenames, k, mutPaths, hashmapMutVersions, \"");
-                    String _name_250 = project.getName();
-                    _builder.append(_name_250, "\t\t   \t\t\t");
+                    String _name_249 = project.getName();
+                    _builder.append(_name_249, "\t\t   \t\t\t");
                     _builder.append("\", serialize, test, classes, ");
                     _builder.append(className, "\t\t   \t\t\t");
                     _builder.append(".class, true);");
@@ -5109,8 +5242,8 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.append("//System.out.println(\"ecoreURI: \" + ecoreURI);");
                     _builder.newLine();
                     _builder.append("boolean isRepeated = registryMutantWithBlocks(ecoreURI, packages, registeredPackages, localRegisteredPackages, seed, mutator.getModel(), rules, registryMuts, modelFilename, mutFilename, registry, hashsetMutantsBlock, hashmapModelFilenames, hashmapModelFolders, \"");
-                    String _name_251 = b.getName();
-                    _builder.append(_name_251);
+                    String _name_250 = b.getName();
+                    _builder.append(_name_250);
                     _builder.append("\", fromNames, k, mutPaths, hashmapMutVersions, project, serialize, test, classes, this.getClass(), true, false);");
                     _builder.newLineIfNotEmpty();
                   } else {
@@ -5118,11 +5251,11 @@ public class WodelGeneratorModifyInformationExhaustiveMutator extends WodelGener
                     _builder.newLine();
                     _builder.append("\t");
                     _builder.append("boolean isRepeated = registryMutantWithBlocksStandalone(ecoreURI, packages, registeredPackages, localRegisteredPackages, seed, mutator.getModel(), rules, registryMuts, modelFilename, mutFilename, registry, hashsetMutantsBlock, hashmapModelFilenames, hashmapModelFolders, \"");
-                    String _name_252 = b.getName();
-                    _builder.append(_name_252, "\t");
+                    String _name_251 = b.getName();
+                    _builder.append(_name_251, "\t");
                     _builder.append("\", fromNames, k, mutPaths, hashmapMutVersions, \"");
-                    String _name_253 = project.getName();
-                    _builder.append(_name_253, "\t");
+                    String _name_252 = project.getName();
+                    _builder.append(_name_252, "\t");
                     _builder.append("\", serialize, test, classes, ");
                     _builder.append(className, "\t");
                     _builder.append(".class, true, false);");

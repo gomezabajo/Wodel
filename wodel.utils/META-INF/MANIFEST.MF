@@ -40,5 +40,5 @@ Export-Package: .,
  wodel.utils.exceptions,
  wodel.utils.manager
 Bundle-ClassPath: .,
- lib/jython-standalone-2.7.4.jar
+ lib/jython-standalone-2.7.5.jar
 Import-Package: org.eclipse.m2m.atl.engine.injectors

@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
-import java.util.UUID;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.emf.common.util.EList;
@@ -186,20 +186,6 @@ public class EduTestMoodleGeneratorAlternativeText {
       {
         EList<Test> _tests = this.exercise.getTests();
         for(final Test test : _tests) {
-          String _xifexpression = null;
-          List<String> _get = this.generator.getDiagrams().get(this.exercise).get(test).get(answersClass);
-          boolean _tripleNotEquals = (_get != null);
-          if (_tripleNotEquals) {
-            String _xifexpression_1 = null;
-            int _size_1 = this.generator.getDiagrams().get(this.exercise).get(test).get(answersClass).size();
-            boolean _greaterThan_1 = (_size_1 > 0);
-            if (_greaterThan_1) {
-              _xifexpression_1 = this.generator.getDiagrams().get(this.exercise).get(test).get(answersClass).get(0);
-            }
-            _xifexpression = _xifexpression_1;
-          }
-          String solution = _xifexpression;
-          _builder.newLineIfNotEmpty();
           List<String> answers = new ArrayList<String>();
           _builder.newLineIfNotEmpty();
           Set<String> answersSet = new LinkedHashSet<String>();
@@ -220,6 +206,16 @@ public class EduTestMoodleGeneratorAlternativeText {
               }
               _builder.append(_xblockexpression_8);
               _builder.newLineIfNotEmpty();
+              final boolean circuit = (MoodleLogicCircuit.supports(answersClass) && Objects.equals(this.exercise.getConfig().getIdentifier(), "bool-exp"));
+              _builder.newLineIfNotEmpty();
+              String _xifexpression = null;
+              if (circuit) {
+                _xifexpression = MoodleMultiChoice.reference(answers, answersClass.getName(), test.getSource().replace(".model", ""));
+              } else {
+                _xifexpression = answers.get(0);
+              }
+              final String solution = _xifexpression;
+              _builder.newLineIfNotEmpty();
               String _xblockexpression_9 = null;
               {
                 Collections.shuffle(answers);
@@ -233,7 +229,7 @@ public class EduTestMoodleGeneratorAlternativeText {
               _builder.newLineIfNotEmpty();
               _builder.append("<!--");
               String _replace = test.getSource().replace(".model", "");
-              String _plus = ((((this.workspacePath + "/") + this.projectName) + "/src-gen/html/diagrams/") + _replace);
+              String _plus = ((this.projectPath + "/src-gen/html/diagrams/") + _replace);
               String _plus_1 = (_plus + "/");
               String _plus_2 = (_plus_1 + diagram);
               File file = new File(_plus_2);
@@ -254,59 +250,39 @@ public class EduTestMoodleGeneratorAlternativeText {
                   _builder.newLine();
                   _builder.append("<questiontext format=\"html\">");
                   _builder.newLine();
-                  _builder.append("<!-- ");
-                  UUID uuid = UUID.randomUUID();
-                  _builder.append("-->");
-                  _builder.newLineIfNotEmpty();
-                  _builder.append("<!-- ");
-                  String text = "";
-                  _builder.append("-->");
-                  _builder.newLineIfNotEmpty();
-                  _builder.newLine();
-                  _builder.append("<!--");
-                  String _identifier = ((AlternativeText) this.exercise).getConfig().getIdentifier();
-                  String _metaModelPath = ModelManager.getMetaModelPath();
-                  String _plus_3 = (_metaModelPath + "/");
+                  String _modelsFolder = ModelManager.getModelsFolder();
+                  String _plus_3 = (_modelsFolder + "/");
                   String _source = test.getSource();
-                  String _plus_4 = (_plus_3 + _source);
-                  _builder.append(text = this.generator.getText(_identifier, _plus_4, resource));
-                  _builder.append("-->");
+                  final String seedPath = (_plus_3 + _source);
                   _builder.newLineIfNotEmpty();
-                  _builder.newLine();
-                  _builder.append("<!--");
-                  _builder.append("-->");
-                  _builder.newLine();
-                  _builder.newLine();
-                  _builder.append("<text><![CDATA[<p>");
-                  String _replace_2 = test.getQuestion().replace("\"", "\'");
-                  _builder.append(_replace_2);
-                  _builder.append("<br></p><p><img width=\"20%\" height=\"20%\" src=\"data:image/png;base64,");
-                  String _replace_3 = test.getSource().replace(".model", "");
-                  String _plus_5 = ("diagrams/" + _replace_3);
-                  String _plus_6 = (_plus_5 + "/");
-                  String _plus_7 = (_plus_6 + diagram);
-                  String _stringBase64 = this.generator.getStringBase64(_plus_7);
-                  _builder.append(_stringBase64);
-                  _builder.append("\"><br></p><!--<p><img src=\"@@PLUGINFILE@@/exercise_");
-                  _builder.append(uuid);
-                  _builder.append(".png\" alt=\"");
-                  String _replace_4 = test.getQuestion().replace("\"", "\'");
-                  _builder.append(_replace_4);
-                  _builder.append("\" width=\"20%\" height=\"20%\" class=\"img-responsive atto_image_button_text-bottom\"><br></p><p>");
-                  _builder.append(text);
-                  _builder.append("<br></p>-->]]></text>");
+                  final String expression = this.generator.getText(this.exercise.getConfig().getIdentifier(), seedPath, resource);
                   _builder.newLineIfNotEmpty();
-                  _builder.append("<!--<file name=\"exercise_");
-                  _builder.append(uuid);
-                  _builder.append(".png\" path=\"/\" encoding=\"base64\">");
-                  String _replace_5 = test.getSource().replace(".model", "");
-                  String _plus_8 = ("diagrams/" + _replace_5);
-                  String _plus_9 = (_plus_8 + "/");
-                  String _plus_10 = (_plus_9 + diagram);
-                  String _stringBase64_1 = this.generator.getStringBase64(_plus_10);
-                  _builder.append(_stringBase64_1);
-                  _builder.append("</file>-->");
+                  String _replace_2 = test.getSource().replace(".model", "");
+                  String _plus_4 = ("diagrams/" + _replace_2);
+                  String _plus_5 = (_plus_4 + "/");
+                  String _plus_6 = (_plus_5 + diagram);
+                  final String png = this.generator.getStringBase64(_plus_6);
                   _builder.newLineIfNotEmpty();
+                  {
+                    if (circuit) {
+                      _builder.append("<text><![CDATA[");
+                      String _alternativeBody = MoodleLogicCircuit.alternativeBody(test.getQuestion(), expression, png);
+                      _builder.append(_alternativeBody);
+                      _builder.append("]]></text>");
+                      _builder.newLineIfNotEmpty();
+                    } else {
+                      _builder.append("<text><![CDATA[<p>");
+                      String _replace_3 = test.getQuestion().replace("\"", "\'");
+                      _builder.append(_replace_3);
+                      _builder.append("</p><p><img alt=\"Diagram\" style=\"max-width:100%;height:auto;\" src=\"data:image/png;base64,");
+                      _builder.append(png);
+                      _builder.append("\"></p><p>");
+                      String _html = MoodleLogicCircuit.html(expression);
+                      _builder.append(_html);
+                      _builder.append("</p>]]></text>");
+                      _builder.newLineIfNotEmpty();
+                    }
+                  }
                   _builder.append("</questiontext>");
                   _builder.newLine();
                   _builder.append("<generalfeedback format=\"html\">");

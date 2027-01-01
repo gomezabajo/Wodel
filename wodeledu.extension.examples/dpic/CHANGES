@@ -1,7 +1,12 @@
 CHANGES
 
-Version 11.0.x: Tweaked Mux, Demux, dswitch, XOR_gate default.
-  New macro RotarySwitch. Mechanics example, opamp example.
+Version 11.2.x: Tweaked macro diode. New macros ifrpic, ifdrpic.
+Version 11.2: New macros sl_capacitor, sl_inductor. New options
+  for Deltasymbol, Ysymbol.
+Version 11.1: Tweaked Mux, Demux, dswitch, tbox, XOR_gate default.
+  New macros RotarySwitch, ladder-diagram symbols l_contact, l_coil,
+  symbols cct_minus, cct_plus.  Mechanics example, opamp example.
+  Edits of the manual.
 Version 11.0: New macros indicator, Pconn, connDX, incircle, r_stub, sidac,
   l_contact, l_coil. Updated Deltasymbol, lbox, thyristor, diode. New examples.
 Version 10.9: Macro resistor reworked to allow optional key=value parameters

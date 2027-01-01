@@ -222,7 +222,7 @@ public class ModelDrawCircuitGenerator extends AbstractGenerator {
     _builder.append("private static final String RENDERER_PREFERENCE = \"Model-Draw renderer path\";");
     _builder.newLine();
     _builder.append("    ");
-    _builder.append("private static final String BATIK_JAR = \"batik-rasterizer-1.19.jar\";");
+    _builder.append("private static final String BATIK_JAR = \"batik-rasterizer-1.20.jar\";");
     _builder.newLine();
     _builder.newLine();
     _builder.append("    ");

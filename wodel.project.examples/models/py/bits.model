@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="ASCII"?>
+<pyast:Module xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pyast="http://www.python.org/pythonast/3.14" xsi:schemaLocation="http://www.python.org/pythonast/3.14 python.ecore" name="bits">
+  <body xsi:type="pyast:FunctionDef" lineno="1" end_lineno="2" end_col_offset="17" name="desplazar_izquierda">
+    <args>
+      <args lineno="1" col_offset="24" end_lineno="1" end_col_offset="25" arg="x"/>
+      <args lineno="1" col_offset="27" end_lineno="1" end_col_offset="28" arg="n"/>
+    </args>
+    <body xsi:type="pyast:Return" lineno="2" col_offset="4" end_lineno="2" end_col_offset="17">
+      <value xsi:type="pyast:BinOp" lineno="2" col_offset="11" end_lineno="2" end_col_offset="17">
+        <left xsi:type="pyast:Name" lineno="2" col_offset="11" end_lineno="2" end_col_offset="12" id="x">
+          <ctx xsi:type="pyast:Load"/>
+        </left>
+        <op xsi:type="pyast:LShift"/>
+        <right xsi:type="pyast:Name" lineno="2" col_offset="16" end_lineno="2" end_col_offset="17" id="n">
+          <ctx xsi:type="pyast:Load"/>
+        </right>
+      </value>
+    </body>
+  </body>
+  <body xsi:type="pyast:FunctionDef" lineno="4" end_lineno="5" end_col_offset="17" name="desplazar_derecha">
+    <args>
+      <args lineno="4" col_offset="22" end_lineno="4" end_col_offset="23" arg="x"/>
+      <args lineno="4" col_offset="25" end_lineno="4" end_col_offset="26" arg="n"/>
+    </args>
+    <body xsi:type="pyast:Return" lineno="5" col_offset="4" end_lineno="5" end_col_offset="17">
+      <value xsi:type="pyast:BinOp" lineno="5" col_offset="11" end_lineno="5" end_col_offset="17">
+        <left xsi:type="pyast:Name" lineno="5" col_offset="11" end_lineno="5" end_col_offset="12" id="x">
+          <ctx xsi:type="pyast:Load"/>
+        </left>
+        <op xsi:type="pyast:RShift"/>
+        <right xsi:type="pyast:Name" lineno="5" col_offset="16" end_lineno="5" end_col_offset="17" id="n">
+          <ctx xsi:type="pyast:Load"/>
+        </right>
+      </value>
+    </body>
+  </body>
+  <body xsi:type="pyast:FunctionDef" lineno="7" end_lineno="8" end_col_offset="16" name="or_bits">
+    <args>
+      <args lineno="7" col_offset="12" end_lineno="7" end_col_offset="13" arg="a"/>
+      <args lineno="7" col_offset="15" end_lineno="7" end_col_offset="16" arg="b"/>
+    </args>
+    <body xsi:type="pyast:Return" lineno="8" col_offset="4" end_lineno="8" end_col_offset="16">
+      <value xsi:type="pyast:BinOp" lineno="8" col_offset="11" end_lineno="8" end_col_offset="16">
+        <left xsi:type="pyast:Name" lineno="8" col_offset="11" end_lineno="8" end_col_offset="12" id="a">
+          <ctx xsi:type="pyast:Load"/>
+        </left>
+        <op xsi:type="pyast:BitOr"/>
+        <right xsi:type="pyast:Name" lineno="8" col_offset="15" end_lineno="8" end_col_offset="16" id="b">
+          <ctx xsi:type="pyast:Load"/>
+        </right>
+      </value>
+    </body>
+  </body>
+  <body xsi:type="pyast:FunctionDef" lineno="10" end_lineno="11" end_col_offset="16" name="xor_bits">
+    <args>
+      <args lineno="10" col_offset="13" end_lineno="10" end_col_offset="14" arg="a"/>
+      <args lineno="10" col_offset="16" end_lineno="10" end_col_offset="17" arg="b"/>
+    </args>
+    <body xsi:type="pyast:Return" lineno="11" col_offset="4" end_lineno="11" end_col_offset="16">
+      <value xsi:type="pyast:BinOp" lineno="11" col_offset="11" end_lineno="11" end_col_offset="16">
+        <left xsi:type="pyast:Name" lineno="11" col_offset="11" end_lineno="11" end_col_offset="12" id="a">
+          <ctx xsi:type="pyast:Load"/>
+        </left>
+        <op xsi:type="pyast:BitXor"/>
+        <right xsi:type="pyast:Name" lineno="11" col_offset="15" end_lineno="11" end_col_offset="16" id="b">
+          <ctx xsi:type="pyast:Load"/>
+        </right>
+      </value>
+    </body>
+  </body>
+  <body xsi:type="pyast:FunctionDef" lineno="13" end_lineno="14" end_col_offset="16" name="and_bits">
+    <args>
+      <args lineno="13" col_offset="13" end_lineno="13" end_col_offset="14" arg="a"/>
+      <args lineno="13" col_offset="16" end_lineno="13" end_col_offset="17" arg="b"/>
+    </args>
+    <body xsi:type="pyast:Return" lineno="14" col_offset="4" end_lineno="14" end_col_offset="16">
+      <value xsi:type="pyast:BinOp" lineno="14" col_offset="11" end_lineno="14" end_col_offset="16">
+        <left xsi:type="pyast:Name" lineno="14" col_offset="11" end_lineno="14" end_col_offset="12" id="a">
+          <ctx xsi:type="pyast:Load"/>
+        </left>
+        <op xsi:type="pyast:BitAnd"/>
+        <right xsi:type="pyast:Name" lineno="14" col_offset="15" end_lineno="14" end_col_offset="16" id="b">
+          <ctx xsi:type="pyast:Load"/>
+        </right>
+      </value>
+    </body>
+  </body>
+</pyast:Module>

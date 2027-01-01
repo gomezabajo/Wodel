@@ -1,7 +1,7 @@
 divert(-1)
    liblog.m4                    Logic gates
 
-* Circuit_macros Version 11.0.4, copyright (c) 2026 J. D. Aplevich under     *
+* Circuit_macros Version 11.1, copyright (c) 2026 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -306,9 +306,9 @@ dnl concave fill, painful code:
       {rotbox(m4hor/3*L_unit,m4ver*L_unit,shaded m4osh invis) with .W \
         at svec_(m4o+r-rt,0)} ')
     Bt: line from svec_(m4o+m4hor/3,m4ver/2) \
-     to svec_(m4o,m4ver/2) ifdpic(chop 0 chop -hlth) m4att
+     to svec_(m4o,m4ver/2) ifdrpic(chop 0 chop -hlth) m4att
     ArcB: arc cw to svec_(m4o,-m4ver/2) with .c at svec_(m4o-rt,0) m4att
-    Bb: line to svec_(m4o+m4hor/3,-m4ver/2) ifdpic(chop -hlth chop 0) m4att
+    Bb: line to svec_(m4o+m4hor/3,-m4ver/2) ifdrpic(chop -hlth chop 0) m4att
     ')dnl
   sc_draw(`dna_',A,`define(`m4m',`((m4hor*2/3)^2-(m4ver/2)^2)/(m4ver)')dnl
     ifelse(m4osh,,,`{line invis from svec_(m4o+m4hor,0) \
@@ -780,7 +780,7 @@ dnl                           Remove initial white space; detect a name or gate
       right T.x-Q.In`'eval(m4nargs+1-m4x).x+(m4hhv-abs(m4x-m4hhv-1))*lu \
       then up Sg.G`'m4x.Out.y-Q.In`'eval(m4nargs+1-m4x).y \
       then to Sg.G`'m4x.Out')')
-  popdef(`m4nargs') m4xpand(m4dirt`'_) ]')
+  popdef(`m4nargs') m4xpand(m4dirt`'_) ifrpic(; move 0) ]')
 
 define(`m4ifboolvar_',
 `ifelse(substr(`$1',0,1),_,`$3',`ifdef(`$1',`$3',`$2')')')

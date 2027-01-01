@@ -17,6 +17,7 @@ import org.eclipse.emf.common.util.Diagnostic;
 import org.eclipse.emf.common.util.TreeIterator;
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EClassifier;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
@@ -24,6 +25,7 @@ import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.util.Diagnostician;
 import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.eclipse.emf.ecore.xmi.XMLResource;
 
 import wodel.utils.commands.selection.strategies.ObSelectionStrategy;
 import wodel.utils.commands.selection.strategies.RandomTypeSelection;
@@ -292,6 +294,40 @@ public class CreateObjectMutator extends Mutator {
 	        + reference.getName();
 	}
 	
+	/**
+	 * Dynamic Ecore loads can yield distinct EPackage instances for one nsURI.
+	 * Create with the package used by the live containment, so the new object's
+	 * references and the existing operands share the same EClass identities.
+	 */
+	private static EClass creationType(EClass requested, EObject container, EReference slot)
+			throws ObjectNotContainedException {
+		EPackage declared = requested.getEPackage();
+		String ns = declared == null ? null : declared.getNsURI();
+		if (ns == null || ns.isEmpty()) {
+			return requested;
+		}
+
+		EPackage local = container.eClass().getEPackage();
+		if (slot != null) {
+			EPackage expected = slot.getEReferenceType().getEPackage();
+			if (expected != null && ns.equals(expected.getNsURI())) {
+				local = expected;
+			}
+		}
+		if (local == declared || local == null || !ns.equals(local.getNsURI())) {
+			return requested;
+		}
+
+		EClassifier candidate = local.getEClassifier(requested.getName());
+		if (!(candidate instanceof EClass) || ((EClass) candidate).isAbstract()
+				|| ((EClass) candidate).isInterface()
+				|| (slot != null && !slot.getEReferenceType().isSuperTypeOf((EClass) candidate))) {
+			throw new ObjectNotContainedException("No compatible concrete class for "
+					+ ns + "#//" + requested.getName() + " in the container's metamodel");
+		}
+		return (EClass) candidate;
+	}
+
 	private EReference selectApplicableContainmentReference(
 	        EObject container,
 	        EClass createdType) {
@@ -441,7 +477,46 @@ public class CreateObjectMutator extends Mutator {
 				return mapped;
 			}
 		}
-		return null;
+		return resolveCopiedTarget(origin, selected);
+	}
+
+	/**
+	 * A fresh clone can retain the containment tree but lose the XML resource's
+	 * XMI IDs. Only accept the corresponding object in an ID-less copy if its
+	 * contents still match. Never choose another target or modify either ID map.
+	 */
+	private EObject resolveCopiedTarget(Resource origin, EObject selected) {
+		if (!(origin instanceof XMLResource) || ((XMLResource) origin).getID(selected) == null) {
+			return null;
+		}
+		Resource mutant = getModel();
+		EObject root = EcoreUtil.getRootContainer(selected, false);
+		int index = origin.getContents().indexOf(root);
+		if (index < 0 || index >= mutant.getContents().size()) {
+			return null;
+		}
+		EObject localRoot = mutant.getContents().get(index);
+		if (localRoot.eClass() != root.eClass()) {
+			return null;
+		}
+		EObject candidate = localRoot;
+		if (selected != root) {
+			String path = EcoreUtil.getRelativeURIFragmentPath(root, selected);
+			if (path == null || path.isEmpty()) {
+				return null;
+			}
+			try {
+				candidate = EcoreUtil.getEObject(localRoot, path);
+			} catch (IllegalArgumentException | IndexOutOfBoundsException ex) {
+				return null; // An intermediate containment or slot is missing.
+			}
+		}
+		if (candidate == null || candidate.eIsProxy() || candidate.eResource() != mutant
+				|| candidate.eClass() != selected.eClass()
+				|| (mutant instanceof XMLResource && ((XMLResource) mutant).getID(candidate) != null)) {
+			return null;
+		}
+		return EcoreUtil.equals(selected, candidate) ? candidate : null;
 	}
 
 	private static boolean sameIdentityInformation(EObject selected,
@@ -513,11 +588,19 @@ public class CreateObjectMutator extends Mutator {
 
 			for (EObject selected : selectedObjects) {
 				EObject target = resolveReferenceTarget(selected);
-				if (target == null || !targetRef.getEReferenceType().isInstance(target)) {
+				if (target == null) {
 					throw new ReferenceNonExistingException(
 							"Cannot map selected " + selected.eClass().getName()
 							+ " into current mutant for "
 							+ newObj.eClass().getName() + "." + name);
+				}
+				EClass expected = targetRef.getEReferenceType();
+				if (!expected.isInstance(target)) {
+					throw new ReferenceNonExistingException(
+							"Incompatible target for " + newObj.eClass().getName() + "." + name
+							+ " (expected " + expected.getName() + ", got " + target.eClass().getName()
+							+ ", same EPackage instance: "
+							+ (expected.getEPackage() == target.eClass().getEPackage()) + ")");
 				}
 				// For containment, copy an already contained target rather
 				// than moving it out of another parent. Never copy targets
@@ -598,6 +681,10 @@ public class CreateObjectMutator extends Mutator {
 			return null;
 		}
 		
+		if (container != null && obj instanceof EClass) {
+			obj = creationType((EClass) obj, container, reference);
+		}
+
 			/*
 			 * A container was requested, but no explicit reference
 			 * was given: find a currently usable containment slot.

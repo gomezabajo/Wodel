@@ -179,7 +179,7 @@ public class WodelEduAutomataWizard extends Wizard implements INewWizard {
 		importPackages.add("org.antlr.runtime");		
 		importPackages.add("edutest");
 		
-		bundleClasspath.add("lib/plantuml-epl-1.2026.2.jar");
+		bundleClasspath.add("lib/plantuml-epl-1.2026.10.jar");
 
 		IProject project = EclipseHelper.createWodelProject(projectName,
 				folders, referencedProjects, requiredBundles, importPackages,

@@ -138,7 +138,7 @@ public class Generator implements IGenerator {
 	@Override
 	public List<String> bundleClasspath() {
 		List<String> bundleClasspath = new ArrayList<String>();
-		bundleClasspath.add("lib/plantuml-epl-1.2026.2.jar");
+		bundleClasspath.add("lib/plantuml-epl-1.2026.10.jar");
 		return bundleClasspath;
 	}
 

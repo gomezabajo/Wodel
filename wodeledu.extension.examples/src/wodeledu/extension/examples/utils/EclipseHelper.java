@@ -152,7 +152,7 @@ public class EclipseHelper {
 			if (!libFolder.exists()) {
 				libFolder.create(true, true, progressMonitor);
 			}
-			String plantUMLlib = "lib/plantuml-epl-1.2026.2.jar";
+			String plantUMLlib = "lib/plantuml-epl-1.2026.10.jar";
 			//classpathEntries.add(JavaCore.newLibraryEntry(new Path(EclipseHelper.class.getProtectionDomain().getCodeSource().getLocation().getPath() + plantUMLlib), null, null));
 			@SuppressWarnings("restriction")
 			IClasspathEntry plantUMLLibraryEntry = new org.eclipse.jdt.internal.core.ClasspathEntry(
@@ -165,7 +165,7 @@ public class EclipseHelper {
 			        ClasspathEntry.NO_ACCESS_RULES, false, // no access rules to combine
 			        ClasspathEntry.NO_EXTRA_ATTRIBUTES);
 			classpathEntries.add(plantUMLLibraryEntry);
-			String jsouplib = "lib/jsoup-1.22.1.jar";
+			String jsouplib = "lib/jsoup-1.24.1.jar";
 			//classpathEntries.add(JavaCore.newLibraryEntry(new Path(EclipseHelper.class.getProtectionDomain().getCodeSource().getLocation().getPath() + plantUMLlib), null, null));
 			@SuppressWarnings("restriction")
 			IClasspathEntry jsoupLibraryEntry = new org.eclipse.jdt.internal.core.ClasspathEntry(

@@ -89,7 +89,7 @@ public class JavaSemanticComparison extends SemanticComparison {
 			is.close();
 			bytes = os.toByteArray();
 			os.close();
-			return data;
+			return bytes;
 		} catch (FileNotFoundException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

@@ -3,7 +3,7 @@ lib3D.m4                        Macros for rotation, projection, and other
                                 operations on argument triples representing
                                 3D vectors or colors.
 
-* Circuit_macros Version 11.0.4, copyright (c) 2026 J. D. Aplevich under     *
+* Circuit_macros Version 11.1, copyright (c) 2026 J. D. Aplevich under     *
 * the LaTeX Project Public Licence in file Licence.txt. The files of       *
 * this distribution may be redistributed or modified provided that this    *
 * copyright notice is included and provided that modifications are clearly *
@@ -74,7 +74,7 @@ define(`PtoBase3D',
                                i.e. project(x,y,z) produces coordinate pair
                                u,v on the 2D plane defined by the view angles
                                and Project(x,y,z) produces position (u,v)
-ifdpic(
+ifdrpic(
 `define(`project',
  `Pr_yz(rot3Dx(m4rot,rot3Dy(m4elev,rot3Dz(-m4azim,`$1',`$2',`$3'))))')
  define(`Project',`(ifelse(`$1',0,
